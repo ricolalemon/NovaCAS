@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NovaCAS 9.5 Beta · Symbolic math for the TI-84 Plus</title>
-<meta name="description" content="Simplify expressions, find roots, take derivatives and integrate on the monochrome TI-84 Plus. Try NovaCAS in your browser or download the offline calculator program.">
+<meta name="description" content="An offline computer algebra system for the monochrome TI-84 Plus. Try symbolic integration, equation solving, matrices and more in the browser simulator.">
 <style>
 :root{--bg:#f7f7f1;--ink:#152e2a;--green:#03684f;--muted:#50645e;--line:#ced8cd;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--round:16px}
 *{box-sizing:border-box}
@@ -96,17 +96,72 @@ a.get svg,.button svg{flex-shrink:0}
 @media(max-width:760px){.actions{gap:8px}.split{gap:28px}.hero{gap:30px}.actions a{padding:12px 8px}}
 @media(max-width:390px){.actions a{font-size:14px;gap:6px}.logo{font-size:16px}.brand{font-size:18px}.brand svg{width:20px}.card h3{font-size:17px}h1{font-size:33px}}
 @media(max-width:340px){.card .get{padding:10px 8px}.actions a{font-size:13px}.actions svg{display:none}}
+/* Worked examples */
+#examples .lineup{margin-bottom:12px}
+.intro,.subjects p,.specs p{color:var(--muted);font-size:15px}
+.one-press{position:relative;display:grid;grid-template-columns:1.52fr 1fr .85fr 1fr 1.52fr;gap:22px;align-items:center;padding:26px 48px 26px 26px;border-radius:14px;background:#e6eee1;color:var(--ink);margin:25px 0 9px;border:1px solid #cbd9c9;text-decoration:none}
+.one-press:hover{background:#dcead8;border-color:#9cbca6;text-decoration:none}
+.one-press>span>span{display:block;font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--green);margin-bottom:6px}
+.one-press b{font:normal 21px/1.35 Georgia,"Times New Roman",serif;white-space:nowrap}
+.one-press kbd{display:inline-block;background:var(--ink);color:#fffefa;font:600 11px var(--mono);border-radius:5px;padding:6px 8px;vertical-align:middle;margin-left:9px}
+.entry{border-right:1px solid #bdcfba}
+.launch{position:absolute;right:18px;top:14px;color:var(--green);font-size:19px}
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%}
+.subjects article{display:flex;flex-direction:column;align-items:flex-start;padding:21px 0 25px}
+.subjects article:nth-child(n+3){border-top:1px solid var(--line)}
+.subjects article:nth-last-child(-n+2){padding-bottom:0}
+.subjects h3{line-height:1.4}
+.subjects p{margin:6px 0 10px;flex:1}
+.subjects a{font-size:14px;font-weight:600;text-decoration:none}
+.subjects a:hover{text-decoration:underline}
+.subjects a span{white-space:nowrap}
+sup{line-height:0}
+.specs{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:7%}
+.specs p{margin-top:16px}
+.specs strong{color:var(--ink)}
+.numbers{font:14px/1.5 system-ui,-apple-system,sans-serif;overflow-wrap:normal}
+.numbers>div{display:grid;grid-template-columns:35% 1fr;column-gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.numbers>div:first-child{padding-top:0}
+.numbers dt{margin-top:0}
+.numbers dd{font-variant-numeric:tabular-nums}
+.specs .capacity{font-size:13px;margin-top:10px}
+@media(max-width:1100px){
+  .one-press{grid-template-columns:1.3fr 1fr .85fr 1fr 1.68fr;gap:15px;padding:22px 38px 22px 20px}
+  .one-press b{font-size:18px}
+  .one-press kbd{display:block;width:max-content;margin:6px 0 0}
+  .entry{align-self:stretch}
+  .specs{gap:5%;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+}
+@media(max-width:760px){
+  .subjects,.specs{grid-template-columns:1fr}
+  .specs{gap:25px}
+  .subjects article{padding:19px 0}
+  .subjects article:nth-child(2){border-top:1px solid var(--line)}
+  .subjects article:nth-last-child(2){padding-bottom:19px}
+  .one-press{grid-template-columns:1fr 1.4fr;gap:15px 9px;padding:18px;margin-top:19px}
+  .one-press kbd{display:inline-block;margin:0 0 0 12px}
+  .one-press .entry{grid-column:1/-1;border-right:0;border-bottom:1px solid #bdcfba;padding-bottom:14px}
+  .one-press b{font-size:clamp(16px,4.85vw,20px)}
+  .one-press .entry b{font-size:20px}
+  .one-press>span>span{margin-bottom:3px}
+  #examples .lineup{gap:4px}
+  .numbers>div{grid-template-columns:34% 1fr;column-gap:10px}
+}
+@media(max-width:360px){
+  .one-press{padding:14px 12px;grid-template-columns:.82fr 1.25fr}
+  .numbers{font-size:13px}
+}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol></svg>
 <div class="wrap">
 <header id="top"><a class="brand" href="#top" aria-label="NovaCAS home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 1Q14 14 0 17Q13 18 15 32Q17 19 30 16Q17 14 14 1Z"/><circle cx="26" cy="5" r="3.5"/></svg>NovaCAS<span class="version">9.5 Beta</span></a>
-<nav aria-label="Main"><a href="#downloads">Downloads</a><a href="#guide">Install</a><a href="#help">FAQ</a><a href="https://github.com/ricolalemon/NovaCAS">GitHub ↗</a></nav></header>
+<nav aria-label="Main"><a href="#examples">Examples</a><a href="#specs">Specs</a><a href="#downloads">Downloads</a><a href="#guide">Install</a><a href="#help">FAQ</a><a href="https://github.com/ricolalemon/NovaCAS">GitHub ↗</a></nav></header>
 <main><section class="hero">
 <div><div class="kicker">OFFLINE CAS &nbsp; / &nbsp; Z80</div>
 <h1>Symbolic math<br>for the <span>TI-84 Plus</span></h1>
-<p class="sub">Enter one expression to simplify it, find its roots, take a derivative and get an antiderivative. Everything runs on the calculator, even with the USB cable unplugged.</p>
+<p class="sub">Turn your monochrome TI-84 Plus into an offline computer algebra system. Type an expression and press <strong>ENTER</strong> once to see its simplified form, real roots, derivative and antiderivative.</p>
 <div class="actions"><a class="button" href="#downloads"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get the beta</a><a class="action" href="NovaCAS.html">Try in browser ↗</a></div>
-<p class="mini">Tested on the monochrome TI-84 Plus with TI-OS 2.53.</p></div>
+<p class="mini"><a href="#examples">Explore examples ↓</a> &nbsp; · &nbsp; <a href="#specs">System requirements</a></p></div>
 <figure class="replay" aria-label="TI-84 Plus screen recordings">
 <div class="stage"><div class="stage-top"><span><b class="dot"></b>TI-84 PLUS · 96 × 64</span><span id="idx">06 / 06</span></div>
 <div class="case"><canvas width="96" height="64" id="lcd" role="img" aria-label="Calculator display">Enable JavaScript to replay the keystrokes.</canvas></div>
@@ -115,6 +170,81 @@ a.get svg,.button svg{flex-shrink:0}
 <div class="caption" id="explain" aria-live="polite">The result is zero wherever the original expression exists.</div>
 <div class="controls"><button id="play">▶ Replay</button><input type="range" aria-label="Recorded keystroke" id="seek" value="88" max="88"><span id="key">ENTER</span></div></figcaption>
 </figure></section>
+<section class="band" id="examples" aria-labelledby="examples-title">
+<div class="lineup"><h2 id="examples-title">What can you calculate?</h2><a href="https://github.com/ricolalemon/NovaCAS/blob/main/MANUAL.md">Keypad guide ↗</a></div>
+<p class="intro">Open any example in the simulator to change the numbers, edit the expression or follow the keystrokes on your own calculator.</p>
+<a class="one-press" href="NovaCAS.html#example/home" aria-label="Try (x − 1)(x + 2) in the simulator and see all four results">
+  <span class="entry"><span>Expression</span><b>(x − 1)(x + 2)</b><kbd>ENTER ↵</kbd></span>
+  <span><span>Simplified</span><b>x² + x − 2</b></span>
+  <span><span>Real roots</span><b>−2, 1</b></span>
+  <span><span>Derivative</span><b>2x + 1</b></span>
+  <span><span>Antiderivative</span><b>x³/3 + x²/2 − 2x + C</b></span>
+  <span class="launch" aria-hidden="true">↗</span>
+</a>
+<div class="subjects">
+  <article>
+    <h3>Algebra</h3>
+    <p>Factor and divide polynomials, split rational expressions into partial fractions and eliminate variables with Gröbner bases. When a factor cancels, NovaCAS keeps track of excluded values.</p>
+    <a href="NovaCAS.html#example/hole">See why x = −2 stays excluded <span aria-hidden="true">↗</span></a>
+  </article>
+  <article>
+    <h3>Calculus</h3>
+    <p>Take higher derivatives and mixed partials. NovaCAS can find a substitution automatically, integrate by parts and evaluate nested integrals with symbolic bounds.</p>
+    <a href="NovaCAS.html#example/nestPoly">Evaluate a double integral with a variable upper bound <span aria-hidden="true">↗</span></a>
+  </article>
+  <article>
+    <h3>Equations and inequalities</h3>
+    <p>Solve equations and systems, find the intervals where an inequality holds, or compute numerical approximations to the complex roots of a polynomial.</p>
+    <a href="NovaCAS.html#example/composite">Solve e<sup>2x</sup> − 5e<sup>x</sup> + 6 = 0 <span aria-hidden="true">↗</span></a>
+  </article>
+  <article>
+    <h3>Limits and series</h3>
+    <p>Compare left and right limits, expand a function around a chosen point and evaluate finite sums, products and infinite series.</p>
+    <a href="NovaCAS.html#example/basel">Sum 1 + 1/4 + 1/9 + … to get π²/6 <span aria-hidden="true">↗</span></a>
+  </article>
+  <article>
+    <h3>Linear algebra</h3>
+    <p>Compute determinants and inverses, reduce matrices to row echelon form and find eigenvalues and eigenvectors. Keep a parameter in a determinant to see when the matrix becomes singular.</p>
+    <a href="NovaCAS.html#example/matrixDet">Compute a symbolic 2 × 2 determinant <span aria-hidden="true">↗</span></a>
+  </article>
+  <article>
+    <h3>Differential equations</h3>
+    <p>Solve first- and second-order linear equations with constant coefficients. Apply initial values or two boundary conditions, or separate variables in equations of the form y′ = P(x)yⁿ.</p>
+    <a href="NovaCAS.html#example/ode">Solve y″ + 2y′ + y = x² <span aria-hidden="true">↗</span></a>
+  </article>
+  <article>
+    <h3>Special functions</h3>
+    <p>Express solutions using Lambert W, integrate a Gaussian with the error function and work with Gamma, polygamma and Kummer’s confluent hypergeometric function.</p>
+    <a href="NovaCAS.html#example/twoRealW">Find both real solutions of xe<sup>x</sup> = −1/3 <span aria-hidden="true">↗</span></a>
+  </article>
+  <article>
+    <h3>Custom functions</h3>
+    <p>Save your own formulas as F, G and H on the calculator. Call one function inside another, differentiate a call or substitute several values at once.</p>
+    <a href="NovaCAS.html#example/rootD">Differentiate H(2, x) where H(a, b) = b<sup>1/a</sup> <span aria-hidden="true">↗</span></a>
+  </article>
+</div>
+</section>
+<section class="band specs" id="specs" aria-labelledby="specs-title">
+  <div>
+    <h2 id="specs-title">On the TI-84 Plus</h2>
+    <p>The entire calculation runs on the Z80. Once you’ve installed NovaCAS, you can unplug the cable and keep working. Press APPS to read fractions, radicals and exponents in textbook form.</p>
+    <p>The <a href="NovaCAS.html">browser simulator</a> runs the same Z80 program. Browse 104 editable examples in <strong>Commands</strong> or choose <strong>Key guide</strong> to see each button press.</p>
+    <p>NovaCAS is <a href="https://github.com/ricolalemon/NovaCAS">open source under the MIT license</a>. You can build the program and run the tests yourself.</p>
+  </div>
+  <div>
+    <dl class="numbers">
+      <div><dt>Tested hardware</dt><dd>Monochrome TI-84 Plus · TI-OS 2.53</dd></div>
+      <div><dt>Archive</dt><dd>122,660 bytes across 12 modules</dd></div>
+      <div><dt>RAM</dt><dd>13,186 bytes installed, plus 8,188 bytes at launch and space for temporary data</dd></div>
+      <div><dt>Input</dt><dd>Up to 69 characters per expression</dd></div>
+      <div><dt>Saved functions</dt><dd>3 functions with up to 8 arguments each</dd></div>
+      <div><dt>Point derivatives and Taylor series</dt><dd>Up to order 32</dd></div>
+      <div><dt>Numeric matrices</dt><dd>2 × 2 through 4 × 4</dd></div>
+      <div><dt>Exact integers</dt><dd>Up to 1,000 digits · <a href="NovaCAS.html#example/big">Try 2<sup>3321</sup> ↗</a></dd></div>
+    </dl>
+    <p class="capacity">Long expressions and large intermediate values can hit memory or coefficient limits sooner.</p>
+  </div>
+</section>
 <section class="band" id="downloads"><div class="lineup"><h2>Downloads</h2><a href="https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.0-beta.1/SHA256SUMS">SHA-256 checksums ↓</a></div>
 <div class="cards">
 <article class="card"><small>01 &nbsp;/&nbsp; CALCULATOR</small><h3>First install</h3><p>All 15 files, including empty storage for the functions F, G and H.</p><a class="get" aria-label="Download first install ZIP" href="https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.0-beta.1/@install_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@install_size@</span></article>
@@ -133,8 +263,8 @@ a.get svg,.button svg{flex-shrink:0}
 <p><a href="https://github.com/ricolalemon/NovaCAS/blob/main/INSTALL.md">Full installation and recovery guide ↗</a></p>
 </section>
 <section id="help" class="faq"><h2>Common questions</h2>
-<details open><summary>Will this run on my calculator?</summary><p>This build targets the monochrome TI-84 Plus. The TI-84 Plus CE uses a different processor. You can also <a href="NovaCAS.html">try the simulator</a> on a computer or phone.</p></details>
-<details><summary>How much space do I need?</summary><p>Allow 122,660 bytes in Archive and 13,186 bytes in RAM. Starting NOVA takes another 8,188 bytes of RAM. Leave extra room for the variable table and temporary data.</p></details>
+<details open><summary>Will this run on my calculator?</summary><p>Use the monochrome TI-84 Plus. The color TI-84 Plus CE uses a different processor and cannot run this build. You can also <a href="NovaCAS.html">try the simulator</a> on a computer or phone.</p></details>
+<details><summary>How much space do I need?</summary><p>Plan for 122,660 bytes in Archive and 21,374 bytes in RAM while NovaCAS is running. Leave extra RAM for the variable table and temporary data. See the <a href="#specs">memory breakdown</a> before transferring files.</p></details>
 <details><summary>What changed in 9.5?</summary><p>NovaCAS now substitutes known exponents before testing real powers, checks derivatives at corners and keeps domain restrictions when simplifying zero powers. Replay the six examples above to see the actual calculator screens.</p></details>
 <details><summary>What does CHECK POINT mean?</summary><p>NovaCAS could not establish what happens on both sides of the point. Check the one-sided limits before drawing a conclusion. A sharp corner and a smooth point can look similar after simplification.</p></details>
 <details><summary>How do I enter a command?</summary><p>Press APPS on the calculator. In the <a href="NovaCAS.html">simulator</a>, choose Commands for examples with editable arguments. Key guide shows the corresponding calculator buttons.</p></details>
