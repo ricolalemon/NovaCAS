@@ -1,0 +1,135 @@
+def compose(k,b,o):
+    n=M[M_ORDER]
+    p=o+16
+    a=W[p]
+    if k=='^':
+        if val(b)<=16:
+            W[o]=1
+            j=val(b)
+            while j:
+                convolution(o,p)
+                j=j-1
+            return 1
+        restrict(a,SNZ)
+        W[o]=power(a,b)
+    elif k==KABS or k==KSIGN:
+        s=signs(a)
+        if s!=SPOS and s!=SNEG:
+            error("NONSMOOTH POINT")
+        if k==KSIGN:
+            W[o]=1 if s==SPOS else NEG
+            return 1
+        i=0
+        while i<=n:
+            W[o+i]=W[p+i] if s==SPOS else neg(W[p+i])
+            i=i+1
+        return 1
+    elif k==KSIN or k==KCOS or k==KSINH or k==KCOSH or k==KTAN or k==KTANH:
+        return trigseries(k,o)
+    elif k==KEXP or k==KLN:
+        W[o]=unary(k,a)
+    elif not a:
+        return maclaurin(k,o)
+    else:
+        error("USE ZERO CENTER")
+    i=1
+    while i<=n:
+        r=0
+        j=1
+        while j<=i:
+            if W[p+j]:
+                if k=='^':
+                    c=sub(mul(add(b,1),small(j)),small(i))
+                elif k==KEXP:
+                    c=small(j)
+                elif j==i:
+                    r=add(r,mul(small(i),W[p+i]))
+                    break
+                else:
+                    c=qneg(small(i-j))
+                r=add(r,mul(c,mul(W[p+j],W[o+i-j])))
+            j=j+1
+        d=small(i)
+        if k!=KEXP:
+            d=mul(d,a)
+        W[o+i]=divi(r,d)
+        i=i+1
+    return 1
+
+def trigseries(k,o):
+    n=M[M_ORDER]
+    p=o+16
+    c=o+32
+    s=1
+    tag=KSIN
+    if k>=KSINH:
+        tag=KSINH
+        s=NEG
+    W[o]=unary(tag,W[p])
+    W[c]=unary(tag+1,W[p])
+    i=1
+    while i<=n:
+        r=0
+        t=0
+        j=1
+        while j<=i:
+            if W[p+j]:
+                h=mul(small(j),W[p+j])
+                r=add(r,mul(h,W[c+i-j]))
+                t=sub(t,mul(h,W[o+i-j]))
+            j=j+1
+        W[o+i]=divi(r,small(i))
+        W[c+i]=divi(mul(s,t),small(i))
+        i=i+1
+    if k==tag+1:
+        i=0
+        while i<=n:
+            W[o+i]=W[c+i]
+            i=i+1
+    elif k==KTAN or k==KTANH:
+        restrict(W[c],SNZ)
+        i=0
+        while i<=n:
+            r=W[o+i]
+            j=1
+            while j<=i:
+                r=sub(r,mul(W[c+j],W[o+i-j]))
+                j=j+1
+            W[o+i]=divi(r,W[c])
+            i=i+1
+    return 1
+
+def maclaurin(k,o):
+    if k!=KSI and k!=KATAN and k!=KATANH and k!=KERF and k!=KERFI and k!=KASIN and k!=KASINH:
+        error("NO SERIES RULE")
+    c=1
+    if k==KERF or k==KERFI:
+        c=divi(2,power(PI,HALF))
+    n=M[M_ORDER]
+    t=o+32
+    emptyvec(t)
+    W[t]=1
+    j=1
+    while j<=n:
+        convolution(t,o+16)
+        if j&1:
+            i=j
+            while i<=n:
+                if W[t+i]:
+                    W[o+i]=add(W[o+i],mul(c,W[t+i]))
+                i=i+1
+            if j+2<=n:
+                a=small(j)
+                b=small(j+2)
+                r=divi(a,b)
+                if k==KSI:
+                    r=divi(r,mul(b,small(j+1)))
+                if k==KERF or k==KERFI:
+                    r=mul(r,divi(2,small(j+1)))
+                if k==KASIN or k==KASINH:
+                    r=mul(r,divi(a,small(j+1)))
+                if k==KSI or k==KATAN or k==KERF or k==KASINH:
+                    r=neg(r)
+                c=mul(c,r)
+        j=j+1
+    return 1

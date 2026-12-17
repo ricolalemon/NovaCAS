@@ -1,0 +1,200 @@
+# Reduce P(x)*F(g(x)) when g is quadratic. Polynomial division gives
+# P=g'Q+r, with constant r. Integration by parts reduces the degree by
+# two: Q*H(g) - integral(Q'*H(g)) + r*integral(F(g)), where H'=F.
+def moments2(f,p):
+    k=kind(f)
+    g=left(f)
+    a=expand(g)
+    b=coeff(a,1)
+    d=diff(a)
+    restrict(coeff(a,2),SNZ)
+    if k==KEXP:
+        return expmoment(f,p,a,b)
+    v=0
+    z=0
+    w=0
+    while p:
+        q=dividepoly(p,d,2)
+        if q==NIL:
+            return NIL
+        r=sub(coeff(p,0),mul(b,coeff(q,0)))
+        if k==kind(f):
+            z=add(z,r)
+        else:
+            w=add(w,r)
+        if not q:
+            break
+        if k==KSIN:
+            k=KCOS
+            q=neg(q)
+        elif k==KCOS:
+            k=KSIN
+        v=add(v,mul(q,node(k,g,0)))
+        p=expand(neg(diff(q)))
+    if z:
+        value=fresnel(kind(f),a)
+        v=add(v,mul(z,value))
+    if w:
+        other=KSIN if kind(f)==KCOS else KCOS
+        v=add(v,mul(w,fresnel(other,a)))
+    return v
+
+# Normalization follows FRESNELC(t)=int_0^t cos(pi*s^2/2) ds, and
+# analogously for S. The signed quadratic phase may be shifted/scaled.
+def fresnel(k,u):
+    a=coeff(u,2)
+    restrict(a,SNZ)
+    b=divi(coeff(u,1),mul(2,a))
+    c=sub(coeff(u,0),mul(a,sq(b)))
+    r=power(divi(mul(2,absolute(a)),PI),HALF)
+    t=mul(r,add(M[M_VAR],b))
+    x=node(KFRESNELC,t,0)
+    y=mul(unary(KSIGN,a),node(KFRESNELS,t,0))
+    p=unary(KCOS,c)
+    q=unary(KSIN,c)
+    if k==KSIN:
+        return divi(add(mul(q,x),mul(p,y)),r)
+    return divi(sub(mul(p,x),mul(q,y)),r)
+
+# Recognize powers of log/trig functions after peeling off a complete
+# derivative. A factor with a variable left in the quotient is rejected.
+def compoundpowers(u):
+    t=u
+    while t!=1:
+        f=head(t,'*')
+        t=rest(t,'*',1)
+        a=baseof(f)
+        k=kind(a)
+        if k!=KLN and k!=KTAN and k!=KSIN and k!=KCOS:
+            continue
+        e=exponent(f)
+        if kind(e)!=NUM:
+            continue
+        g=left(a)
+        r=without(u,f)
+        if k==KLN and e==1:
+            w=dilog(g,r)
+            if w!=NIL:
+                return w
+        if k==KLN and not signed(e) and val(e)<=8 and (baseof(r)==g or r==1):
+            z=logweighted(u,g,e,r)
+            if z!=NIL:
+                return z
+        if k==KLN and val(e)>=2 and val(e)<=8 and degree(g)==1 and degree(r)<=12:
+            return logmoments(g,val(e),r)
+        if k==KLN and e!=NEG and (val(e)>8 or e==1):
+            continue
+        if (k==KSIN or k==KCOS) and not signed(e):
+            if val(e)>=2 and val(e)<=40:
+                z=wavemix(k,g,val(e),r)
+                if z!=NIL:
+                    return z
+            continue
+        if k==KTAN and (val(e)<=1 or val(e)>12):
+            continue
+        ratio=chainratio(r,g)
+        if ratio==NIL:
+            continue
+        if k==KLN:
+            if e==NEG:
+                return mul(ratio,node(KEI,a,0))
+            v=logseries(g,val(e))
+        else:
+            v=trigpowers(k,g,e)
+        if v!=NIL:
+            return mul(ratio,v)
+    return NIL
+
+def chainratio(r,g):
+    M[M_GUARD]=1
+    d=diff(g)
+    M[M_GUARD]=0
+    if not d:
+        return NIL
+    t=divi(r,d)
+    if uses(t):
+        return NIL
+    w=separate(t,1)
+    if w!=1:
+        restrict(w,SNZ)
+    return t
+
+def dilog(g,r):
+    t=sub(1,g)
+    if not uses(t) or not uses(r):
+        return NIL
+    c=chainratio(mul(t,r),t)
+    if c==NIL:
+        return NIL
+    if degree(t)<=12 and mul(node(KLN,g,0),r)==M[M_SPECIAL]:
+        den=separate(r,1)
+        if degree(den)==1:
+            M[M_REMOVABLE]=den
+            M[M_TRY]=g
+    return neg(mul(c,node(KLI2,t,0)))
+
+def logseries(g,m):
+    y=node(KLN,g,0)
+    w=1
+    k=0
+    while k<m:
+        k=k+1
+        w=sub(power(y,small(k)),mul(small(k),w))
+    return mul(g,w)
+
+def trigpowers(k,g,e):
+    f=node(k,g,0)
+    if k==KTAN:
+        n=val(e)
+        z=neg(logabs(unary(KCOS,g))) if n&1 else g
+        j=n&1
+        while j<n:
+            j=j+2
+            t=small(j-1)
+            z=sub(divi(power(f,t),t),z)
+        return z
+    n=val(qneg(e))
+    if n>12:
+        return NIL
+    if k==KCOS:
+        v=unary(KSIN,g)
+        w=divi(add(1,v),f)
+    else:
+        v=neg(unary(KCOS,g))
+        w=node(KTAN,mul(HALF,g),0)
+    z=logabs(w) if n&1 else 0
+    j=n&1
+    while j<n:
+        j=j+2
+        b=small(j-1)
+        z=divi(add(divi(v,power(f,b)),mul(small(j-2),z)),b)
+    return z
+
+# Integral of polynomial times log(affine)^m. Translate to y=g(x)
+# before reducing log powers, with no introduced symbolic variable.
+def logmoments(g,m,p):
+    d=diff(g)
+    restrict(d,SNZ)
+    x=M[M_VAR]
+    if g!=x:
+        origin=replace(g,x,0)
+        p=replace(p,x,divi(sub(x,origin),d))
+    p=expand(p)
+    y=node(KLN,g,0)
+    r=0
+    while p:
+        t=head(p,'+')
+        n=degree(t)
+        if n>12:
+            return NIL
+        c=divi(t,power(x,small(n)))
+        a=small(n+1)
+        k=0
+        w=1
+        while k<m:
+            k=k+1
+            w=sub(power(y,small(k)),mul(qdiv(small(k),a),w))
+        z=mul(divi(c,a),mul(power(g,a),w))
+        r=add(r,z)
+        p=rest(p,'+',0)
+    return divi(r,d)

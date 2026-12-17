@@ -1,0 +1,110 @@
+# Substitute constant arguments in the raw tree, before power and
+# domain inference. Protect the variable of differentiation and never
+# descend into a nested binder. A later simultaneous replacement handles
+# remaining symbolic arguments and free variables in stored definitions.
+KREADY=125
+def specialize(t,v,r,x):
+    k=kind(t)
+    # A slot can hide free parameters absent from the argument list.
+    # Pass the outer binding to apply, shielding its formal variables.
+    if not x and k>=KF and k<=KH:
+        a=evalnode(specialize(left(t),v,r,0))
+        return node(KREADY,apply(k,a,specialize(right(t),v,r,0),v,r),0)
+    if not (bits(t)&bits(v)):
+        return t
+    if k==VAR:
+        if not (bits(t)&bits(x)):
+            a=replace(t,v,r)
+            if not bits(a):
+                return a
+        return t
+    if (k==KDER or k==KDIFF) and not x:
+        return node(KREADY,atderivative(left(t),right(t),v,r),0)
+    if k>=128 and k!=KSIMP and k!=KEXPAND and k!=KFACTOR and k!=KINV and k!=KDOM:
+        return t
+    return node(k,specialize(left(t),v,r,x),specialize(right(t),v,r,x))
+
+# Only specialize a single differentiation direction. Mixed partials
+# keep the regular command's lexical binding of every variable.
+def atderivative(t,args,v,r):
+    x=X
+    h=args
+    if h and kind(left(h))==VAR:
+        x=left(h)
+        h=right(h)
+    if h and (right(h) or kind(left(h))==VAR):
+        return derivative(boundexpr(t,bits(v)),args)
+    n=val(left(h)) if h else 1
+    p=replace(x,v,r) if v else x
+    if not v:
+        i=M_EQ
+        while i<M_EQ+(M[M_EQS]<<1):
+            if M[i]==x:
+                p=M[i+1]
+            i=i+2
+    u=boundexpr(specialize(t,v,r,x),bits(v))
+    if n and n<=32 and not bits(p) and corners(u,x):
+        old=M[M_VAR]
+        M[M_VAR]=x
+        y=pointderiv(u,x,p,n)
+        M[M_VAR]=old
+        return y
+    return derivative(u,args)
+
+def corners(t,x):
+    if not (bits(t)&bits(x)) or t==x:
+        return 0
+    if kind(t)==KABS or kind(t)==KSIGN:
+        return 1
+    return corners(left(t),x) or corners(right(t),x)
+
+# On each open side, a smooth inner expression has the sign of its
+# first nonzero Taylor coefficient times the appropriate parity.
+# No numeric sampling. A symbolic sign that cannot be proved is a miss.
+def localsign(u,x,p,side):
+    j=0
+    s=1
+    while u:
+        y=signs(replace(u,x,p))
+        if y==SPOS:
+            return s
+        if y==SNEG:
+            return qneg(s)
+        if y!=SZERO or j>=8:
+            error("CHECK POINT")
+        u=diff(u)
+        s=qmul(s,side)
+        j=j+1
+    return 0
+
+def localbranch(u,x,p,side):
+    if not (bits(u)&bits(x)) or u==x:
+        return u
+    k=kind(u)
+    a=localbranch(left(u),x,p,side)
+    if k==KABS or k==KSIGN:
+        s=localsign(a,x,p,side)
+        return mul(a,s) if k==KABS else s
+    return rebuild(k,a,localbranch(right(u),x,p,side))
+
+def samepoint(a,b):
+    if a!=b:
+        if signs(sub(a,b))&SZERO:
+            error("CHECK POINT")
+        error("UNDEFINED IN REALS")
+
+# A point derivative needs continuity of the complete expression, not
+# differentiability of every child. Check all lower orders as well.
+def pointderiv(u,x,p,n):
+    value=replace(u,x,p)
+    a=localbranch(u,x,p,NEG)
+    b=localbranch(u,x,p,1)
+    samepoint(value,replace(a,x,p))
+    samepoint(value,replace(b,x,p))
+    while n:
+        a=diff(a)
+        b=diff(b)
+        value=replace(a,x,p)
+        samepoint(value,replace(b,x,p))
+        n=n-1
+    return value

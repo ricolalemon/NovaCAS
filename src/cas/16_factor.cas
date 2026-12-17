@@ -1,0 +1,199 @@
+# Integer prime factorization. Discard unsuccessful trial divisions
+# immediately so storage consumption depends on the actual factors.
+def factorint(n):
+    if signed(n):
+        x=factorint(qneg(n))
+        return node('*',NEG,x)
+    if not n or n==1:
+        return n
+    d=2
+    while d<=181:
+        m=size()
+        a=small(d)
+        if signed(qadd(n,qneg(qmul(a,a)))):
+            trim(m)
+            break
+        trim(m)
+        a=small(d)
+        p=qdiv(n,a)
+        if kind(p)==NUM:
+            j=1
+            while kind(p)==NUM and p!=1:
+                n=p
+                p=qdiv(n,a)
+                j=j+1
+            if n==a:
+                return node('^',a,small(j))
+            j=j-1
+            u=a if j==1 else node('^',a,small(j))
+            return node('*',u,factorint(n))
+        trim(m)
+        d=d+1 if d==2 else d+2
+    return n
+
+def exactroot(n,d):
+    if n==1:
+        return 1
+    f=factorint(n)
+    r=1
+    while f!=1:
+        t=head(f,'*')
+        e=qdiv(exponent(t),d)
+        if kind(e)==RAT:
+            return NIL
+        r=qmul(r,power(baseof(t),e))
+        f=rest(f,'*',1)
+    return r
+
+# For reduced rational exponents, a negative real base is permitted
+# exactly for odd denominators. Handle the sign before extracting.
+def realpower(a,b):
+    d=right(b)
+    if signed(a):
+        if not (right(d)&1):
+            error("NOT REAL")
+        t=power(qneg(a),b)
+        return neg(t) if right(left(b))&1 else t
+    if val(d)<=15:
+        if kind(a)==RAT:
+            p=exactroot(left(a),d)
+            q=exactroot(right(a),d)
+            if p!=NIL and q!=NIL:
+                return power(qdiv(p,q),left(b))
+        else:
+            p=exactroot(a,d)
+            if p!=NIL:
+                return power(p,left(b))
+    return node('^',a,b)
+
+def loginteger(u):
+    if u==1:
+        return 0
+    f=factorint(u)
+    a=f
+    n=0
+    while a!=1:
+        t=head(a,'*')
+        e=exponent(t)
+        if not n:
+            n=e
+        else:
+            r=qdiv(n,e)
+            n=e if kind(r)==NUM else qdiv(e,right(r))
+        if n==1:
+            return node(KLN,u,0)
+        a=rest(a,'*',1)
+    a=f
+    v=1
+    while a!=1:
+        t=head(a,'*')
+        v=qmul(v,power(baseof(t),qdiv(exponent(t),n)))
+        a=rest(a,'*',1)
+    return mul(n,node(KLN,v,0))
+
+def factor(v):
+    if kind(v)==NUM:
+        return factorint(v)
+    if kind(v)==RAT:
+        return node('/',factorint(left(v)),factorint(right(v)))
+    u=expand(v)
+    z=factorout(u)
+    if z!=u:
+        t=z
+        while t!=1:
+            last=head(t,'*')
+            if kind(last)=='+' and last!=u:
+                return mul(without(z,last),factor(last))
+            t=rest(t,'*',1)
+        return z
+    if kind(u)!='+':
+        return u
+    if not right(u):
+        return u
+    z=oddfactor(u)
+    if z!=NIL:
+        return z
+    # Difference of squares over a polynomial or symbolic coefficient ring.
+    p=left(u)
+    q=right(u)
+    if signed(lead(p)):
+        r=p
+        p=q
+        q=r
+    if signed(lead(q)):
+        a=perfectroot(p)
+        b=perfectroot(neg(q))
+        if a!=NIL and b!=NIL:
+            x=add(a,b)
+            y=sub(a,b)
+            if degree(u)>2 and degree(u)<=12:
+                x=factor(x)
+                y=factor(y)
+            return mul(x,y)
+    if degree(u)==2:
+        a=coeff(u,2)
+        b=coeff(u,1)
+        c=coeff(u,0)
+        d=sub(sq(b),mul(small(4),mul(a,c)))
+        r=perfectroot(d)
+        if r!=NIL and numeric(a) and a:
+            m=divi(add(b,r),mul(2,a))
+            n=divi(sub(b,r),mul(2,a))
+            return mul(a,mul(add(M[M_VAR],m),add(M[M_VAR],n)))
+    if degree(u)>2 and degree(u)<=10 and begin():
+        z=ratfactor(u)
+        commit()
+        return z
+    return u
+
+# Rational root theorem. A candidate must pass an exact polynomial
+# division. Retain an unfactored cofactor if trials are exhausted.
+def ratfactor(u):
+    c=coeff(u,0)
+    a=coeff(u,degree(u))
+    if kind(c)!=NUM or kind(a)!=NUM or not c or not a:
+        return u
+    i=1
+    while i<=12:
+        checkpoint=size()
+        p=small(i)
+        if kind(qdiv(c,p))==NUM:
+            j=1
+            while j<=4:
+                d=small(j)
+                r=qdiv(p,d)
+                if kind(qdiv(a,d))==NUM and (j==1 or (kind(r)==RAT and right(r)==d)):
+                    l=add(M[M_VAR],r)
+                    q=polydiv(u,l)
+                    if q==NIL:
+                        l=sub(M[M_VAR],r)
+                        q=polydiv(u,l)
+                    if q!=NIL:
+                        if degree(q)>2:
+                            q=ratfactor(q)
+                        else:
+                            q=factor(q)
+                        return mul(l,q)
+                j=j+1
+        trim(checkpoint)
+        i=i+1
+    return u
+
+def oddfactor(u):
+    # A^n-B^n, and A^n+B^n for odd n. This also exposes a
+    # linear pole for the partial fraction engine.
+    if kind(right(u))!='+':
+        m=body(left(u))
+        n=body(right(u))
+        if kind(m)=='^' and kind(n)=='^' and right(m)==right(n):
+            e=val(right(m))
+            if e>=3 and e<=9 and e&1 and absolute(lead(left(u)))==1 and absolute(lead(right(u)))==1:
+                a=mul(lead(left(u)),left(m))
+                b=neg(mul(lead(right(u)),left(n)))
+                h=1
+                j=1
+                while j<e:
+                    h=add(mul(a,h),power(b,small(j)))
+                    j=j+1
+                return mul(sub(a,b),expand(h))
+    return NIL

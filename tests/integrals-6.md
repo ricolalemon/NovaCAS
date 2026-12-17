@@ -1,0 +1,27 @@
+# New antiderivatives in 6.0
+
+| Input | Result |
+| --- | --- |
+| `COS((X+5)^7)+X` | `(X+5)*RE(HYP1F1(1/7,1+1/7,i*(X+5)^7))+X^2/2+C` |
+| `COS(EXP(X))+((X+5)^7)` | `CI(ABS(EXP(X)))+(X+5)^8/8+C` |
+| `COS(EXP(X))+(3*X+1)` | `CI(ABS(EXP(X)))+3*(X^2/2)+X+C` |
+| `COS(EXP(X))+X` | `CI(ABS(EXP(X)))+X^2/2+C` |
+| `COS(EXP(X))-(X^3+1)` | `CI(ABS(EXP(X)))-X^4/4-X+C` |
+| `COS(X^12)+(X^(-2))` | `X*RE(HYP1F1(1/12,1+1/12,i*X^12))+(-1/X)+C` |
+| `COS(X^12)+X` | `X*RE(HYP1F1(1/12,1+1/12,i*X^12))+X^2/2+C` |
+| `COS(X^12)-(X^(-2))` | `X*RE(HYP1F1(1/12,1+1/12,i*X^12))-(-1/X)+C` |
+| `COS(X^2)+X` | `SQRT(PI/2)*FRESNELC(X/SQRT(PI/2))+X^2/2+C` |
+| `COS(X^3+1)+X` | `X*RE(EXP(i)*HYP1F1(1/3,1+1/3,i*X^3))+X^2/2+C` |
+| `EXP(EXP(X))+X` | `EI(EXP(X))+X^2/2+C` |
+| `EXP(X^2)+X` | `SQRT(PI)*ERFI(X)/2+X^2/2+C` |
+| `EXP(X^3+1)+X` | `X*EXP(1)*HYP1F1(1/3,1+1/3,X^3)+X^2/2+C` |
+| `SIN((X+5)^7)+X` | `(X+5)*IM(HYP1F1(1/7,1+1/7,i*(X+5)^7))+X^2/2+C` |
+| `SIN(EXP(X))+X` | `SI(EXP(X))+X^2/2+C` |
+| `SIN(X^12)+(X+2)` | `X*IM(HYP1F1(1/12,1+1/12,i*X^12))+X^2/2+2*X+C` |
+| `SIN(X^12)+(X/(X+1))` | `X*IM(HYP1F1(1/12,1+1/12,i*X^12))+(X-(X+1-X)*LN(ABS(X+1)))+C` |
+| `SIN(X^12)+X` | `X*IM(HYP1F1(1/12,1+1/12,i*X^12))+X^2/2+C` |
+| `SIN(X^12)-(SIN(X))` | `X*IM(HYP1F1(1/12,1+1/12,i*X^12))-(-COS(X))+C` |
+| `SIN(X^2)+X` | `SQRT(PI/2)*FRESNELS(X/SQRT(PI/2))+X^2/2+C` |
+| `SIN(X^2)-(X^3+1)` | `SQRT(PI/2)*FRESNELS(X/SQRT(PI/2))-X^4/4-X+C` |
+| `SIN(X^3+1)+(X^2)` | `X*IM(EXP(i)*HYP1F1(1/3,1+1/3,i*X^3))+X^3/3+C` |
+| `SIN(X^3+1)+X` | `X*IM(EXP(i)*HYP1F1(1/3,1+1/3,i*X^3))+X^2/2+C` |

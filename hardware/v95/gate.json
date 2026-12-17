@@ -1,0 +1,1192 @@
+{
+  "program_sha256": "d47d4d96ecaae0bcbfa4194bb4ce5469285fa9ebecbe92deb7d4a56ff1cb1016",
+  "preview_sha256": "a65f0c7a8b8a8d9615f95fc4ce386606d75c3231996f95bb74fdca33404a1cf1",
+  "passed": true,
+  "checks": {
+    "powers_direct": true,
+    "powers_single": true,
+    "powers_double": true,
+    "product_derivative": true,
+    "difference_quotient": true,
+    "abs_corner_excluded": true,
+    "zero_power_domain": true,
+    "zero_to_zero": true,
+    "removable_hole": true,
+    "improper_interval_flagged": true,
+    "sinc_limit": true
+  },
+  "pairs": 49,
+  "mismatches": {
+    "direct": 0,
+    "single": 0,
+    "double": 0
+  },
+  "key_sequences": 14,
+  "compared_frames": 181,
+  "replay": [
+    {
+      "expr": "SIMP(0^2)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "1",
+        "0",
+        "x²",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "Y=0"
+      ],
+      "frame_count": 7,
+      "last_lcd_sha256": "29bec4d9675f45bce02b9ee2ccbc6679a46f985b4f07b3d964373c2cdcd59965"
+    },
+    {
+      "expr": "AT(0^X:X:2)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "7",
+        "0",
+        "^",
+        "X,T,θ,n",
+        "PRGM",
+        "X,T,θ,n",
+        "PRGM",
+        "2",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "Y=0"
+      ],
+      "frame_count": 12,
+      "last_lcd_sha256": "29bec4d9675f45bce02b9ee2ccbc6679a46f985b4f07b3d964373c2cdcd59965"
+    },
+    {
+      "expr": "SIMP((-1)^2)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "1",
+        "(",
+        "−",
+        "1",
+        ")",
+        "x²",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "Y=1"
+      ],
+      "frame_count": 10,
+      "last_lcd_sha256": "1057bb01ea6edae472728847047ea61a4407fabbb6a573a84f37be8314b0c31b"
+    },
+    {
+      "expr": "AT((-1)^X:X:2)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "7",
+        "(",
+        "−",
+        "1",
+        ")",
+        "^",
+        "X,T,θ,n",
+        "PRGM",
+        "X,T,θ,n",
+        "PRGM",
+        "2",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "Y=1"
+      ],
+      "frame_count": 15,
+      "last_lcd_sha256": "1057bb01ea6edae472728847047ea61a4407fabbb6a573a84f37be8314b0c31b"
+    },
+    {
+      "expr": "AT(X^Y:X:-1:Y:2)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "7",
+        "X,T,θ,n",
+        "^",
+        ",",
+        "PRGM",
+        "X,T,θ,n",
+        "PRGM",
+        "−",
+        "1",
+        "PRGM",
+        ",",
+        "PRGM",
+        "2",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "Y=1"
+      ],
+      "frame_count": 17,
+      "last_lcd_sha256": "1057bb01ea6edae472728847047ea61a4407fabbb6a573a84f37be8314b0c31b"
+    },
+    {
+      "expr": "AT(DER(X*ABS(X)):X:0)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "7",
+        "APPS",
+        "3",
+        "X,T,θ,n",
+        "×",
+        "2nd 0",
+        "4",
+        "X,T,θ,n",
+        ")",
+        ")",
+        "PRGM",
+        "X,T,θ,n",
+        "PRGM",
+        "0",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "Y=0"
+      ],
+      "frame_count": 18,
+      "last_lcd_sha256": "29bec4d9675f45bce02b9ee2ccbc6679a46f985b4f07b3d964373c2cdcd59965"
+    },
+    {
+      "expr": "LIM(X*ABS(X)/X:0)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "8",
+        "X,T,θ,n",
+        "×",
+        "2nd 0",
+        "4",
+        "X,T,θ,n",
+        ")",
+        "÷",
+        "X,T,θ,n",
+        "PRGM",
+        "0",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "LIM=0"
+      ],
+      "frame_count": 15,
+      "last_lcd_sha256": "1ccae086f4b7870580015bd503a9b2cd2de5cb4690b9773a47ee6a243955a5a7"
+    },
+    {
+      "expr": "AT(DER(ABS(X)):X:0)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "7",
+        "APPS",
+        "3",
+        "2nd 0",
+        "4",
+        "X,T,θ,n",
+        ")",
+        ")",
+        "PRGM",
+        "X,T,θ,n",
+        "PRGM",
+        "0",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "UNDEFINED IN REALS"
+      ],
+      "frame_count": 16,
+      "last_lcd_sha256": "a5e5f704514a3e52499ba55505893ae109b3f9bde2e05abc429428f382adff75"
+    },
+    {
+      "expr": "X^0-1",
+      "keys": [
+        "CLEAR",
+        "X,T,θ,n",
+        "^",
+        "0",
+        "−",
+        "1",
+        "ENTER"
+      ],
+      "z80_output": [
+        "Y=0",
+        "WHERE X<>0",
+        "X=ALL IN DOMAIN",
+        "D=0",
+        "I=0+C"
+      ],
+      "frame_count": 7,
+      "last_lcd_sha256": "960b98e24320bb9905e24e749ac7d23c29a3f45e1836dad1c1dfa40a7b389a09"
+    },
+    {
+      "expr": "SCAN(X^0-1)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "5",
+        "X,T,θ,n",
+        "^",
+        "0",
+        "−",
+        "1",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "Y=0",
+        "WHERE X<>0",
+        "X=ALL IN DOMAIN",
+        "D=0",
+        "I=0+C"
+      ],
+      "frame_count": 10,
+      "last_lcd_sha256": "960b98e24320bb9905e24e749ac7d23c29a3f45e1836dad1c1dfa40a7b389a09"
+    },
+    {
+      "expr": "SIMP(0^0)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "1",
+        "0",
+        "^",
+        "0",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "UNDEFINED IN REALS"
+      ],
+      "frame_count": 8,
+      "last_lcd_sha256": "a5e5f704514a3e52499ba55505893ae109b3f9bde2e05abc429428f382adff75"
+    },
+    {
+      "expr": "AT((X^2-1)/(X-1):X:1)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "7",
+        "(",
+        "X,T,θ,n",
+        "x²",
+        "−",
+        "1",
+        ")",
+        "÷",
+        "(",
+        "X,T,θ,n",
+        "−",
+        "1",
+        ")",
+        "PRGM",
+        "X,T,θ,n",
+        "PRGM",
+        "1",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "UNDEFINED IN REALS"
+      ],
+      "frame_count": 21,
+      "last_lcd_sha256": "a5e5f704514a3e52499ba55505893ae109b3f9bde2e05abc429428f382adff75"
+    },
+    {
+      "expr": "INT(1/X:-1:1)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "2",
+        "1",
+        "÷",
+        "X,T,θ,n",
+        "PRGM",
+        "−",
+        "1",
+        "PRGM",
+        "1",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "CHECK INTERVAL"
+      ],
+      "frame_count": 13,
+      "last_lcd_sha256": "1b326b55cc72dcba45fe0ed44ceb7013585983ec5263944faca377016a469a52"
+    },
+    {
+      "expr": "LIM(SIN(X)/X:0)",
+      "keys": [
+        "CLEAR",
+        "APPS",
+        "8",
+        "SIN",
+        "X,T,θ,n",
+        ")",
+        "÷",
+        "X,T,θ,n",
+        "PRGM",
+        "0",
+        ")",
+        "ENTER"
+      ],
+      "z80_output": [
+        "LIM=1"
+      ],
+      "frame_count": 12,
+      "last_lcd_sha256": "94c2d281b34292630e42d4782dede730605344f05863d2c073f371b91492dd81"
+    }
+  ],
+  "powers": [
+    {
+      "base": -3,
+      "exponent": -2,
+      "expected": "Y=1/9",
+      "direct": {
+        "input": "SIMP((-3)^(-2))",
+        "output": "Y=1/9"
+      },
+      "single": {
+        "input": "AT((-3)^X:X:-2)",
+        "output": "Y=1/9"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-3:Y:-2)",
+        "output": "Y=1/9"
+      }
+    },
+    {
+      "base": -3,
+      "exponent": -1,
+      "expected": "Y=-1/3",
+      "direct": {
+        "input": "SIMP((-3)^(-1))",
+        "output": "Y=-1/3"
+      },
+      "single": {
+        "input": "AT((-3)^X:X:-1)",
+        "output": "Y=-1/3"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-3:Y:-1)",
+        "output": "Y=-1/3"
+      }
+    },
+    {
+      "base": -3,
+      "exponent": 0,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP((-3)^0)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT((-3)^X:X:0)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-3:Y:0)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": -3,
+      "exponent": 1,
+      "expected": "Y=-3",
+      "direct": {
+        "input": "SIMP((-3)^1)",
+        "output": "Y=-3"
+      },
+      "single": {
+        "input": "AT((-3)^X:X:1)",
+        "output": "Y=-3"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-3:Y:1)",
+        "output": "Y=-3"
+      }
+    },
+    {
+      "base": -3,
+      "exponent": 2,
+      "expected": "Y=9",
+      "direct": {
+        "input": "SIMP((-3)^2)",
+        "output": "Y=9"
+      },
+      "single": {
+        "input": "AT((-3)^X:X:2)",
+        "output": "Y=9"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-3:Y:2)",
+        "output": "Y=9"
+      }
+    },
+    {
+      "base": -3,
+      "exponent": 3,
+      "expected": "Y=-27",
+      "direct": {
+        "input": "SIMP((-3)^3)",
+        "output": "Y=-27"
+      },
+      "single": {
+        "input": "AT((-3)^X:X:3)",
+        "output": "Y=-27"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-3:Y:3)",
+        "output": "Y=-27"
+      }
+    },
+    {
+      "base": -3,
+      "exponent": 4,
+      "expected": "Y=81",
+      "direct": {
+        "input": "SIMP((-3)^4)",
+        "output": "Y=81"
+      },
+      "single": {
+        "input": "AT((-3)^X:X:4)",
+        "output": "Y=81"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-3:Y:4)",
+        "output": "Y=81"
+      }
+    },
+    {
+      "base": -2,
+      "exponent": -2,
+      "expected": "Y=1/4",
+      "direct": {
+        "input": "SIMP((-2)^(-2))",
+        "output": "Y=1/4"
+      },
+      "single": {
+        "input": "AT((-2)^X:X:-2)",
+        "output": "Y=1/4"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-2:Y:-2)",
+        "output": "Y=1/4"
+      }
+    },
+    {
+      "base": -2,
+      "exponent": -1,
+      "expected": "Y=-1/2",
+      "direct": {
+        "input": "SIMP((-2)^(-1))",
+        "output": "Y=-1/2"
+      },
+      "single": {
+        "input": "AT((-2)^X:X:-1)",
+        "output": "Y=-1/2"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-2:Y:-1)",
+        "output": "Y=-1/2"
+      }
+    },
+    {
+      "base": -2,
+      "exponent": 0,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP((-2)^0)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT((-2)^X:X:0)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-2:Y:0)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": -2,
+      "exponent": 1,
+      "expected": "Y=-2",
+      "direct": {
+        "input": "SIMP((-2)^1)",
+        "output": "Y=-2"
+      },
+      "single": {
+        "input": "AT((-2)^X:X:1)",
+        "output": "Y=-2"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-2:Y:1)",
+        "output": "Y=-2"
+      }
+    },
+    {
+      "base": -2,
+      "exponent": 2,
+      "expected": "Y=4",
+      "direct": {
+        "input": "SIMP((-2)^2)",
+        "output": "Y=4"
+      },
+      "single": {
+        "input": "AT((-2)^X:X:2)",
+        "output": "Y=4"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-2:Y:2)",
+        "output": "Y=4"
+      }
+    },
+    {
+      "base": -2,
+      "exponent": 3,
+      "expected": "Y=-8",
+      "direct": {
+        "input": "SIMP((-2)^3)",
+        "output": "Y=-8"
+      },
+      "single": {
+        "input": "AT((-2)^X:X:3)",
+        "output": "Y=-8"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-2:Y:3)",
+        "output": "Y=-8"
+      }
+    },
+    {
+      "base": -2,
+      "exponent": 4,
+      "expected": "Y=16",
+      "direct": {
+        "input": "SIMP((-2)^4)",
+        "output": "Y=16"
+      },
+      "single": {
+        "input": "AT((-2)^X:X:4)",
+        "output": "Y=16"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-2:Y:4)",
+        "output": "Y=16"
+      }
+    },
+    {
+      "base": -1,
+      "exponent": -2,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP((-1)^(-2))",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT((-1)^X:X:-2)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-1:Y:-2)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": -1,
+      "exponent": -1,
+      "expected": "Y=-1",
+      "direct": {
+        "input": "SIMP((-1)^(-1))",
+        "output": "Y=-1"
+      },
+      "single": {
+        "input": "AT((-1)^X:X:-1)",
+        "output": "Y=-1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-1:Y:-1)",
+        "output": "Y=-1"
+      }
+    },
+    {
+      "base": -1,
+      "exponent": 0,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP((-1)^0)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT((-1)^X:X:0)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-1:Y:0)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": -1,
+      "exponent": 1,
+      "expected": "Y=-1",
+      "direct": {
+        "input": "SIMP((-1)^1)",
+        "output": "Y=-1"
+      },
+      "single": {
+        "input": "AT((-1)^X:X:1)",
+        "output": "Y=-1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-1:Y:1)",
+        "output": "Y=-1"
+      }
+    },
+    {
+      "base": -1,
+      "exponent": 2,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP((-1)^2)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT((-1)^X:X:2)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-1:Y:2)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": -1,
+      "exponent": 3,
+      "expected": "Y=-1",
+      "direct": {
+        "input": "SIMP((-1)^3)",
+        "output": "Y=-1"
+      },
+      "single": {
+        "input": "AT((-1)^X:X:3)",
+        "output": "Y=-1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-1:Y:3)",
+        "output": "Y=-1"
+      }
+    },
+    {
+      "base": -1,
+      "exponent": 4,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP((-1)^4)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT((-1)^X:X:4)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:-1:Y:4)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": 0,
+      "exponent": -2,
+      "expected": "UNDEFINED IN REALS",
+      "direct": {
+        "input": "SIMP(0^(-2))",
+        "output": "UNDEFINED IN REALS"
+      },
+      "single": {
+        "input": "AT(0^X:X:-2)",
+        "output": "UNDEFINED IN REALS"
+      },
+      "double": {
+        "input": "AT(X^Y:X:0:Y:-2)",
+        "output": "UNDEFINED IN REALS"
+      }
+    },
+    {
+      "base": 0,
+      "exponent": -1,
+      "expected": "UNDEFINED IN REALS",
+      "direct": {
+        "input": "SIMP(0^(-1))",
+        "output": "UNDEFINED IN REALS"
+      },
+      "single": {
+        "input": "AT(0^X:X:-1)",
+        "output": "UNDEFINED IN REALS"
+      },
+      "double": {
+        "input": "AT(X^Y:X:0:Y:-1)",
+        "output": "UNDEFINED IN REALS"
+      }
+    },
+    {
+      "base": 0,
+      "exponent": 0,
+      "expected": "UNDEFINED IN REALS",
+      "direct": {
+        "input": "SIMP(0^0)",
+        "output": "UNDEFINED IN REALS"
+      },
+      "single": {
+        "input": "AT(0^X:X:0)",
+        "output": "UNDEFINED IN REALS"
+      },
+      "double": {
+        "input": "AT(X^Y:X:0:Y:0)",
+        "output": "UNDEFINED IN REALS"
+      }
+    },
+    {
+      "base": 0,
+      "exponent": 1,
+      "expected": "Y=0",
+      "direct": {
+        "input": "SIMP(0^1)",
+        "output": "Y=0"
+      },
+      "single": {
+        "input": "AT(0^X:X:1)",
+        "output": "Y=0"
+      },
+      "double": {
+        "input": "AT(X^Y:X:0:Y:1)",
+        "output": "Y=0"
+      }
+    },
+    {
+      "base": 0,
+      "exponent": 2,
+      "expected": "Y=0",
+      "direct": {
+        "input": "SIMP(0^2)",
+        "output": "Y=0"
+      },
+      "single": {
+        "input": "AT(0^X:X:2)",
+        "output": "Y=0"
+      },
+      "double": {
+        "input": "AT(X^Y:X:0:Y:2)",
+        "output": "Y=0"
+      }
+    },
+    {
+      "base": 0,
+      "exponent": 3,
+      "expected": "Y=0",
+      "direct": {
+        "input": "SIMP(0^3)",
+        "output": "Y=0"
+      },
+      "single": {
+        "input": "AT(0^X:X:3)",
+        "output": "Y=0"
+      },
+      "double": {
+        "input": "AT(X^Y:X:0:Y:3)",
+        "output": "Y=0"
+      }
+    },
+    {
+      "base": 0,
+      "exponent": 4,
+      "expected": "Y=0",
+      "direct": {
+        "input": "SIMP(0^4)",
+        "output": "Y=0"
+      },
+      "single": {
+        "input": "AT(0^X:X:4)",
+        "output": "Y=0"
+      },
+      "double": {
+        "input": "AT(X^Y:X:0:Y:4)",
+        "output": "Y=0"
+      }
+    },
+    {
+      "base": 1,
+      "exponent": -2,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP(1^(-2))",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT(1^X:X:-2)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:1:Y:-2)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": 1,
+      "exponent": -1,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP(1^(-1))",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT(1^X:X:-1)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:1:Y:-1)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": 1,
+      "exponent": 0,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP(1^0)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT(1^X:X:0)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:1:Y:0)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": 1,
+      "exponent": 1,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP(1^1)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT(1^X:X:1)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:1:Y:1)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": 1,
+      "exponent": 2,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP(1^2)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT(1^X:X:2)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:1:Y:2)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": 1,
+      "exponent": 3,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP(1^3)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT(1^X:X:3)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:1:Y:3)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": 1,
+      "exponent": 4,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP(1^4)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT(1^X:X:4)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:1:Y:4)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": 2,
+      "exponent": -2,
+      "expected": "Y=1/4",
+      "direct": {
+        "input": "SIMP(2^(-2))",
+        "output": "Y=1/4"
+      },
+      "single": {
+        "input": "AT(2^X:X:-2)",
+        "output": "Y=1/4"
+      },
+      "double": {
+        "input": "AT(X^Y:X:2:Y:-2)",
+        "output": "Y=1/4"
+      }
+    },
+    {
+      "base": 2,
+      "exponent": -1,
+      "expected": "Y=1/2",
+      "direct": {
+        "input": "SIMP(2^(-1))",
+        "output": "Y=1/2"
+      },
+      "single": {
+        "input": "AT(2^X:X:-1)",
+        "output": "Y=1/2"
+      },
+      "double": {
+        "input": "AT(X^Y:X:2:Y:-1)",
+        "output": "Y=1/2"
+      }
+    },
+    {
+      "base": 2,
+      "exponent": 0,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP(2^0)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT(2^X:X:0)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:2:Y:0)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": 2,
+      "exponent": 1,
+      "expected": "Y=2",
+      "direct": {
+        "input": "SIMP(2^1)",
+        "output": "Y=2"
+      },
+      "single": {
+        "input": "AT(2^X:X:1)",
+        "output": "Y=2"
+      },
+      "double": {
+        "input": "AT(X^Y:X:2:Y:1)",
+        "output": "Y=2"
+      }
+    },
+    {
+      "base": 2,
+      "exponent": 2,
+      "expected": "Y=4",
+      "direct": {
+        "input": "SIMP(2^2)",
+        "output": "Y=4"
+      },
+      "single": {
+        "input": "AT(2^X:X:2)",
+        "output": "Y=4"
+      },
+      "double": {
+        "input": "AT(X^Y:X:2:Y:2)",
+        "output": "Y=4"
+      }
+    },
+    {
+      "base": 2,
+      "exponent": 3,
+      "expected": "Y=8",
+      "direct": {
+        "input": "SIMP(2^3)",
+        "output": "Y=8"
+      },
+      "single": {
+        "input": "AT(2^X:X:3)",
+        "output": "Y=8"
+      },
+      "double": {
+        "input": "AT(X^Y:X:2:Y:3)",
+        "output": "Y=8"
+      }
+    },
+    {
+      "base": 2,
+      "exponent": 4,
+      "expected": "Y=16",
+      "direct": {
+        "input": "SIMP(2^4)",
+        "output": "Y=16"
+      },
+      "single": {
+        "input": "AT(2^X:X:4)",
+        "output": "Y=16"
+      },
+      "double": {
+        "input": "AT(X^Y:X:2:Y:4)",
+        "output": "Y=16"
+      }
+    },
+    {
+      "base": 3,
+      "exponent": -2,
+      "expected": "Y=1/9",
+      "direct": {
+        "input": "SIMP(3^(-2))",
+        "output": "Y=1/9"
+      },
+      "single": {
+        "input": "AT(3^X:X:-2)",
+        "output": "Y=1/9"
+      },
+      "double": {
+        "input": "AT(X^Y:X:3:Y:-2)",
+        "output": "Y=1/9"
+      }
+    },
+    {
+      "base": 3,
+      "exponent": -1,
+      "expected": "Y=1/3",
+      "direct": {
+        "input": "SIMP(3^(-1))",
+        "output": "Y=1/3"
+      },
+      "single": {
+        "input": "AT(3^X:X:-1)",
+        "output": "Y=1/3"
+      },
+      "double": {
+        "input": "AT(X^Y:X:3:Y:-1)",
+        "output": "Y=1/3"
+      }
+    },
+    {
+      "base": 3,
+      "exponent": 0,
+      "expected": "Y=1",
+      "direct": {
+        "input": "SIMP(3^0)",
+        "output": "Y=1"
+      },
+      "single": {
+        "input": "AT(3^X:X:0)",
+        "output": "Y=1"
+      },
+      "double": {
+        "input": "AT(X^Y:X:3:Y:0)",
+        "output": "Y=1"
+      }
+    },
+    {
+      "base": 3,
+      "exponent": 1,
+      "expected": "Y=3",
+      "direct": {
+        "input": "SIMP(3^1)",
+        "output": "Y=3"
+      },
+      "single": {
+        "input": "AT(3^X:X:1)",
+        "output": "Y=3"
+      },
+      "double": {
+        "input": "AT(X^Y:X:3:Y:1)",
+        "output": "Y=3"
+      }
+    },
+    {
+      "base": 3,
+      "exponent": 2,
+      "expected": "Y=9",
+      "direct": {
+        "input": "SIMP(3^2)",
+        "output": "Y=9"
+      },
+      "single": {
+        "input": "AT(3^X:X:2)",
+        "output": "Y=9"
+      },
+      "double": {
+        "input": "AT(X^Y:X:3:Y:2)",
+        "output": "Y=9"
+      }
+    },
+    {
+      "base": 3,
+      "exponent": 3,
+      "expected": "Y=27",
+      "direct": {
+        "input": "SIMP(3^3)",
+        "output": "Y=27"
+      },
+      "single": {
+        "input": "AT(3^X:X:3)",
+        "output": "Y=27"
+      },
+      "double": {
+        "input": "AT(X^Y:X:3:Y:3)",
+        "output": "Y=27"
+      }
+    },
+    {
+      "base": 3,
+      "exponent": 4,
+      "expected": "Y=81",
+      "direct": {
+        "input": "SIMP(3^4)",
+        "output": "Y=81"
+      },
+      "single": {
+        "input": "AT(3^X:X:4)",
+        "output": "Y=81"
+      },
+      "double": {
+        "input": "AT(X^Y:X:3:Y:4)",
+        "output": "Y=81"
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+# Expression reader: raw DAG first. Evaluation happens afterwards,
+# so WITH can inspect its hypotheses before simplifying the main term.
+def main():
+    M[M_VAR]=X
+    if here()==':':
+        take()
+        expect(':')
+        u=expression()
+        expect(':')
+        lo=expression()
+        expect(':')
+        hi=expression()
+        t=node(KINT,u,node(ARG,lo,node(ARG,hi,0)))
+    else:
+        t=expression()
+        if here()==':':
+            t=node(KDET,t,moreargs())
+    if here():
+        error("CHECK SYNTAX")
+    M[M_TREE]=t
+    return calculate(t)
+
+def expect(x):
+    if take()!=x:
+        error("CHECK SYNTAX")
+
+def expression():
+    u=product()
+    while here()=='+' or here()=='-':
+        op=take()
+        u=node(op,u,product())
+    return u
+
+def product():
+    a=prefix()
+    while 1:
+        c=here()
+        if c=='*' or c=='/':
+            take()
+        elif c=='(' or (c>='A' and c<='Z'):
+            c='*'
+        else:
+            return a
+        a=node(c,a,prefix())
+
+def prefix():
+    if here()=='-':
+        take()
+        return node('*',NEG,prefix())
+    if here()=='+':
+        take()
+        return prefix()
+    v=primary()
+    if here()=='^':
+        take()
+        return node('^',v,prefix())
+    return v
+
+def numberin():
+    n=0
+    d=0
+    ten=small(10)
+    seen=0
+    while 1:
+        c=here()
+        if c=='.' and not d:
+            d=1
+        elif c>='0' and c<='9':
+            n=qadd(qmul(n,ten),small(c-'0'))
+            seen=1
+            if d:
+                d=qmul(d,ten)
+        else:
+            break
+        take()
+    if not seen:
+        error("BAD NUMBER")
+    if d:
+        return qdiv(n,d)
+    return n
+
+def primary():
+    c=here()
+    if c=='(':
+        take()
+        u=expression()
+        expect(')')
+        return u
+    if c=='.' or (c>='0' and c<='9'):
+        return numberin()
+    if c<'A' or c>'Z':
+        error("EXPECTED AN EXPRESSION")
+    if c=='I' and peek(M[M_POS]+1)=='N' and peek(M[M_POS]+2)=='F':
+        take()
+        take()
+        take()
+        return node(KBOUND,0,0)
+    if c=='P' and peek(M[M_POS]+1)=='I':
+        take()
+        take()
+        return PI
+    k=token()
+    if k:
+        if k==KDEF:
+            if M[M_POS]!=4 or source():
+                error("DEF MUST BE OUTERMOST")
+        u=expression()
+        if k==KDEF:
+            M[M_START]=M[M_POS]+1
+        tail=moreargs()
+        if k==KDEF:
+            M[M_LEN]=M[M_POS]-M[M_START]
+        expect(')')
+        if k==KKUM:
+            if not tail or not right(tail) or right(right(tail)):
+                error("KUM(A:B:Z)")
+            return node(k,left(right(tail)),node(ARG,u,left(tail)))
+        if k==KPSI and tail:
+            if right(tail) or val(left(tail))>32:
+                error("ORDER 0 TO 32")
+            return node(k,u,left(tail))
+        if k<128 and tail and (k<KF or k>KH):
+            error("TOO MANY ARGUMENTS")
+        return node(k,u,tail)
+    take()
+    i=X
+    while i<=V:
+        if left(i)==c:
+            return i
+        i=i+1
+    if c>='F' and c<='H':
+        return node(LABEL,c-'F'+1,0)
+    if c=='E':
+        return node(KEXP,1,0)
+    error("UNKNOWN NAME")
+
+def moreargs():
+    if here()!=':':
+        return 0
+    take()
+    u=expression()
+    return node(ARG,u,moreargs())
+
+def readdef(i):
+    savepos=M[M_POS]
+    saved=source()
+    M[M_SOURCE]=i
+    M[M_POS]=0
+    u=expression()
+    if here()==':':
+        u=node(ARG,u,moreargs())
+    if here():
+        error("BAD DEFINITION")
+    M[M_SOURCE]=saved
+    M[M_POS]=savepos
+    return u

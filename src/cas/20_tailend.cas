@@ -1,0 +1,38 @@
+# At +/- infinity a restriction need only hold eventually, not
+# at every finite point. Restore the caller's integration variable.
+def infinity(t,i):
+    prev=M[M_VAR]
+    M[M_VAR]=X
+    start=M[M_DOMAIN]
+    old=M[M_CASES]
+    M[M_CASES]=start
+    f=boundexpr(t,1)
+    M[M_CASES]=old
+    eventually(start,i)
+    path=M[M_PATH]
+    M[M_PATH]=1
+    v=finitefar(f)
+    if v==NIL:
+        v=tail(f,i)
+    M[M_PATH]=path
+    M[M_VAR]=prev
+    return v
+
+def eventually(start,i):
+    n=M[M_DOMAIN]
+    if n==start:
+        return 1
+    M[M_DOMAIN]=n-1
+    j=M_SIGNS+((n-1)<<1)
+    u=M[j]
+    s=M[j+1]
+    eventually(start,i)
+    if uses(u):
+        if degree(u)==NIL:
+            u=farvalue(u)
+            if u==NIL or not u:
+                error("CHECK GROWTH")
+            restrict(u,SNZ)
+        else:
+            u=direction(u,i)
+    return restrict(u,s)

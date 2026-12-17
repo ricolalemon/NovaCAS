@@ -1,0 +1,154 @@
+def advancedprim(k,x,t):
+    y=mul(x,t)
+    if k==KATAN:
+        return sub(y,mul(HALF,node(KLN,add(1,sq(x)),0)))
+    if k==KASIN or k==KACOS:
+        r=power(sub(1,sq(x)),HALF)
+        return add(y,r) if k==KASIN else sub(y,r)
+    if k==KASINH or k==KACOSH:
+        return sub(y,power(add(sq(x),1 if k==KASINH else NEG),HALF))
+    if k==KATANH:
+        return add(y,mul(HALF,node(KLN,sub(1,sq(x)),0)))
+    if k==KERF or k==KERFI:
+        z=sq(x)
+        if k==KERF:
+            z=neg(z)
+        w=divi(node(KEXP,z,0),power(PI,HALF))
+        return add(y,w) if k==KERF else sub(y,w)
+    if k==KEIN:
+        return sub(sub(y,x),unary(KEXP,neg(x)))
+    if k==KEI:
+        return sub(y,node(KEXP,x,0))
+    if k==KSI:
+        return add(y,node(KCOS,x,0))
+    if k==KCI:
+        return sub(y,node(KSIN,x,0))
+    if k==KKUM:
+        b=right(t)
+        p=sub(left(b),1)
+        q=sub(right(b),1)
+        if not p and val(q)<=12 and q:
+            return einchain(x,val(q))
+        if not (signs(q)&SPOS) or signs(p)==SZERO:
+            return NIL
+        restrict(p,SNZ)
+        return mul(divi(q,p),kummer(p,q,x))
+    if k==KPSI:
+        if right(t):
+            return node(k,x,qadd(right(t),NEG))
+        return node(KLN,node(KGAMMA,x,0),0)
+    if k==KW or k==KWM:
+        return add(sub(y,x),node(KEXP,t,0))
+    return NIL
+
+# The sign of the quadratic coefficient selects erf or erfi. When
+# that coefficient vanishes the linear exponent needs its own split.
+def gaussian(u,top):
+    u=expand(u)
+    a=coeff(u,2)
+    z=coeff(u,1)
+    const=coeff(u,0)
+    path=M[M_PATH]
+    M[M_PATH]=1
+    s=signs(a)
+    M[M_PATH]=path
+    if s==SZERO:
+        return anti(unary(KEXP,add(mul(z,M[M_VAR]),const)),0)
+    b=divi(z,mul(2,a))
+    c=sub(const,mul(a,sq(b)))
+    down=s==SNEG or s==SLE or (s&SNEG and signed(lead(a)))
+    q=neg(a) if down else a
+    k=KERF if down else KERFI
+    if top and (s==SALL or s==SNZ):
+        if s==SNZ:
+            M[M_BRANCH]=4
+            M[M_BRANCHIF]=q
+            M[M_ALT]=gaussform(neg(q),b,c,KERFI if down else KERF)
+            return gaussform(q,b,c,k)
+        if kind(q)==VAR and not guarded(q):
+            z=replace(z,q,0)
+            const=replace(const,q,0)
+        M[M_BRANCH]=2
+        M[M_BRANCHIF]=q
+        M[M_ALT]=gaussform(neg(q),b,c,KERFI if down else KERF)
+        t=signs(z)
+        if t==SZERO:
+            M[M_ALT2]=mul(M[M_VAR],unary(KEXP,const))
+        else:
+            M[M_ALT2]=divi(unary(KEXP,add(mul(z,M[M_VAR]),const)),z)
+            if t&SZERO:
+                M[M_BRANCH]=3
+                M[M_BRSEC]=z
+                M[M_ALT3]=mul(M[M_VAR],unary(KEXP,const))
+    else:
+        restrict(q,SPOS)
+    return gaussform(q,b,c,k)
+
+def guarded(q):
+    n=M[M_DOMAIN]
+    while n:
+        n=n-1
+        if bits(M[M_SIGNS+(n<<1)])&bits(q):
+            return 1
+    return 0
+
+def gaussform(a,b,c,k):
+    r=power(a,HALF)
+    v=node(k,mul(r,add(M[M_VAR],b)),0)
+    if c:
+        v=mul(unary(KEXP,c),v)
+    return divi(mul(v,power(PI,HALF)),mul(2,r))
+
+def extras(u):
+    if kind(u)=='*' or kind(u)=='^':
+        v=compoundpowers(u)
+        if v!=NIL:
+            return v
+    if kind(u)=='*':
+        return productint(u)
+    if kind(u)=='^' and right(u)==NEG:
+        return reciprocaltrig(u)
+    return NIL
+
+def reciprocaltrig(u):
+    # Shifted half-angle substitution on each continuous branch.
+    q=left(u)
+    f=q
+    c=0
+    if kind(q)=='+':
+        f=0
+        while q:
+            m=head(q,'+')
+            if uses(m):
+                if f:
+                    return NIL
+                f=m
+            else:
+                c=add(c,m)
+            q=rest(q,'+',0)
+    if not f:
+        return NIL
+    a=independent(f)
+    f=divi(f,a)
+    k=kind(f)
+    if k!=KSIN and k!=KCOS:
+        return NIL
+    t=left(f)
+    if degree(t)!=1:
+        return NIL
+    d=diff(t)
+    restrict(d,SNZ)
+    if not c:
+        if k==KCOS:
+            z=divi(add(1,node(KSIN,t,0)),f)
+        else:
+            z=node(KTAN,mul(t,HALF),0)
+        return divi(logabs(z),mul(a,d))
+    if k==KSIN:
+        t=sub(t,mul(HALF,PI))
+    t=mul(HALF,t)
+    restrict(unary(KCOS,t),SNZ)
+    z=node(KTAN,t,0)
+    v=quadinv(sub(c,a),0,add(c,a),0)
+    v=replace(v,M[M_VAR],z)
+    return divi(mul(2,v),d)

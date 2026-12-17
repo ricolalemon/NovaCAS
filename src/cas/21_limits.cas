@@ -1,0 +1,78 @@
+# Compute finite real limits only. Arithmetic with an unproved
+# infinity, including a cancellation of two divergent terms, is
+# deliberately rejected. Special functions use their real branches.
+def tail(u,i):
+    if not uses(u):
+        return u
+    k=kind(u)
+    a=left(u)
+    b=right(u)
+    if k=='+':
+        return add(tail(a,i),tail(b,i))
+    if k=='*':
+        f=independent(u)
+        if f!=1:
+            return mul(f,tail(divi(u,f),i))
+        d=separate(u,1)
+        n=separate(u,0)
+        p=degree(n)
+        q=degree(d)
+        if q<=16 and p<=q:
+            h=direction(d,i)
+            if p<q:
+                return 0
+            return divi(coeff(expand(n),p),coeff(expand(d),q))
+        z=u
+        while z!=1:
+            t=head(z,'*')
+            z=rest(z,'*',1)
+            if kind(t)==KEXP and moderate(without(u,t)):
+                return tail(t,i)
+            if kind(t)=='^' and not uses(right(t)) and degree(left(t))==1 and softgrow(without(u,t)):
+                return tail(t,i)
+        return mul(tail(a,i),tail(b,i))
+    if k=='^' and not uses(a):
+        requirepath(mul(direction(b,i),sub(a,1)),SNEG)
+        return 0
+    if k=='^' and not uses(b):
+        direction(a,i)
+        requirepath(b,SNEG)
+        return 0
+    if k>=KSIN and k<=KCL2:
+        if k==KCI and kind(a)==KABS:
+            direction(left(a),i)
+            return 0
+        h=direction(a,i)
+        if k==KEXP or k==KEI:
+            requirepath(h,SNEG)
+            return 0
+        if k==KCI:
+            requirepath(h,SPOS)
+            return 0
+        s=unary(KSIGN,h)
+        if k==KERF or k==KTANH or k==KSIGN:
+            return s
+        if k==KATAN or k==KSI:
+            return mul(s,mul(HALF,PI))
+        if k==KFRESNELS or k==KFRESNELC:
+            return mul(s,HALF)
+    error("CHECK GROWTH")
+
+# Any fixed product or sum of bounded trig factors and positive
+# integral powers of affine logarithms is o(x^e) for each e>0.
+def softgrow(u):
+    if not uses(u):
+        return 1
+    k=kind(u)
+    if k=='+' or k=='*':
+        return softgrow(left(u)) and softgrow(right(u))
+    if k=='^' and val(right(u))<=32:
+        return softgrow(left(u))
+    return (k==KLN and degree(left(u))==1) or k==KSIN or k==KCOS
+
+def moderate(u):
+    if degree(u)<=32:
+        return 1
+    if kind(u)=='*' or kind(u)=='+':
+        return moderate(left(u)) and moderate(right(u))
+    return kind(u)==KSIN or kind(u)==KCOS

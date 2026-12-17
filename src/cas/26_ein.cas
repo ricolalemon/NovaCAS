@@ -1,0 +1,27 @@
+# Entire complementary exponential integral Ein. In particular, the
+# apparent pole of M(1,2,x)=(exp(x)-1)/x is removable. The power series
+# also gives M(1,j+1,x)=j/(j-1)*(M(1,j,x)-D M(1,j,x)).
+def einchain(x,q):
+    # Divide by j before summing to telescope successive ratios.
+    y=unary(KEIN,neg(x))
+    j=1
+    while j<q:
+        t=small(j)
+        j=j+1
+        y=add(y,divi(kummer(1,small(j),x),t))
+    return mul(neg(small(q)),y)
+
+def expremainder(t,r,u):
+    a=left(t)
+    b=body(a)
+    if kind(b)!=KEXP or lead(a)!=neg(right(t)):
+        return NIL
+    g=left(b)
+    c=chainratio(mul(g,r),g)
+    if c==NIL:
+        return NIL
+    if M[M_SPECIAL]==u and degree(g)<=12:
+        z=separate(r,1)
+        if degree(z)==1:
+            M[M_REMOVABLE]=body(z)
+    return mul(mul(c,right(t)),unary(KEIN,neg(g)))

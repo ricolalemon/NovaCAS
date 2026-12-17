@@ -1,0 +1,125 @@
+# Integrate inverse quadratics over the reals. Coefficients are
+# independent expressions. Each choice is justified by sign conditions.
+def quadrature(u):
+    p=expand(left(u))
+    a=coeff(p,2)
+    b=coeff(p,1)
+    c=coeff(p,0)
+    if right(u)==NEG:
+        return quadinv(a,b,c,u==M[M_TOPINT])
+    return quadpower(left(u),a,b,c,right(u))
+
+def quadinv(a,b,c,top):
+    x=M[M_VAR]
+    if not a:
+        if not b:
+            return divi(x,c)
+        restrict(b,SNZ)
+        return divi(logabs(add(mul(b,x),c)),b)
+    if not b:
+        if not c:
+            return neg(divi(1,mul(a,x)))
+        f=perfectroot(a)
+        g=perfectroot(c)
+        if f!=NIL and g!=NIL:
+            restrict(f,SNZ)
+            restrict(g,SNZ)
+            return divi(node(KATAN,divi(mul(x,f),g),0),mul(f,g))
+        if a==1:
+            s=signs(c)
+            if s==SZERO:
+                return neg(divi(1,x))
+            if s==SNEG or s==SLE:
+                restrict(c,SNEG)
+                return qnegint(x,c)
+            if s!=SPOS:
+                if top and s==SALL:
+                    M[M_BRANCH]=2
+                    M[M_BRANCHIF]=c
+                    M[M_ALT]=qnegint(x,c)
+                    M[M_ALT2]=neg(divi(1,x))
+                else:
+                    restrict(c,SPOS)
+            r=power(c,HALF)
+            return divi(node(KATAN,divi(x,r),0),r)
+    restrict(a,SNZ)
+    h=sub(mul(small(4),mul(a,c)),sq(b))
+    y=add(mul(mul(2,a),x),b)
+    s=signs(h)
+    if s==SZERO:
+        return neg(divi(2,y))
+    if s==SNEG or s==SLE:
+        restrict(h,SNEG)
+        return mul(2,qnegint(y,h))
+    if s!=SPOS:
+        if top and s==SALL:
+            M[M_BRANCH]=2
+            M[M_BRANCHIF]=h
+            M[M_ALT]=mul(2,qnegint(y,h))
+            M[M_ALT2]=neg(divi(2,y))
+        else:
+            restrict(h,SPOS)
+    r=power(h,HALF)
+    return divi(mul(2,node(KATAN,divi(y,r),0)),r)
+
+def qnegint(x,c):
+    r=power(neg(c),HALF)
+    return divi(logabs(divi(sub(x,r),add(x,r))),mul(2,r))
+
+def perfectroot(a):
+    if a==1:
+        return 1
+    if numeric(a):
+        if signed(a):
+            return NIL
+        r=power(a,HALF)
+        if numeric(r):
+            return r
+    if kind(a)=='^' and kind(right(a))==0 and not (right(right(a))&1):
+        return power(left(a),qmul(right(a),HALF))
+    if kind(a)=='*':
+        x=perfectroot(left(a))
+        y=perfectroot(right(a))
+        if x!=NIL and y!=NIL:
+            return mul(x,y)
+    return NIL
+
+def quadpower(q,a,b,c,n):
+    x=M[M_VAR]
+    y=add(mul(mul(2,a),x),b)
+    h=sub(mul(small(4),mul(a,c)),sq(b))
+    restrict(a,SNZ)
+    if n==HALF or n==qneg(HALF):
+        s=signs(a)
+        if n==HALF and not h:
+            return divi(mul(y,power(q,HALF)),mul(small(4),a))
+        if s==SNEG:
+            restrict(h,SNEG)
+            z=divi(y,power(neg(h),HALF))
+            v=divi(node(KASIN,neg(z),0),power(neg(a),HALF))
+        else:
+            restrict(a,SPOS)
+            r=power(a,HALF)
+            if not h:
+                v=divi(mul(node(KSIGN,y,0),logabs(y)),r)
+            elif signs(h)==SPOS:
+                v=divi(node(KASINH,divi(y,power(h,HALF)),0),r)
+            else:
+                restrict(h,SNZ)
+                v=divi(logabs(add(y,mul(mul(2,r),power(q,HALF)))),r)
+        if n==HALF:
+            return divi(add(mul(2,mul(y,power(q,HALF))),mul(h,v)),mul(small(8),a))
+        return v
+    if kind(n)!=NUM or not signed(n) or val(qneg(n))>8:
+        return NIL
+    if not h:
+        return divi(mul(y,power(q,n)),mul(mul(2,a),add(1,mul(2,n))))
+    restrict(h,SNZ)
+    v=quadinv(a,b,c,0)
+    j=1
+    while j!=qneg(n):
+        t=mul(y,power(q,qneg(j)))
+        w=mul(a,sub(mul(small(4),j),2))
+        v=divi(add(t,mul(w,v)),mul(j,h))
+        j=qadd(j,1)
+    return v

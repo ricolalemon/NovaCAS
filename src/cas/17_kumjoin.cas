@@ -1,0 +1,22 @@
+# M(a;a+1;z) + z M(a+1;a+2;z)/(a+1) = exp(z).
+# Match the algebraic identity in either order, including a common
+# multiplier. Try rational matching only, with no evaluations at points.
+def kumjoin(u):
+    t=u
+    while t:
+        y=head(t,'+')
+        r=y
+        while r!=1:
+            f=head(r,'*')
+            r=rest(r,'*',1)
+            if kind(f)==KKUM:
+                b=right(f)
+                q=right(b)
+                if q==add(1,left(b)):
+                    z=left(f)
+                    c=without(y,f)
+                    w=node(KKUM,z,node(ARG,q,add(q,1)))
+                    if sub(u,y)==mul(c,mul(divi(z,q),w)):
+                        return mul(c,unary(KEXP,z))
+        t=rest(t,'+',0)
+    return u

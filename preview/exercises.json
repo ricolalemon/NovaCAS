@@ -1,0 +1,577 @@
+{
+ "gauss": [
+  "EXP(-X^2)",
+  "enter",
+  ""
+ ],
+ "gaussDef": [
+  "::EXP(-X^2):-1:1",
+  "enter",
+  ""
+ ],
+ "gaussNum": [
+  "::EXP(-X^2):-1:1",
+  "trace",
+  ""
+ ],
+ "mix": [
+  "Y*EXP(-X^2)+A/(X^2+A^2)",
+  "enter",
+  ""
+ ],
+ "apartA": [
+  "A/(X^2+A^2)",
+  "enter",
+  ""
+ ],
+ "period": [
+  "1/(2-COS(X))",
+  "enter",
+  ""
+ ],
+ "powerA": [
+  "A*X^2",
+  "enter",
+  ""
+ ],
+ "bounds": [
+  "::X^2:A:Y",
+  "enter",
+  ""
+ ],
+ "siDef": [
+  "::SIN(X)/X:0:X",
+  "enter",
+  ""
+ ],
+ "si": [
+  "TAY(SI(X):5)",
+  "enter",
+  ""
+ ],
+ "ap": [
+  "APART((X^4-2X^2+X)/(2X^2+X+4))",
+  "enter",
+  ""
+ ],
+ "interval": [
+  "X*SIN(X)+COS(X):0:3",
+  "trace",
+  ""
+ ],
+ "seq": [
+  "(1+1/X)^X:INF",
+  "stat",
+  ""
+ ],
+ "osc": [
+  "SIN(X):INF",
+  "stat",
+  ""
+ ],
+ "di": [
+  "1:2:3:4",
+  "enter",
+  ""
+ ],
+ "detx": [
+  "1-X:2X:-3X:2X:1-4X:-X:6X:2X:1-7X",
+  "enter",
+  ""
+ ],
+ "eig": [
+  "1:-2:3:-2:4:1:-6:-2:7",
+  "deep",
+  ""
+ ],
+ "sumA": [
+  "SUM(X^2:1:A)",
+  "enter",
+  ""
+ ],
+ "prodA": [
+  "PROD(X^2:1:A)",
+  "enter",
+  ""
+ ],
+ "basel": [
+  "SUM(1/X^2:1:INF)",
+  "enter",
+  ""
+ ],
+ "param": [
+  "1/(A^2+(Y*X)^2)",
+  "enter",
+  ""
+ ],
+ "paramExpanded": [
+  "1/(A^2+Y^2*X^2)",
+  "enter",
+  ""
+ ],
+ "fixed": [
+  "1/(2^2+(3*X)^2)",
+  "enter",
+  ""
+ ],
+ "lambert": [
+  "EQ(2^(-X):X)",
+  "enter",
+  ""
+ ],
+ "lambertNum": [
+  "2^(-X)-X:0:1",
+  "trace",
+  ""
+ ],
+ "sides": [
+  "X/(X-3):3",
+  "stat",
+  ""
+ ],
+ "collect": [
+  "EQ(X+Y-5:2*X-5*Y)",
+  "enter",
+  ""
+ ],
+ "erfi": [
+  "::EXP(X^2):0:1",
+  "enter",
+  ""
+ ],
+ "erfiNum": [
+  "::EXP(X^2):0:1",
+  "trace",
+  ""
+ ],
+ "subst": [
+  "(6X+5)*SIN(3X^2+5X+2)",
+  "enter",
+  ""
+ ],
+ "parts": [
+  "X*COS(4X)",
+  "enter",
+  ""
+ ],
+ "parts2": [
+  "X^2*SIN(X)",
+  "enter",
+  ""
+ ],
+ "parts2Ans": [
+  "2*X*SIN(X)-(-2*COS(X))-X^2*COS(X)",
+  "enter",
+  ""
+ ],
+ "log": [
+  "LN(1000)",
+  "enter",
+  ""
+ ],
+ "sine1": [
+  "EQ(SIN(X):1)",
+  "enter",
+  ""
+ ],
+ "sine0": [
+  "EQ(SIN(X):0)",
+  "enter",
+  ""
+ ],
+ "linear": [
+  "2X-3Y-4:-X+7Y+12",
+  "enter",
+  ""
+ ],
+ "complex": [
+  "X^2+9",
+  "enter",
+  ""
+ ],
+ "ode": [
+  ":1:2:1:X^2",
+  "enter",
+  ""
+ ],
+ "ivp": [
+  ":1:0:0:-9.8:0.29:3.8",
+  "enter",
+  ""
+ ],
+ "radical": [
+  "SQRT(12)",
+  "enter",
+  ""
+ ],
+ "decimal": [
+  "0.25",
+  "enter",
+  ""
+ ],
+ "cancel": [
+  "(X^2+5*X+6)/(X+2)",
+  "enter",
+  ""
+ ],
+ "factor": [
+  "X^5-1",
+  "deep",
+  ""
+ ],
+ "expand": [
+  "(X^2-X)(Y^2-Y)",
+  "deep",
+  ""
+ ],
+ "prime": [
+  "1729",
+  "deep",
+  ""
+ ],
+ "double": [
+  "SIN(2X)",
+  "enter",
+  ""
+ ],
+ "trig": [
+  "2COS(X)^2-1",
+  "enter",
+  ""
+ ],
+ "logxy": [
+  "LN(X*Y)-LN(X)",
+  "enter",
+  ""
+ ],
+ "sec": [
+  "1/COS(X):PI/4",
+  "stat",
+  ""
+ ],
+ "secNum": [
+  "1/COS(X):PI/4",
+  "trace",
+  ""
+ ],
+ "taylor": [
+  "TAY(SIN(X):6)",
+  "enter",
+  ""
+ ],
+ "sinc": [
+  "SIN(3X)/X:0",
+  "stat",
+  ""
+ ],
+ "derivative": [
+  "X^3+4X^2",
+  "enter",
+  ""
+ ],
+ "sum": [
+  "SUM(X^2:1:5)",
+  "enter",
+  ""
+ ],
+ "prod": [
+  "PROD(X^2:1:5)",
+  "enter",
+  ""
+ ],
+ "matrix": [
+  "A:1:1:A",
+  "enter",
+  ""
+ ],
+ "rref": [
+  "2:-3:4:-1:7:-12",
+  "enter",
+  ""
+ ],
+ "big": [
+  "2^3321",
+  "enter",
+  ""
+ ],
+ "bigOver": [
+  "2^3322",
+  "enter",
+  ""
+ ],
+ "fac": [
+  "449!",
+  "enter",
+  ""
+ ],
+ "facOver": [
+  "450!",
+  "enter",
+  ""
+ ],
+ "home": [
+  "(X-1)(X+2)",
+  "enter",
+  ""
+ ],
+ "solveCollect": [
+  "SOLVE(X+Y-5:2*X-5*Y)",
+  "enter",
+  ""
+ ],
+ "intMix": [
+  "INT(Y*EXP(-X^2)+A/(X^2+A^2))",
+  "enter",
+  ""
+ ],
+ "intParam": [
+  "INT(1/(A^2+(Y*X)^2))",
+  "enter",
+  ""
+ ],
+ "intPeriod": [
+  "INT(1/(2-COS(X)))",
+  "enter",
+  ""
+ ],
+ "dom": [
+  "DOM((X^2+5*X+6)/(X+2))",
+  "enter",
+  ""
+ ],
+ "hole": [
+  "SIMP((X^2+5*X+6)/(X+2))",
+  "enter",
+  ""
+ ],
+ "trigCollect": [
+  "TCOL(2COS(X)^2-1)",
+  "enter",
+  ""
+ ],
+ "trigExpand": [
+  "TEXP(SIN(2X))",
+  "enter",
+  ""
+ ],
+ "simpLog": [
+  "SIMP(LN(1000))",
+  "enter",
+  ""
+ ],
+ "withLog": [
+  "WITH(SIMP(LN(X*Y)-LN(X)):X:Y)",
+  "enter",
+  ""
+ ],
+ "defF": [
+  "DEF(F:1/COS(X))",
+  "enter",
+  ""
+ ],
+ "limF": [
+  "LIM(F(X):PI/4)",
+  "enter",
+  "DEF(F:1/COS(X))"
+ ],
+ "defH": [
+  "DEF(H:INT(SIN(T)/T:T:0:X))",
+  "enter",
+  ""
+ ],
+ "seriesH": [
+  "SER(H(X):5)",
+  "enter",
+  "DEF(H:INT(SIN(T)/T:T:0:X))"
+ ],
+ "solveSin": [
+  "SOLVE(SIN(X):1)",
+  "enter",
+  ""
+ ],
+ "solveSin0": [
+  "SOLVE(SIN(X):0)",
+  "enter",
+  ""
+ ],
+ "matrixDet": [
+  "DET(A:1:1:A)",
+  "enter",
+  ""
+ ],
+ "dets": [
+  "DET(1-X:2X:-3X:2X:1-4X:-X:6X:2X:1-7X)",
+  "enter",
+  ""
+ ],
+ "primex": [
+  "FACTOR(1729)",
+  "enter",
+  ""
+ ],
+ "factx": [
+  "FACTOR(X^5-1)",
+  "enter",
+  ""
+ ],
+ "symbolic": [
+  "INT(X^2:A:Y)",
+  "enter",
+  ""
+ ],
+ "siX": [
+  "INT(SIN(X)/X:0:X)",
+  "enter",
+  ""
+ ],
+ "simpRoot": [
+  "SIMP(SQRT(12))",
+  "enter",
+  ""
+ ],
+ "simpDecimal": [
+  "SIMP(0.25)",
+  "enter",
+  ""
+ ],
+ "powerBranch": [
+  "INT(X^A)",
+  "enter",
+  ""
+ ],
+ "guass2": [
+  "INT(EXP(-A*X^2):0:1)",
+  "enter",
+  ""
+ ],
+ "surd2": [
+  "SOLVE((X^2-5)^2:16)",
+  "enter",
+  ""
+ ],
+ "trigShort": [
+  "SIMP((1-COS(X)^2)/SIN(X))",
+  "enter",
+  ""
+ ],
+ "series9": [
+  "SER(SIN(X)/X:6)",
+  "enter",
+  ""
+ ],
+ "der9": [
+  "DER(X^3+4X^2)",
+  "enter",
+  ""
+ ],
+ "expand9": [
+  "EXPAND((X^2-X)(Y^2-Y))",
+  "enter",
+  ""
+ ],
+ "scan9": [
+  "SCAN((X-1)(X+2))",
+  "enter",
+  ""
+ ],
+ "quadratic": [
+  "INT(1/(X^2+A))",
+  "enter",
+  ""
+ ],
+ "composite": [
+  "SOLVE(EXP(2X)-5EXP(X)+6:0)",
+  "enter",
+  ""
+ ],
+ "limsec": [
+  "LIM(1/COS(X):PI/4)",
+  "enter",
+  ""
+ ],
+ "diffInt": [
+  "DER(INT(X^2*SIN(X)))",
+  "enter",
+  ""
+ ],
+ "det4": [
+  "DET(A:X:Y:B)",
+  "enter",
+  ""
+ ],
+ "defRootH": [
+  "DEF(H:X:Y:Y^(1/X))",
+  "enter",
+  ""
+ ],
+ "rootCall": [
+  "SIMP(H(3:27))",
+  "enter",
+  "DEF(H:X:Y:Y^(1/X))"
+ ],
+ "rootD": [
+  "DER(H(2:X))",
+  "enter",
+  "DEF(H:X:Y:Y^(1/X))"
+ ],
+ "subSin": [
+  "AT(X+Y:X:SIN(Y))",
+  "enter",
+  ""
+ ],
+ "subSwap": [
+  "AT(X/Y:X:Y:Y:X)",
+  "enter",
+  ""
+ ],
+ "subTrig": [
+  "AT(SIN(A*X):A:2:X:PI/4)",
+  "enter",
+  ""
+ ],
+ "productExp": [
+  "SOLVE((X-A)*EXP(X):-X*(X-A))",
+  "enter",
+  ""
+ ],
+ "expoW": [
+  "SOLVE(EXP(X):-X)",
+  "enter",
+  ""
+ ],
+ "twoRealW": [
+  "SOLVE(X*EXP(X):-1/3)",
+  "enter",
+  ""
+ ],
+ "nestLog": [
+  "INT(INT(LN(X+Y):Y:0:X):X:0:A)",
+  "enter",
+  ""
+ ],
+ "innerLog": [
+  "INT(LN(X+Y):Y:0:X)",
+  "enter",
+  ""
+ ],
+ "nestPoly": [
+  "INT(INT(X*Y:Y:0:X):X:0:A)",
+  "enter",
+  ""
+ ],
+ "fiveFact": [
+  "5!",
+  "enter",
+  ""
+ ],
+ "gammaSix": [
+  "SIMP(GAMMA(6))",
+  "enter",
+  ""
+ ],
+ "gammaBeta": [
+  "INT(X^A*(1-X)^B:0:1)",
+  "enter",
+  ""
+ ]
+}

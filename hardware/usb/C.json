@@ -1,0 +1,65 @@
+{
+  "timezone": "America/Chicago",
+  "date": "2026-12-16",
+  "phase": "C",
+  "screen": "NovaCAS 7.0",
+  "transport": "NovaView 2.1",
+  "observation": {
+    "first": "2026-12-16 07:50:12.905",
+    "last": "2026-12-16 08:50:13.250",
+    "elapsed": 3600.345,
+    "reads": 241,
+    "success": 241,
+    "unchanged": 241,
+    "bulkTransfers": 4338,
+    "stableDevice": true,
+    "ms": {
+      "min": 327.811,
+      "median": 338.087,
+      "p95": 349.78,
+      "max": 396.925
+    },
+    "longest_bulk_transfer_ms": {
+      "min": 56.582,
+      "median": 57.424,
+      "p95": 58.883,
+      "max": 71.94
+    },
+    "spacing": {
+      "min": 14.988,
+      "median": 15.0,
+      "p95": 15.008,
+      "max": 15.01
+    }
+  },
+  "port": {
+    "firstRelevantSample": "2026-12-16 07:50:26",
+    "lastRelevantSample": "2026-12-16 08:50:12",
+    "recorded": 121,
+    "portSampleIndexSpan": 3587,
+    "events": [],
+    "portStatus": [
+      4357
+    ],
+    "portPower": [
+      3
+    ],
+    "devicePower": [
+      2
+    ],
+    "sameIdentity": true,
+    "gapAbove3s": 0,
+    "connectCount": [
+      20
+    ],
+    "over": [
+      0
+    ],
+    "enumerationFailures": [
+      0
+    ],
+    "currentEOF2": [
+      0
+    ]
+  }
+}

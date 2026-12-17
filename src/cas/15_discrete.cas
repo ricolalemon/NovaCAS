@@ -1,0 +1,148 @@
+# Matrix entries can themselves be commands. Hold results on the VM
+# stack until all entries have evaluated before reusing the scratch array.
+def entries(t,args,i):
+    if i>=16:
+        error("MATRIX SIZE")
+    v=evalnode(t)
+    n=i+1
+    if args:
+        n=entries(left(args),right(args),n)
+    W[i]=v
+    return n
+
+def determinant(t,args):
+    n=entries(t,args,0)
+    m=2
+    last=3
+    if n==9:
+        m=3
+        last=7
+    elif n==16:
+        m=4
+        last=15
+    elif n!=4:
+        error("USE 4 9 OR 16 ENTRIES")
+    W[16]=1
+    i=1
+    while i<=last:
+        W[16+i]=0
+        i=i+1
+    # Subsets of occupied columns. The parity is the number
+    # of occupied columns to the right of the one being added.
+    mask=0
+    while mask<last:
+        i=0
+        a=mask
+        while a:
+            if a&1:
+                i=i+m
+            a=a>>1
+        bit=last-(last>>1)
+        negated=0
+        j=m
+        while j:
+            j=j-1
+            if mask&bit:
+                negated=not negated
+            else:
+                w=mul(W[16+mask],W[i+j])
+                if negated:
+                    w=neg(w)
+                idx=16+(mask|bit)
+                W[idx]=add(W[idx],w)
+            bit=bit>>1
+        mask=mask+1
+    r=W[16+last]
+    if begin():
+        z=expand(r)
+        commit()
+        return z
+    return r
+
+def discrete(k,t,args):
+    if not args or not right(args) or right(right(args)):
+        error("USE F:LOW:HIGH")
+    lo=evalnode(left(args))
+    hi=evalnode(left(right(args)))
+    prev=M[M_VAR]
+    M[M_VAR]=X
+    v=boundexpr(t,1)
+    if k==KSUM:
+        out=sumpoly(expand(v),lo,hi)
+    else:
+        out=prodform(v,lo,hi)
+    M[M_VAR]=prev
+    if M[M_MAIN]==node(k,t,args):
+        M[M_N]=1
+        M[M_ARG]=lo
+        M[M_ACTIVE]=hi
+    return out
+
+# Bernoulli coefficients of the polynomial difference inverse.
+# B1 follows the inclusive upper endpoint convention. All other
+# positive odd coefficients vanish. Values through order ten suffice
+# for the 16-bit exact coefficient range of this implementation.
+def bernoulli(j):
+    if not j:
+        return 1
+    if j==1:
+        return HALF
+    if j&1:
+        return 0
+    if j==2:
+        return qdiv(1,small(6))
+    if j==4 or j==8:
+        return qdiv(NEG,small(30))
+    if j==6:
+        return qdiv(1,small(42))
+    return qdiv(small(5),small(66))
+
+def sumpoly(v,lo,hi):
+    z=0
+    y=sub(lo,1)
+    while v:
+        t=head(v,'+')
+        d=degree(t)
+        if d>10:
+            error("POLYNOMIAL LIMIT")
+        c=divi(t,power(X,small(d)))
+        a=1
+        j=0
+        u=0
+        while j<=d:
+            b=bernoulli(j)
+            if b:
+                n=small(d+1-j)
+                r=sub(power(hi,n),power(y,n))
+                u=add(u,mul(qdiv(qmul(a,b),small(d+1)),r))
+            j=j+1
+            if j<=d:
+                a=qdiv(qmul(a,small(d+2-j)),small(j))
+        z=add(z,mul(u,c))
+        v=rest(v,'+',0)
+    return z
+
+def prodform(v,lo,hi):
+    c=independent(v)
+    n=add(sub(hi,lo),1)
+    if not uses(v):
+        return power(v,n)
+    t=divi(v,c)
+    if baseof(t)!=X or val(exponent(t))==NIL:
+        error("USE C*X^N")
+    if M[M_MAIN] and not numeric(lo):
+        restrict(lo,SPOS)
+    r=divi(factorial(hi),factorial(sub(lo,1)))
+    return mul(power(c,n),power(r,exponent(t)))
+
+def factorial(u):
+    if numeric(u) and (kind(u)==RAT or signed(u)):
+        error("FACTORIAL DOMAIN")
+    n=val(u)
+    if n>7:
+        return node(KFACT,u,0)
+    x=1
+    while n:
+        x=qmul(x,small(n))
+        n=n-1
+    return x

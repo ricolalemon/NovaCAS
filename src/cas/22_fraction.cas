@@ -1,0 +1,184 @@
+# Peel one order of a linear pole by evaluating the regular numerator.
+# Given p/(q^n h), q(r)=0, c=p(r)/h(r), the remainder (p-c*h)/q
+# is a polynomial over the field of independent parameters.
+def rationalint(p,g,depth):
+    if depth>12:
+        return NIL
+    if not p:
+        return 0
+    if not uses(g):
+        restrict(g,SNZ)
+        v=anti(p,0)
+        return divi(v,g) if v!=NIL else NIL
+    q=baseof(g)
+    d=degree(q)
+    n=val(exponent(g))
+    if n>12:
+        return NIL
+    if d==1 or (d==2 and kind(q)!='*'):
+        return powerratio(p,expand(q),d,n)
+    t=g
+    while t!=1:
+        w=head(t,'*')
+        q=baseof(w)
+        if degree(q)==1 and val(exponent(w))<=12:
+            return peel(p,g,w,depth)
+        t=rest(t,'*',1)
+    if kind(g)=='*':
+        t=g
+        while t!=1:
+            w=head(t,'*')
+            if degree(baseof(w))==2 and val(exponent(w))<=8:
+                return peelquad(p,g,w,depth)
+            t=rest(t,'*',1)
+    if d==4 and n==1:
+        z=evenquartic(p,expand(g),depth)
+        if z!=NIL:
+            return z
+    if not depth or kind(g)=='+':
+        q=factor(g)
+        if q!=g and kind(q)!='+':
+            return rationalint(p,q,depth+1)
+    return NIL
+
+def peel(p,g,w,depth):
+    x=M[M_VAR]
+    q=expand(baseof(w))
+    a=coeff(q,1)
+    restrict(a,SNZ)
+    root=divi(neg(coeff(q,0)),a)
+    h=without(g,w)
+    k=replace(h,x,root)
+    if not k and degree(h)==1:
+        c=coeff(expand(h),1)
+        restrict(c,SNZ)
+        z=distribute(p,divi(a,c))
+        return powerratio(z,q,1,val(exponent(w))+1)
+    restrict(k,SNZ)
+    c=divi(replace(p,x,root),k)
+    z=sub(p,distribute(expand(h),c))
+    f=dividepoly(z,q,2)
+    if f==NIL:
+        return NIL
+    e=exponent(w)
+    nextden=mul(h,power(q,sub(e,1)))
+    rem=rationalint(f,nextden,depth+1)
+    if rem==NIL:
+        return NIL
+    return add(rem,mul(c,linearpart(q,a,e)))
+
+# The inverse of h modulo a quadratic is linear. Solve the two
+# coefficient equations for the numerator of the highest-order term.
+def residue(p,h,q):
+    a=coeff(q,2)
+    restrict(a,SNZ)
+    b=divi(coeff(q,1),a)
+    c=divi(coeff(q,0),a)
+    y=dividepoly(h,q,1)
+    z=dividepoly(p,q,1)
+    if y==NIL or z==NIL:
+        return NIL
+    m=coeff(y,1)
+    n=coeff(y,0)
+    t=coeff(z,1)
+    v=coeff(z,0)
+    e=sub(n,mul(m,b))
+    d=expand(add(mul(e,n),mul(sq(m),c)))
+    restrict(d,SNZ)
+    a=divi(sub(mul(n,t),mul(m,v)),d)
+    b=divi(add(mul(e,v),mul(mul(m,c),t)),d)
+    return add(mul(a,M[M_VAR]),b)
+
+def peelquad(p,g,w,depth):
+    q=expand(baseof(w))
+    h=without(g,w)
+    z=expand(h)
+    r=residue(p,z,q)
+    if r==NIL:
+        return NIL
+    t=dividepoly(sub(p,distribute(r,z)),q,2)
+    if t==NIL:
+        return NIL
+    e=exponent(w)
+    leftpart=powerratio(r,q,2,val(e))
+    if leftpart==NIL:
+        return NIL
+    other=rationalint(t,mul(h,power(q,sub(e,1))),depth+1)
+    if other==NIL:
+        return NIL
+    return add(leftpart,other)
+
+# Real decomposition of an even quartic, including the case in
+# which solving the quadratic in x^2 would introduce complex numbers.
+def evenquartic(p,g,depth):
+    if coeff(g,1) or coeff(g,3):
+        return NIL
+    a=coeff(g,4)
+    restrict(a,SNZ)
+    b=divi(coeff(g,2),a)
+    c=divi(coeff(g,0),a)
+    d=sub(sq(b),mul(small(4),c))
+    x=M[M_VAR]
+    u=sq(x)
+    if signs(d)&SNEG:
+        if not (signs(c)&SPOS):
+            return NIL
+        restrict(c,SPOS)
+        r=power(c,HALF)
+        y=sub(mul(2,r),b)
+        restrict(y,SPOS)
+        t=mul(x,power(y,HALF))
+        v=add(u,r)
+    else:
+        t=mul(HALF,power(d,HALF))
+        v=add(u,mul(HALF,b))
+    h=mul(add(v,t),sub(v,t))
+    return rationalint(distribute(p,divi(1,a)),h,depth+1)
+
+def linearpart(q,a,n):
+    if n==1:
+        return divi(logabs(q),a)
+    k=sub(1,n)
+    return divi(power(q,k),mul(k,a))
+
+# Successive polynomial divisions decrease the denominator order.
+# The remaining numerator at each stage is at most linear.
+def powerratio(p,q,d,n):
+    a=coeff(q,d)
+    if not a:
+        return NIL
+    restrict(a,SNZ)
+    v=0
+    while p and n:
+        r=p
+        t=0
+        if degree(p)>=d:
+            t=dividepoly(p,q,2)
+            if t==NIL:
+                return NIL
+            r=expand(sub(p,distribute(t,q)))
+            if degree(r)>=d:
+                return NIL
+        if r:
+            e=small(n)
+            if d==1:
+                z=mul(r,linearpart(q,a,e))
+            else:
+                w=power(q,qneg(e))
+                if degree(r)==1:
+                    z=numerator(w,r)
+                else:
+                    z=quadrature(w)
+                    if z!=NIL:
+                        z=mul(r,z)
+            if z==NIL:
+                return NIL
+            v=add(v,z)
+        p=t
+        n=n-1
+    if p:
+        z=anti(p,0)
+        if z==NIL:
+            return NIL
+        v=add(v,z)
+    return v

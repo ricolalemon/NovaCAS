@@ -1,0 +1,100 @@
+{
+  "timezone": "America/Chicago",
+  "date": "2026-12-16",
+  "phase": "B",
+  "screen": "TI-OS home",
+  "transport": "NovaView 2.1",
+  "observation": {
+    "first": "2026-12-16 06:45:21.318",
+    "last": "2026-12-16 07:45:21.537",
+    "elapsed": 3600.219,
+    "reads": 241,
+    "success": 241,
+    "unchanged": 241,
+    "bulkTransfers": 4338,
+    "stableDevice": true,
+    "ms": {
+      "min": 210.174,
+      "median": 221.823,
+      "p95": 239.108,
+      "max": 371.087
+    },
+    "longest_bulk_transfer_ms": {
+      "min": 23.103,
+      "median": 23.847,
+      "p95": 25.206,
+      "max": 90.518
+    },
+    "spacing": {
+      "min": 14.964,
+      "median": 15.0,
+      "p95": 15.008,
+      "max": 15.041
+    }
+  },
+  "A": {
+    "first": "2026-12-16 05:44:47.360",
+    "until": "2026-12-16 06:45:21.318",
+    "duration": 3633.958,
+    "mac": {
+      "firstRelevantSample": "2026-12-16 05:45:26",
+      "lastRelevantSample": "2026-12-16 06:44:56",
+      "recorded": 120,
+      "portSampleIndexSpan": 3571,
+      "events": [],
+      "portStatus": [
+        4357
+      ],
+      "portPower": [
+        3
+      ],
+      "devicePower": [
+        2
+      ],
+      "sameIdentity": true,
+      "gapAbove3s": 0,
+      "connectCount": [
+        20
+      ],
+      "over": [
+        0
+      ],
+      "enumerationFailures": [
+        0
+      ],
+      "currentEOF2": [
+        0
+      ]
+    }
+  },
+  "port": {
+    "firstRelevantSample": "2026-12-16 06:45:26",
+    "lastRelevantSample": "2026-12-16 07:44:56",
+    "recorded": 120,
+    "portSampleIndexSpan": 3571,
+    "events": [],
+    "portStatus": [
+      4357
+    ],
+    "portPower": [
+      3
+    ],
+    "devicePower": [
+      2
+    ],
+    "sameIdentity": true,
+    "gapAbove3s": 0,
+    "connectCount": [
+      20
+    ],
+    "over": [
+      0
+    ],
+    "enumerationFailures": [
+      0
+    ],
+    "currentEOF2": [
+      0
+    ]
+  }
+}

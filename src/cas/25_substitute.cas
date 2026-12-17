@@ -1,0 +1,78 @@
+# Common exponential generator. When every occurrence of the variable
+# belongs to an exponential with commensurate affine slopes, express
+# the integrand as a rational function of t=exp(d*x), dx=dt/(d*t).
+# Use the existing rational engine. Independent parameters are unchanged.
+def expstep(u):
+    if not uses(u):
+        return 0
+    k=kind(u)
+    if k==KEXP and degree(left(u))==1:
+        return diff(left(u))
+    if k=='^' and kind(right(u))==NUM:
+        return expstep(left(u))
+    if k!='+' and k!='*':
+        return NIL
+    p=expstep(left(u))
+    if p==NIL:
+        return NIL
+    q=expstep(right(u))
+    if q==NIL:
+        return NIL
+    if not p:
+        return q
+    if not q or p==q:
+        return p
+    t=divi(p,q)
+    if kind(t)==NUM:
+        return q
+    if kind(t)==RAT:
+        return divi(p,left(t))
+    return NIL
+
+def exprational(u,d,x):
+    if not uses(u):
+        return u
+    k=kind(u)
+    g=left(u)
+    if k==KEXP:
+        n=divi(diff(g),d)
+        if kind(n)!=NUM or val(absolute(n))>12:
+            return NIL
+        b=replace(g,x,0)
+        return mul(unary(KEXP,b),power(x,n))
+    a=exprational(g,d,x)
+    if a==NIL:
+        return NIL
+    b=exprational(right(u),d,x)
+    if b==NIL:
+        return NIL
+    z=binary(k,a,b)
+    if k=='+' and degree(z)==NIL:
+        return cancel(z)
+    return z
+
+def expsub(u):
+    d=expstep(u)
+    if not d or d==NIL:
+        return NIL
+    if signed(lead(d)):
+        d=neg(d)
+    x=M[M_VAR]
+    v=exprational(u,d,x)
+    if v==NIL:
+        return NIL
+    mark=M[M_DOMAIN]
+    outer=M[M_CASES]
+    mask=M[M_MASK]
+    M[M_MASK]=mask|bits(x)
+    M[M_CASES]=mark
+    y=anti(divi(v,x),0)
+    M[M_MASK]=mask
+    M[M_CASES]=outer
+    if y==NIL:
+        M[M_DOMAIN]=mark
+        return NIL
+    restrict(d,SNZ)
+    t=unary(KEXP,mul(d,x))
+    condsubst(mark,x,t)
+    return divi(replace(y,x,t),d)

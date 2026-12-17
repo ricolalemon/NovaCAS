@@ -1,0 +1,87 @@
+# Beta moments in a finite interval. Exactly two independent exponents,
+# affine endpoint factors or a sine/cosine pair with the same argument.
+# Only remove restrictions proved on the WHOLE open interval.
+def betavalue(q,b):
+    if kind(q)==NUM:
+        t=q
+        q=b
+        b=t
+    return mul(euler(b),divi(euler(q),euler(add(q,b))))
+
+# A positive factor stored in a power may have a numerical scale.
+# restrict strips that scale from the condition and flips negative signs.
+def betaallows(t,g,s):
+    if g==t:
+        return s&SPOS
+    return body(t)==g and (signs(lead(t))&s)
+
+def betapath(f,lo,hi,mark):
+    c=independent(f)
+    u=divi(f,c)
+    v=rest(u,'*',1)
+    if kind(v)=='*':
+        return NIL
+    u=head(u,'*')
+    a=baseof(u)
+    b=baseof(v)
+    p=exponent(u)
+    q=0 if v==1 else exponent(v)
+    if uses(p) or uses(q):
+        return NIL
+    k=kind(a)
+    if k==KSIN or k==KCOS:
+        g=left(a)
+        if degree(g)!=1 or (q and (kind(b)!=KSIN+KCOS-k or left(b)!=g)):
+            return NIL
+        l=replace(g,M[M_VAR],lo)
+        h=replace(g,M[M_VAR],hi)
+        if h==0:
+            h=l
+            l=0
+            c=neg(c)
+        if l:
+            return NIL
+        if h==PI and k==KSIN and not q:
+            c=mul(2,c)
+        elif h!=mul(HALF,PI):
+            return NIL
+        if val(p)<=4 and val(q)<=4:
+            return NIL
+        l=diff(g)
+        h=2
+    elif q and degree(a)==1 and degree(b)==1:
+        # Send the two opposite zeros to 0 and 1, in either orientation.
+        # A positive power product can be integrated without a new dummy.
+        if replace(a,M[M_VAR],lo)==0 and replace(b,M[M_VAR],hi)==0:
+            u=replace(a,M[M_VAR],hi)
+            v=replace(b,M[M_VAR],lo)
+        elif replace(a,M[M_VAR],hi)==0 and replace(b,M[M_VAR],lo)==0:
+            u=replace(a,M[M_VAR],lo)
+            v=replace(b,M[M_VAR],hi)
+        else:
+            return NIL
+        if not u or not v or not (signs(u)&SPOS) or not (signs(v)&SPOS):
+            return NIL
+        l=1
+        h=1
+    else:
+        return NIL
+    i=mark
+    while i<M[M_DOMAIN]:
+        k=M_SIGNS+(i<<1)
+        g=M[k]
+        if uses(g):
+            if not betaallows(a,g,M[k+1]) and not betaallows(b,g,M[k+1]):
+                return NIL
+        i=i+1
+    droppath(mark)
+    requirepath(add(p,1),SPOS)
+    requirepath(add(q,1),SPOS)
+    if h==1:
+        requirepath(u,SPOS)
+        requirepath(v,SPOS)
+        c=mul(mul(c,sub(hi,lo)),mul(power(u,p),power(v,q)))
+    else:
+        requirepath(l,SNZ)
+        c=divi(c,mul(h,l))
+    return mul(c,betavalue(divi(add(p,1),h),divi(add(q,1),h)))

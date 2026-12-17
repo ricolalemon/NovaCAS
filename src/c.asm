@@ -1,0 +1,171 @@
+; Symbolic definite integral front end. d.asm handles ordinary
+; polynomials first. Here each bound is a separate constant expression.
+#include "shared.inc"
+#include "change.inc"
+.org mathSlot
+    jp cMain
+    jp cToken
+    jp tNo
+#include "definite.inc"
+cMain:
+    ld (oldsp),sp
+    ld sp,stacktop
+    call clearRows
+    ld hl,0
+    ld (attempt),hl
+    ld (firsterr),hl
+    ld hl,cParse
+    call protect
+    jp c,dfError
+    ld a,dfDomainBank
+    jp dfNext
+cParse:
+    call tInit
+    ld a,$80
+    ld (varFlags),a
+    xor a
+    ld (xpExtended),a
+    ld (dfPolicy),a
+    ld hl,input+2
+    ld a,(input)
+    cp 'I'
+    jr nz,cStart
+    inc hl
+    inc hl
+cStart:
+    ld (readptr),hl
+    xor a
+    call tExpr
+    ld (dfRaw),a
+    ld (tRoot),a
+    ld a,(varFlags)
+    cp $80
+    jp nz,syntaxError
+    ld a,(xpExtended)
+    or a
+    jr nz,cKeep
+    ld a,(tCount)
+    ld (vEnd),a
+    call vWalk
+cKeep:
+    ld a,1
+    ld (dfPolicy),a
+    xor a
+    ld (tMark),a
+    ld a,$80
+    ld (varFlags),a
+    ld a,(input)
+    cp 'I'
+    jr nz,cBounds
+    call peek
+    cp ':'
+    jp nz,syntaxError
+    inc hl
+    ld a,(hl)
+    cp 'X'
+    jr nz,cBounds
+    inc hl
+    ld a,(hl)
+    cp ':'
+    jp nz,syntaxError
+    ld (readptr),hl
+cBounds:
+    call cBound
+    push af
+    call cBound
+    ld (dfHi),a
+    pop af
+    ld (dfLo),a
+    ld a,(input)
+    cp 'I'
+    jr nz,cRegular
+    call peek
+    cp ')'
+    jp nz,syntaxError
+    call advance
+cRegular:
+    call peek
+    or a
+    jp nz,syntaxError
+    ld a,(varFlags)
+    cp $80
+    jp nz,syntaxError
+    xor a
+    ld (dfPolicy),a
+    ld (dfChecked),a
+    ld a,(xpExtended)
+    or a
+    jr z,cPlain
+    ld a,2
+    ld (dfChecked),a
+    xor a
+cPlain:
+    ld (dfAtLo),a
+    ld (dfAtHi),a
+    ld (varFlags),a
+    ld a,(tCount)
+    ld (tMark),a
+    ld a,(dfLo)
+    call moGet
+    jp c,syntaxError
+    ld (dfLoTag),a
+    ld (dfLoN),hl
+    ld (dfLoD),de
+    ld a,(dfHi)
+    call moGet
+    jp c,syntaxError
+    ld (dfHiTag),a
+    ld (dfHiN),hl
+    ld (dfHiD),de
+    cp 2
+    ret nz
+    ld a,(dfLoTag)
+    cp 2
+    ret nz
+    ld a,(dfLoN+1)
+    xor h
+    ret m
+    jp syntaxError
+cBound:
+    call peek
+    cp ':'
+    jp nz,syntaxError
+    call advance
+    xor a
+    jp tExpr
+cToken:
+    ld hl,dfPolicy
+    bit 0,(hl)
+    jp z,xpToken
+    ld hl,(readptr)
+    cp 'P'
+    jr z,cPi
+    cp 'I'
+    jp nz,syntaxError
+    inc hl
+    ld a,(hl)
+    cp 'N'
+    jp nz,syntaxError
+    inc hl
+    ld a,(hl)
+    cp 'F'
+    jp nz,syntaxError
+    ld a,'z'
+    jr cLeaf
+cPi:
+    inc hl
+    ld a,(hl)
+    cp 'I'
+    jp nz,syntaxError
+    ld a,'n'
+cLeaf:
+    inc hl
+    ld (readptr),hl
+    ld bc,0
+    jp tIntern
+#include "mono.inc"
+#include "fractions.inc"
+#include "simplify.inc"
+xpExtended = base+68
+#include "xnames.inc"
+#include "xtoken.inc"

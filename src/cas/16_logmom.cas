@@ -1,0 +1,40 @@
+# Integral of x^p |ln(x)|^m on (0,1) or (1,infinity), with
+# positive log base for nonintegral exponents. Account for orientation
+# before replacing the dummy-variable restrictions by parameter tests.
+def logmoment(c,p,g,m,above,lo,mark):
+    x=M[M_VAR]
+    l=node(KLN,x,0)
+    s=SPOS
+    d=add(p,1)
+    if above:
+        if g!=l or val(m)<8:
+            return NIL
+        d=neg(d)
+        if lo!=1:
+            c=neg(c)
+    else:
+        s=SNEG
+        if g==l:
+            if kind(m)!=NUM or val(m)<8:
+                return NIL
+            if right(m)&1:
+                c=neg(c)
+        elif g!=neg(l):
+            return NIL
+        if lo:
+            c=neg(c)
+    j=mark
+    while j<M[M_DOMAIN]:
+        i=M_SIGNS+(j<<1)
+        u=M[i]
+        if uses(u):
+            if u!=x and u!=l:
+                return NIL
+            if not (M[i+1]&(SPOS if u==x else s)):
+                return NIL
+        j=j+1
+    droppath(mark)
+    a=add(m,1)
+    requirepath(a,SPOS)
+    requirepath(d,SPOS)
+    return divi(mul(c,euler(a)),power(d,a))

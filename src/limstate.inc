@@ -1,0 +1,33 @@
+; Shared state while the polynomial slots temporarily occupy the DAG.
+; A side is an outcome byte and a signed rational pair (5 bytes).
+liNum = base+40
+liDen = base+42
+liKind = base+44
+liFun = base+45
+liAt = base+46
+liSize = base+47
+liInput = base+48
+liSide = base+49
+liMax = base+50
+liGrid = base+51
+liLeft = base+54
+liRight = base+59
+liOut = base+64
+liValue = 0
+liPlus = 1
+liMinus = 2
+liOutside = 3
+liOsc = 4
+liUnknown = 5
+liSym = 6
+liExponential = 7
+liPrepare = 52
+liEngine = 53
+liFinish = 54
+liRegular = 55
+liEndpoint = 56
+liResume = 57
+liPiScale = 8
+liInversePi = 9
+liRewrite = 58
+liOrigin = base+70

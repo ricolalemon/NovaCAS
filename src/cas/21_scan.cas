@@ -1,0 +1,103 @@
+# Independent error boundaries keep the other cards usable when one
+# operation exceeds the byte, node or exact rational range.
+M_DERIV = 8
+M_PARTY = 9
+M_PARTA = 16
+M_SLOPE = 19
+M_ROOTEND = 20
+M_DIFFEND = 21
+M_ENDI = 22
+
+def scan(u):
+    u=simplify(u)
+    M[M_OUT]=u
+    M[M_SOLUTIONS]=NIL
+    M[M_UNKNOWN]=X
+    M[M_ANTI]=NIL
+    M[M_DERIV]=NIL
+    M[M_PARTY]=NIL
+    M[M_PARTA]=NIL
+    M[M_SLOPE]=NIL
+    M[M_CONDS]=M[M_DOMAIN]
+    M[M_CASES]=M[M_DOMAIN]
+    if begin():
+        solveeq(u,0)
+        commit()
+    M[M_ROOTEND]=M[M_DOMAIN]
+    M[M_CASES]=M[M_DOMAIN]
+    if begin():
+        M[M_DERIV]=diff(u)
+        commit()
+    M[M_DIFFEND]=M[M_DOMAIN]
+    M[M_CASES]=M[M_DOMAIN]
+    if begin():
+        M[M_SPECIAL]=u
+        M[M_TOPINT]=NIL
+        M[M_ANTI]=anti(u,1)
+        commit()
+    M[M_ENDI]=M[M_DOMAIN]
+    M[M_CASES]=M[M_DOMAIN]
+    if usesextra(u,Y) and begin():
+        M[M_VAR]=Y
+        M[M_PARTY]=diff(u)
+        M[M_VAR]=X
+        commit()
+    if usesextra(u,A) and begin():
+        M[M_VAR]=A
+        M[M_PARTA]=diff(u)
+        M[M_VAR]=X
+        commit()
+    if M[M_PARTY]!=NIL and M[M_PARTY] and M[M_DERIV]!=NIL and begin():
+        restrict(M[M_PARTY],SNZ)
+        M[M_SLOPE]=divi(neg(M[M_DERIV]),M[M_PARTY])
+        commit()
+    return scancards(u)
+
+def usesextra(u,x):
+    return bits(u)&bits(x)
+
+def scanfield(t,c):
+    if t==NIL:
+        say("UNSOLVED")
+    else:
+        pretty(t,0,0)
+        if c:
+            say("+C")
+    nl()
+
+def section(i,j):
+    if i<j:
+        conditions(M_SIGNS+(i<<1),j-i,0)
+
+def scancards(u):
+    wipe()
+    if M[M_PARTY]==NIL and M[M_PARTA]==NIL:
+        say("Y=")
+    else:
+        say("F=")
+    scanfield(u,0)
+    if M[M_ASSUMED]:
+        conditions(M_ASS,M[M_ASSUMED],1)
+    section(0,M[M_CONDS])
+    showroots()
+    section(M[M_CONDS],M[M_ROOTEND])
+    if M[M_PARTY]==NIL and M[M_PARTA]==NIL:
+        say("D=")
+    else:
+        say("DX=")
+    scanfield(M[M_DERIV],0)
+    section(M[M_ROOTEND],M[M_DIFFEND])
+    say("I=")
+    scanfield(M[M_ANTI],1)
+    section(M[M_DIFFEND],M[M_ENDI])
+    if M[M_PARTY]!=NIL:
+        say("DY=")
+        scanfield(M[M_PARTY],0)
+    if M[M_PARTA]!=NIL:
+        say("DA=")
+        scanfield(M[M_PARTA],0)
+    if M[M_SLOPE]!=NIL and row()<19:
+        say("DY/DX=")
+        scanfield(M[M_SLOPE],0)
+    section(M[M_ENDI],M[M_DOMAIN])
+    return 1

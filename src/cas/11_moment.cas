@@ -1,0 +1,27 @@
+# Integrate any polynomial times an exponential of a quadratic.
+# Solve P=Q'+(2ax+b)Q+r by a descending triangular recurrence.
+# Only two coefficients of Q are live at once, avoiding the DAG
+# cost of repeatedly expanding polynomial divisions.
+def expmoment(f,p,g,b):
+    w=divi(HALF,coeff(g,2))
+    x=M[M_VAR]
+    i=degree(p)
+    flat=i<=4
+    y=0
+    z=0
+    q=0
+    while 1:
+        v=small(i+1)
+        if flat:
+            r=sub(coeff(p,i),add(distribute(b,y),distribute(v,z)))
+        else:
+            r=sub(coeff(p,i),add(mul(b,y),mul(v,z)))
+        if not i:
+            v=mul(q,f)
+            if r:
+                return add(v,mul(r,gaussian(g,0)))
+            return v
+        i=i-1
+        z=y
+        y=distribute(r,w) if flat else mul(r,w)
+        q=add(q,mul(y,power(x,small(i))))

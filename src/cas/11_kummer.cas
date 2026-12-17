@@ -1,0 +1,59 @@
+# 1F1(a;b;z), real branch with b>0. The arguments a and b form
+# a pair, so replacement and the variable bit mask visit all three.
+def kummer(p,q,z):
+    restrict(q,SPOS)
+    if not z or not p:
+        return 1
+    if p==q:
+        return unary(KEXP,z)
+    return node(KKUM,z,node(ARG,p,q))
+
+# x^m exp(c*x^n) has primitive x^(m+1) M(r;r+1;c*x^n)/(m+1),
+# where r=(m+1)/n. Prefer an elementary or Gaussian answer first.
+def monexp(u):
+    x=M[M_VAR]
+    f=u
+    a=1
+    if kind(u)=='*':
+        a=left(u)
+        f=right(u)
+        if kind(a)==KEXP:
+            f=a
+            a=right(u)
+    if kind(f)!=KEXP:
+        return NIL
+    g=left(f)
+    h=0
+    if kind(g)=='+':
+        v=g
+        g=0
+        while v:
+            t=head(v,'+')
+            v=rest(v,'+',0)
+            if uses(t):
+                g=add(g,t)
+            else:
+                h=add(h,t)
+    if not g:
+        return NIL
+    l=divi(g,independent(g))
+    x=baseof(l)
+    n=exponent(l)
+    if degree(x)!=1 or uses(n) or not (signs(n)&SPOS):
+        return NIL
+    m=1
+    if a!=1:
+        if baseof(a)!=x or uses(exponent(a)):
+            return NIL
+        m=add(exponent(a),1)
+        if not (signs(m)&SPOS):
+            return NIL
+    d=diff(x)
+    restrict(d,SNZ)
+    restrict(n,SPOS)
+    restrict(m,SPOS)
+    if M[M_SPECIAL]==u:
+        M[M_SPECIAL]=node(KLOGEND,x,m)
+    r=divi(m,n)
+    p=mul(unary(KEXP,h),divi(power(x,m),mul(m,d)))
+    return mul(p,kummer(r,add(1,r),g))

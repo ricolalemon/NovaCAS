@@ -1,0 +1,45 @@
+def droppath(mark):
+    n=M[M_DOMAIN]
+    if n==mark:
+        return 1
+    M[M_DOMAIN]=n-1
+    i=M_SIGNS+((n-1)<<1)
+    u=M[i]
+    s=M[i+1]
+    droppath(mark)
+    if not uses(u):
+        restrict(u,s)
+    return 1
+
+# Both arguments are positive on the preserved domain.
+def eulerratio(a,b):
+    if a==b:
+        return 1
+    d=sub(a,b)
+    if kind(d)!=NUM:
+        return NIL
+    inv=signed(d)
+    if inv:
+        b=a
+        d=qneg(d)
+    i=val(d)
+    if i>6:
+        return NIL
+    r=1
+    while i:
+        i=i-1
+        r=mul(r,add(b,small(i)))
+    return power(r,NEG) if inv else r
+
+# Gamma for real positive arguments. Keep large factorials symbolic.
+def euler(u):
+    if kind(u)==NUM and u and not signed(u):
+        return factorial(qadd(u,NEG))
+    if kind(u)==RAT and right(u)==2 and val(left(u))<=13:
+        t=power(PI,HALF)
+        j=HALF
+        while j!=u:
+            t=mul(j,t)
+            j=qadd(j,1)
+        return t
+    return node(KGAMMA,u,0)

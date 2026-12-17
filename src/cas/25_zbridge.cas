@@ -1,0 +1,83 @@
+# Cross over only on a terminal single-variable miss. The original
+# characters stay immutable. A wrapper, substitution, definition or
+# assumption can change the meaning of a subexpression.
+def bridge(k,t,args):
+    u=M[M_TREE]
+    if M[M_MAIN]!=u or kind(u)!=k or left(u)!=t or right(u)!=args or source():
+        return 0
+    if k==KSOLVE and M[M_UNKNOWN]!=X:
+        return 0
+    if not directtree(t):
+        return 0
+    while args:
+        if not directtree(left(args)) and not ((k==KINT or k==KLIM) and infsign(left(args))):
+            return 0
+        args=right(args)
+    return 1
+
+def directtree(t):
+    k=kind(t)
+    if k<4:
+        return t==X or k==NUM or k==RAT or t==PI
+    if k==KGAMMA or k==KPSI or k==KWM:
+        return 0
+    if k>=KSIN and k<KF:
+        return directtree(left(t))
+    if k=='+' or k=='-' or k=='*' or k=='/' or k=='^':
+        return directtree(left(t)) and directtree(right(t))
+    return 0
+
+KBOUND=123
+def infsign(t):
+    if kind(t)==KBOUND:
+        return SPOS
+    if kind(t)=='*' and left(t)==NEG and kind(right(t))==KBOUND:
+        return SNEG
+    return 0
+
+def dolimit(t,args):
+    if args and not right(args) and infsign(left(args)):
+        if peek(0)=='L' and bridge(KLIM,t,args):
+            if begin():
+                r=infinity(t,infsign(left(args)))
+                commit()
+                return r
+            legacy(52)
+        return infinity(t,infsign(left(args)))
+    if args and not right(args) and peek(0)=='L' and not bits(left(args)) and bridge(KLIM,t,args):
+        if begin():
+            r=seriescommand(KLIM,t,args)
+            commit()
+            return r
+        legacy(52)
+    return seriescommand(KLIM,t,args)
+
+def dointegral(t,args):
+    transfer=0
+    if args and right(args):
+        p=args
+        if right(right(p)):
+            if left(p)==X:
+                p=right(p)
+        if not right(right(p)):
+            lo=left(p)
+            hi=left(right(p))
+            if not bits(lo) and not bits(hi) and peek(0)=='I' and bridge(KINT,t,args):
+                transfer=27
+                if infsign(lo) or infsign(hi):
+                    if infsign(lo)==infsign(hi):
+                        error("CHECK ENDPOINTS")
+                    if begin():
+                        v=integral(t,args)
+                        commit()
+                        if v!=NIL:
+                            return v
+                    legacy(27)
+    elif (not args or left(args)==X) and peek(0)=='I' and bridge(KINT,t,args):
+        transfer=18
+    v=integral(t,args)
+    if v==NIL:
+        if transfer:
+            legacy(transfer)
+        error("NO ANTIDERIVATIVE")
+    return v

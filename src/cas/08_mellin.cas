@@ -1,0 +1,81 @@
+# Mellin-type integrals over (0,infinity) or (0,1). The first
+# family has kernel exp(-a*x^n), the second (1-x^n)^b. Keep the
+# elementary primitive path when the usual recurrence fits.
+def mellin(f,lo,hi,mark):
+    above=lo and hi
+    h=1 if above else (lo if lo else hi)
+    beta=h==1
+    if not beta and infsign(h)!=SPOS:
+        return NIL
+    x=M[M_VAR]
+    c=independent(f)
+    if not c:
+        return NIL
+    r=divi(f,c)
+    t=head(r,'*')
+    p=0
+    if baseof(t)==x:
+        p=exponent(t)
+        if uses(p):
+            return NIL
+        r=rest(r,'*',1)
+    if beta:
+        k=baseof(r)
+        b=exponent(r)
+        if uses(b):
+            return NIL
+        if above or kind(k)==KLN or (kind(k)=='*' and left(k)==NEG):
+            return logmoment(c,p,k,b,above,lo,mark)
+        g=k
+        if kind(k)=='*' and baseof(left(k))==x:
+            t=exponent(left(k))
+            if uses(t):
+                return NIL
+            p=add(p,mul(b,t))
+            g=right(k)
+        g=sub(1,g)
+    else:
+        if kind(r)!=KEXP:
+            return NIL
+        k=0
+        b=neg(independent(left(r)))
+        if not b:
+            return NIL
+        g=divi(left(r),neg(b))
+    if baseof(g)!=x:
+        return NIL
+    n=exponent(g)
+    if uses(n):
+        return NIL
+    if n==1 or n==2:
+        if beta and kind(p)==NUM and numeric(b) and (not p or kind(b)==NUM):
+            return NIL
+        if not beta and (val(p)<=7 or (n==2 and val(p)<=10)):
+            return NIL
+    if lo:
+        c=neg(c)
+    return momentvalue(c,p,k,n,b,beta,mark)
+
+def momentvalue(c,p,k,n,b,beta,mark):
+    x=M[M_VAR]
+    j=mark
+    while j<M[M_DOMAIN]:
+        i=M_SIGNS+(j<<1)
+        if uses(M[i]):
+            if not (M[i+1]&SPOS):
+                return NIL
+            if M[i]!=x and M[i]!=k and (kind(k)!='*' or M[i]!=right(k)):
+                return NIL
+        j=j+1
+    droppath(mark)
+    z=add(p,1)
+    requirepath(z,SPOS)
+    requirepath(n,SPOS)
+    q=divi(z,n)
+    v=divi(c,n)
+    if beta:
+        b=add(b,1)
+        requirepath(b,SPOS)
+        return mul(v,betavalue(q,b))
+    requirepath(b,SPOS)
+    return divi(mul(v,euler(q)),power(b,q))

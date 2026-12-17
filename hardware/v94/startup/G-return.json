@@ -1,0 +1,27 @@
+{
+  "ack_ms": 423,
+  "samples": [
+    {
+      "name": "G-wait0.bin",
+      "ms_after_ack": 5288,
+      "sha256": "89998dc127a8d6876169ce69e6a8b6a6203341e451c7a2682bd9fccc3534a3a0"
+    },
+    {
+      "name": "G-wait1.bin",
+      "ms_after_ack": 15280,
+      "sha256": "9021fc1dab28ea8d90a7c74ec721114df1ee0083a013760297e17274c070b72e"
+    }
+  ],
+  "after_sample0": {
+    "14": 8705,
+    "17": 1309,
+    "45": 1,
+    "55": 0
+  },
+  "after_sample1": {
+    "14": 8705,
+    "17": 1309,
+    "45": 1,
+    "55": 1
+  }
+}

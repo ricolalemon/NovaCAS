@@ -1,0 +1,52 @@
+# Reduce products of matched sine and cosine powers, allowing a common
+# nonlinear argument only when the remaining factor supplies its derivative.
+def wavemix(k,g,m,r):
+    a=node(KSIN+KCOS-k,g,0)
+    n=0
+    t=r
+    while t!=1:
+        u=head(t,'*')
+        if baseof(u)==a:
+            n=val(exponent(u))
+            if not n or n>40:
+                return NIL
+            r=without(r,u)
+            break
+        t=rest(t,'*',1)
+    if m+n<=4 and degree(g)==1:
+        return NIL
+    c=chainratio(r,g)
+    if c==NIL:
+        return NIL
+    if (n&1) and (not (m&1) or n<m):
+        return mul(c,wavereduce(KSIN+KCOS-k,g,n,m))
+    return mul(c,wavereduce(k,g,m,n))
+
+# d(sin^(m-1)*cos^(n+1)) = (m-1)*sin^(m-2)*cos^n
+#                             - (m+n)*sin^m*cos^n
+# Interchanging sin and cos reverses the sign of the boundary term.
+def wavereduce(k,g,m,n):
+    if not m:
+        if not n:
+            return g
+        return wavereduce(KSIN+KCOS-k,g,n,0)
+    a=node(k,g,0)
+    b=node(KSIN+KCOS-k,g,0)
+    t=small(m-1)
+    d=small(m+n)
+    p=t
+    h=1
+    if m>=4 and m+n>=10:
+        # Fuse two steps and factor out the smaller power. This cuts
+        # both the calculation and the pretty printer's recursion depth.
+        p=small(m-3)
+        j=small(m+n-2)
+        h=add(mul(j,sq(a)),t)
+        t=mul(t,p)
+        d=mul(d,j)
+        m=m-2
+    y=0 if m==1 else wavereduce(k,g,m-2,n)
+    r=mul(h,mul(power(a,p),power(b,small(n+1))))
+    if k==KSIN:
+        r=neg(r)
+    return divi(add(mul(t,y),r),d)

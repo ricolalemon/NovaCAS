@@ -1,0 +1,231 @@
+def calculate(t):
+    if kind(t)==KWITH:
+        withargs(right(t))
+        t=left(t)
+    M[M_MODE]=kind(t)
+    M[M_MAIN]=t
+    if kind(t)==KSCAN and not right(t):
+        return scan(evalnode(left(t)))
+    if kind(t)<128 or kind(t)==KINV:
+        return scan(evalnode(t))
+    v=evalnode(t)
+    M[M_OUT]=v
+    return present(v)
+
+def evalnode(t):
+    k=kind(t)
+    if k<4:
+        if k==VAR and not (bits(t)&M[M_MASK]):
+            i=M_EQ
+            n=M[M_EQS]
+            while n:
+                if M[i]==t:
+                    return M[i+1]
+                i=i+2
+                n=n-1
+        return t
+    a=left(t)
+    b=right(t)
+    if k>=128:
+        return command(k,a,b)
+    if k==LABEL:
+        error("USE F(X) G(X) H(X)")
+    if k==KREADY:
+        return a
+    if k==KBOUND:
+        error("INF IS AN ENDPOINT")
+    u=evalnode(a)
+    if k>=KF and k<=KH:
+        return apply(k,u,b,0,0)
+    if k==KKUM:
+        return kummer(evalnode(left(b)),evalnode(right(b)),u)
+    if k==KPSI:
+        return rebuild(k,u,b)
+    if (k>=KSIN and k<=KCL2) or k==KEIN:
+        return unary(k,u)
+    v=evalnode(b)
+    if k=='/':
+        restrict(v,SNZ)
+        return divi(u,v)
+    if k=='-':
+        return sub(u,v)
+    if k=='^':
+        # A symbolically constant exponent has a larger real domain
+        # than a general variable exponent. Keep original restrictions.
+        if kind(v)=='+' or kind(v)=='*':
+            c=simplify(v)
+            if numeric(c):
+                v=c
+        if signed(v) or not v:
+            restrict(u,SNZ)
+        if kind(v)==RAT and not (right(right(v))&1):
+            restrict(u,SGE)
+        if not numeric(v):
+            if not u:
+                restrict(v,SPOS)
+                return 0
+            restrict(u,SPOS)
+    return binary(k,u,v)
+
+def command(k,t,args):
+    if k==KINV and not args:
+        u=evalnode(t)
+        restrict(u,SNZ)
+        return divi(1,u)
+    if k==KLIM:
+        return dolimit(t,args)
+    if k==KSER or k==KTAY:
+        return seriescommand(k,t,args)
+    if k==KSOLVE or k==KEQ:
+        v=solve(t,args)
+        if k==KSOLVE and M[M_SOLUTIONS]==NIL and peek(0)=='S' and bridge(k,t,args):
+            legacy(16)
+        return v
+    if k==KDET:
+        return determinant(t,args)
+    if k==KFACT and not args:
+        return factorial(evalnode(t))
+    if k==KSUM or k==KPROD:
+        return discrete(k,t,args)
+    if k==KINT:
+        return dointegral(t,args)
+    if k==KAT or k==KSUB:
+        return substitute(t,args)
+    if k==KDIFF and right(args) and kind(left(args))==NUM and not right(right(args)):
+        return bind(node(KDER,t,node(ARG,left(args),0)),X,evalnode(left(right(args))))
+    if k==KDER or k==KDIFF:
+        return simplify(derivcmd(t,args))
+    if k==KDEF or k==KDEL or k==KSHOW:
+        if M[M_TREE]!=node(k,t,args):
+            error("USE SEPARATELY")
+        if kind(t)!=LABEL:
+            error("USE F G OR H")
+        i=left(t)
+        if k==KDEF:
+            if not args:
+                error("DEF(F:EXPR)")
+            v=left(args)
+            if right(args):
+                parameters(args)
+                v=args
+            validate(v,fnbit(i))
+            M[M_SHOW]=i
+            save(i,M[M_START],M[M_LEN])
+            return v
+        if args:
+            error("EXTRA ARGUMENT")
+        if k==KDEL:
+            save(i,0,0)
+            M[M_SHOW]=i+3
+            return 0
+        if not slot(i):
+            error("NO DEFINITION")
+        M[M_SHOW]=i
+        return readdef(i)
+    if k==KWITH:
+        return scoped(t,args)
+    if (k==KSIMP or k==KTCOL or k==KTEXP or k==KEXPAND or k==KFACTOR) and not args:
+        return transform(k,evalnode(t))
+    if k==KDOM and not args:
+        return evalnode(t)
+    error("CHECK COMMAND")
+
+def apply(k,u,tailargs,vs,rs):
+    i=k-KF+1
+    if not slot(i):
+        if tailargs:
+            error("DEFINE FUNCTION FIRST")
+        return node(k,u,0)
+    if tailargs:
+        u=node(ARG,u,arguments(tailargs))
+    busy=M[M_BUSY]
+    bit=fnbit(i)
+    if bit&busy:
+        error("CYCLIC DEFINITION")
+    M[M_BUSY]=busy|bit
+    t=readdef(i)
+    if kind(t)==ARG:
+        v=applymany(t,u,vs,rs)
+        M[M_BUSY]=busy
+        return v
+    if vs:
+        t=specialize(t,vs,rs,X)
+    if tailargs:
+        error("EXPECTED ONE ARGUMENT")
+    elif u==X:
+        v=evalnode(t)
+    else:
+        v=bind(t,X,u)
+    M[M_BUSY]=busy
+    return v
+
+def fnbit(i):
+    if i==2:
+        return 2
+    if i==3:
+        return 4
+    return 1
+
+def dependencies(t):
+    k=kind(t)
+    if k<4:
+        return 0
+    if k==LABEL or k==KSHOW or k==KDEL or k==KDEF:
+        error("INVALID DEFINITION")
+    r=dependencies(left(t))|dependencies(right(t))
+    if k>=KF and k<=KH:
+        return r|fnbit(k-KF+1)
+    return r
+
+def validate(t,seen):
+    used=dependencies(t)
+    if used&seen:
+        error("CYCLIC DEFINITION")
+    i=1
+    while used and i<=3:
+        b=fnbit(i)
+        if (used&b) and slot(i):
+            validate(readdef(i),seen|b)
+        i=i+1
+    return 1
+
+def substitute(t,args):
+    if not args:
+        error("AT(EXPR:X:VALUE)")
+    v=X
+    if right(args):
+        v=variable(left(args))
+        args=right(args)
+    if right(args):
+        return multipoint(t,v,args)
+    return bind(t,v,evalnode(left(args)))
+
+def bind(t,v,r):
+    start=M[M_DOMAIN]
+    before=M[M_CASES]
+    M[M_CASES]=start
+    if kind(t)==KDER or kind(t)==KDIFF:
+        u=atderivative(left(t),right(t),v,r)
+    else:
+        u=boundexpr(specialize(t,v,r,0),bits(v))
+    M[M_CASES]=before
+    condsubst(start,v,r)
+    return replace(u,v,r)
+
+def boundexpr(t,mask):
+    old=M[M_MASK]
+    M[M_MASK]=old|mask
+    u=evalnode(t)
+    M[M_MASK]=old
+    return u
+
+def condsubst(start,v,r):
+    n=M[M_DOMAIN]
+    if start==n:
+        return 1
+    M[M_DOMAIN]=n-1
+    i=M_SIGNS+((n-1)<<1)
+    d=M[i]
+    s=M[i+1]
+    condsubst(start,v,r)
+    return restrict(replace(d,v,r),s)

@@ -1,0 +1,272 @@
+# The same evaluator handles INT, the two-colon form and nested INT.
+# Bounds are expressions in the outer context. The dummy is local.
+def integral(t,args):
+    prev=M[M_VAR]
+    x=X
+    lo=0
+    hi=0
+    top=M[M_MAIN]==node(KINT,t,args)
+    if args and (not right(args) or right(right(args))):
+        x=variable(left(args))
+        args=right(args)
+    if args:
+        if not right(args) or right(right(args)):
+            error("INT(F:X:LO:HI)")
+        lo=endpoint(left(args))
+        hi=endpoint(left(right(args)))
+    M[M_VAR]=x
+    mark=M[M_DOMAIN]
+    outer=M[M_CASES]
+    M[M_CASES]=mark
+    mask=M[M_MASK]
+    if args:
+        M[M_MASK]=mask|bits(x)
+    elif M[M_EQS] and evalnode(x)!=x:
+        error("USE AT AFTER INT")
+    f=evalnode(t)
+    if args and f:
+        v=NIL
+        if not lo or not hi or (lo==1 and infsign(hi)==SPOS) or (hi==1 and infsign(lo)==SPOS):
+            v=mellin(f,lo,hi,mark)
+        if v==NIL and lo!=hi and not infsign(lo) and not infsign(hi) and (kind(f)=='*' or kind(f)=='^'):
+            v=betapath(f,lo,hi,mark)
+        if v!=NIL:
+            M[M_MASK]=mask
+            M[M_CASES]=outer
+            M[M_VAR]=prev
+            if top:
+                M[M_STYLE]=1
+                M[M_ANTI]=0
+            return v
+    if top and (infsign(lo) or infsign(hi)) and infsign(lo)!=infsign(hi) and oscillates(f):
+        M[M_MASK]=mask
+        M[M_CASES]=outer
+        M[M_VAR]=prev
+        M[M_STYLE]=2
+        return 0
+    old=M[M_TOPINT]
+    M[M_TOPINT]=intgoal(f,top,args,lo,hi)
+    M[M_REMOVABLE]=NIL
+    M[M_TRY]=NIL
+    M[M_SPECIAL]=f
+    v=anti(f,1)
+    if v==NIL:
+        return NIL
+    M[M_TOPINT]=old
+    M[M_MASK]=mask
+    M[M_CASES]=outer
+    if args:
+        if top:
+            M[M_STYLE]=1
+            M[M_ANTI]=v
+        v=bounded(v,lo,hi,mark)
+        if top and M[M_BRANCH]:
+            definitecases(lo,hi)
+    M[M_VAR]=prev
+    return v
+
+def anti(u,retry):
+    x=M[M_VAR]
+    if not uses(u):
+        return mul(u,x)
+    if u==x:
+        return mul(HALF,sq(x))
+    k=kind(u)
+    if k=='+':
+        p=anti(left(u),retry)
+        if p==NIL:
+            return NIL
+        q=anti(right(u),retry)
+        if q==NIL:
+            return NIL
+        return add(p,q)
+    if k=='*':
+        c=independent(u)
+        if c!=1:
+            v=divi(u,c)
+            top=u==M[M_TOPINT]
+            if M[M_SPECIAL]==u:
+                M[M_SPECIAL]=v
+            if top:
+                M[M_TOPINT]=v
+            z=anti(v,retry)
+            if top:
+                M[M_TOPINT]=u
+                if M[M_BRANCH]:
+                    M[M_ALT]=mul(c,M[M_ALT])
+                    if M[M_BRANCH]>=2:
+                        M[M_ALT2]=mul(c,M[M_ALT2])
+                    if M[M_BRANCH]==3:
+                        M[M_ALT3]=mul(c,M[M_ALT3])
+            if z==NIL:
+                return NIL
+            return mul(c,z)
+    # Match a function of g against the remaining factors / g'.
+    t=u
+    while t!=1:
+        f=head(t,'*')
+        z=direct(u,f)
+        if z!=NIL:
+            return z
+        t=rest(t,'*',1)
+    if k=='^' and degree(left(u))==2:
+        z=quadrature(u)
+        if z!=NIL:
+            return z
+    if k==KEXP and degree(left(u))==2:
+        return gaussian(left(u),u==M[M_TOPINT])
+    if (k==KSIN or k==KCOS) and degree(left(u))==2:
+        return fresnel(k,expand(left(u)))
+    z=extras(u)
+    if z!=NIL:
+        return z
+    if k=='*' or k=='^':
+        b=separate(u,1)
+        if b!=1 and degree(b)<=12:
+            a=separate(u,0)
+            if degree(a)<=16:
+                v=rationalint(expand(a),b,0)
+                if v!=NIL:
+                    return v
+    if retry:
+        if k=='*' or k=='^':
+            y=expsub(u)
+            if y!=NIL:
+                return y
+        c=radicalbase(u)
+        if c:
+            y=radicalsub(u,c)
+            if y!=NIL:
+                return y
+        if hastrig(u):
+            z=harmonic(u)
+            if z!=u:
+                a=anti(z,0)
+                if a!=NIL:
+                    return a
+        z=monexp(u)
+        if z!=NIL:
+            return z
+        z=cancel(u)
+        if z!=u:
+            return anti(z,0)
+        return NIL
+    return monexp(u)
+
+def direct(u,t):
+    k=kind(t)
+    if k=='^':
+        g=left(t)
+        b=right(t)
+        if uses(b):
+            if uses(g):
+                return NIL
+            g=b
+            b=left(t)
+            k=KEXPBASE
+    elif (k>=KSIN and k<=KPSI) or k==KKUM or k==KEIN:
+        if k==KKUM and uses(right(t)):
+            return NIL
+        g=left(t)
+        b=0
+    else:
+        return NIL
+    if not uses(g):
+        return NIL
+    d=1
+    if g!=M[M_VAR]:
+        M[M_GUARD]=1
+        d=diff(g)
+        M[M_GUARD]=0
+    if not d:
+        return NIL
+    r=without(u,t)
+    if uses(d):
+        if not uses(r):
+            return NIL
+        if d==r:
+            r=1
+        else:
+            r=divi(r,d)
+            if uses(r) and kind(d)=='+':
+                r=cancel(r)
+            if uses(r):
+                return NIL
+    else:
+        if uses(r):
+            return NIL
+        if d!=1:
+            if not numeric(d):
+                if signs(d)==SZERO:
+                    return mul(u,M[M_VAR])
+                if u==M[M_TOPINT] and (signs(d)&SZERO) and (k==KEXP or k==KSIN or k==KCOS or k==KSINH or k==KCOSH):
+                    M[M_BRANCH]=1
+                    M[M_BRANCHIF]=d
+                    M[M_ALT]=mul(M[M_VAR],unary(k,replace(g,M[M_VAR],0)))
+                else:
+                    restrict(d,SNZ)
+            r=divi(r,d)
+    if uses(d) and not numeric(r):
+        den=separate(r,1)
+        if den!=1:
+            restrict(den,SNZ)
+    if k==KEXPBASE and not numeric(b) and u==M[M_TOPINT] and not uses(d):
+        a=sub(b,1)
+        if signs(a)&SZERO:
+            M[M_BRANCH]=1
+            M[M_BRANCHIF]=a
+            M[M_ALT]=M[M_VAR]
+            return divi(mul(r,t),unary(KLN,b))
+    v=primitive(k,g,b,t,u==M[M_TOPINT])
+    if v==NIL:
+        return NIL
+    if M[M_BRANCH] and M[M_BRANCHIF]!=d and u==M[M_TOPINT]:
+        M[M_ALT]=mul(r,M[M_ALT])
+    return mul(r,v)
+
+KEXPBASE = 100
+def logabs(u):
+    return node(KLN,absolute(u),0)
+
+def primitive(k,x,b,t,top):
+    if k=='^':
+        n=add(b,1)
+        if not n:
+            return logabs(x)
+        if not numeric(n):
+            s=signs(n)
+            if s==SZERO:
+                return logabs(x)
+            if s&SZERO:
+                if top and not M[M_BRANCH]:
+                    M[M_BRANCH]=1
+                    M[M_BRANCHIF]=n
+                    M[M_ALT]=logabs(x)
+                else:
+                    restrict(n,SNZ)
+        return divi(power(x,n),n)
+    if k==KEXP:
+        return t
+    if k==KEXPBASE:
+        d=unary(KLN,b)
+        restrict(d,SNZ)
+        return divi(t,d)
+    if k==KSIN:
+        return neg(node(KCOS,x,0))
+    if k==KCOS:
+        return node(KSIN,x,0)
+    if k==KTAN:
+        return neg(logabs(node(KCOS,x,0)))
+    if k==KLN:
+        return sub(mul(x,t),x)
+    if k==KSINH:
+        return node(KCOSH,x,0)
+    if k==KCOSH:
+        return node(KSINH,x,0)
+    if k==KTANH:
+        return node(KLN,node(KCOSH,x,0),0)
+    if k==KSIGN:
+        return absolute(x)
+    if k==KABS:
+        return mul(HALF,mul(x,t))
+    return advancedprim(k,x,t)

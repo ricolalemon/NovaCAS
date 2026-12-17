@@ -1,0 +1,33 @@
+# Integrate g^p*ln(g)^m where g is affine and p is constant
+# in the current variable. The m+1 logarithm is a separate case.
+KLOGEND=124
+def logweighted(u,g,m,r):
+    if degree(g)!=1:
+        return NIL
+    n=1 if r==1 else add(exponent(r),1)
+    if uses(n):
+        return NIL
+    d=diff(g)
+    restrict(d,SNZ)
+    if M[M_SPECIAL]==u:
+        M[M_SPECIAL]=node(KLOGEND,g,n)
+    y=node(KLN,g,0)
+    s=signs(n)
+    if s&SZERO:
+        h=qadd(m,1)
+        z=divi(power(y,h),mul(h,d))
+        if s==SZERO:
+            return z
+        if M[M_TOPINT]==u:
+            M[M_BRANCH]=1
+            M[M_BRANCHIF]=n
+            M[M_ALT]=z
+        else:
+            restrict(n,SNZ)
+    w=1
+    j=0
+    while j<val(m):
+        j=j+1
+        t=small(j)
+        w=sub(power(y,t),mul(divi(t,n),w))
+    return divi(mul(power(g,n),w),mul(n,d))

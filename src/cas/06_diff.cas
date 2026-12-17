@@ -1,0 +1,227 @@
+# A derivative is an expression, available for further operations.
+def diff(u):
+    if not uses(u):
+        return 0
+    if u==M[M_VAR]:
+        return 1
+    k=kind(u)
+    a=left(u)
+    b=right(u)
+    if k==KKUM and uses(b):
+        error("FIX KUM PARAMETERS")
+    # Detect smooth products before imposing the domain of individual
+    # derivatives. These identities also hold where the inner u vanishes.
+    if k=='*' and (kind(a)==KABS or kind(b)==KABS or kind(a)==KSIGN or kind(b)==KSIGN):
+        y=smoothprod(a,b)
+        if y!=NIL:
+            return y
+    if k=='^' and kind(a)==KABS and kind(b)==NUM and not signed(b):
+        v=left(a)
+        return mul(mul(b,mul(v,power(a,sub(b,2)))),diff(v))
+    da=diff(a)
+    if k=='+':
+        return add(da,diff(b))
+    if k=='*':
+        return add(mul(da,b),mul(a,diff(b)))
+    if k=='^':
+        if not uses(b):
+            if kind(b)==RAT:
+                if not (right(right(b))&1):
+                    restrict(a,SPOS)
+                elif signed(sub(b,1)):
+                    restrict(a,SNZ)
+            return mul(b,mul(power(a,sub(b,1)),da))
+        if not da:
+            return mul(u,mul(diff(b),unary(KLN,a)))
+        return mul(u,add(mul(diff(b),unary(KLN,a)),divi(mul(b,da),a)))
+    if not da:
+        return 0
+    return mul(da,slope(k,a,b,u))
+
+# u^m |u| for m>=1, u^m sign(u) for m>=2.
+def smoothprod(a,b):
+    if kind(a)==KABS or kind(a)==KSIGN:
+        return smoothprod(b,a) if kind(b)!=KABS and kind(b)!=KSIGN else NIL
+    v=left(b)
+    m=exponent(a)
+    if baseof(a)!=v or kind(m)!=NUM or signed(m):
+        return NIL
+    if kind(b)==KSIGN:
+        if m==1:
+            return NIL
+        m=sub(m,1)
+    return mul(mul(add(m,1),mul(power(v,sub(m,1)),absolute(v))),diff(v))
+
+def slope(k,a,b,u):
+    if k==KSIN:
+        return node(KCOS,a,0)
+    if k==KCOS:
+        return neg(node(KSIN,a,0))
+    if k==KEXP:
+        return u
+    if k==KLN:
+        return divi(1,a)
+    if k==KTAN:
+        return power(node(KCOS,a,0),qneg(2))
+    if k==KATAN:
+        return divi(1,add(1,sq(a)))
+    if k==KASIN or k==KACOS or k==KASINH or k==KACOSH:
+        d=add(1,sq(a))
+        if k==KACOSH:
+            d=sub(sq(a),1)
+        if k==KASIN or k==KACOS:
+            d=sub(1,sq(a))
+        restrict(d,SPOS)
+        return divi(NEG if k==KACOS else 1,power(d,HALF))
+    if k==KATANH:
+        return divi(1,sub(1,sq(a)))
+    if k==KSINH:
+        return node(KCOSH,a,0)
+    if k==KCOSH:
+        return node(KSINH,a,0)
+    if k==KTANH:
+        return power(node(KCOSH,a,0),qneg(2))
+    if k==KABS or k==KSIGN:
+        restrict(a,SNZ)
+        return node(KSIGN,a,0) if k==KABS else 0
+    if k==KERF or k==KERFI:
+        x=sq(a)
+        if k==KERF:
+            x=neg(x)
+        return divi(mul(2,node(KEXP,x,0)),power(PI,HALF))
+    if k==KSI or k==KCI or k==KEI:
+        t=KSIN
+        if k==KCI:
+            t=KCOS
+        if k==KEI:
+            t=KEXP
+        restrict(a,SNZ)
+        return divi(node(t,a,0),a)
+    if k==KEIN:
+        return kummer(1,2,neg(a))
+    if k==KKUM:
+        p=left(b)
+        q=right(b)
+        return mul(divi(p,q),kummer(add(p,1),add(q,1),a))
+    if k==KPSI:
+        if val(b)>=32:
+            error("ORDER 0 TO 32")
+        return node(k,a,qadd(b,1))
+    if k==KGAMMA:
+        return mul(u,node(KPSI,a,0))
+    if k==KW or k==KWM:
+        restrict(add(1,u),SNZ)
+        return divi(node(KEXP,neg(u),0),add(1,u))
+    if k==KFRESNELS or k==KFRESNELC:
+        t=KSIN if k==KFRESNELS else KCOS
+        return node(t,mul(mul(PI,HALF),sq(a)),0)
+    if k==KLI2:
+        restrict(a,SNZ)
+        return neg(divi(unary(KLN,sub(1,a)),a))
+    if k==KCL2:
+        return neg(unary(KLN,absolute(mul(2,unary(KSIN,mul(HALF,a))))))
+    if k>=KF and k<=KH:
+        return node(k-KF+DF,a,1)
+    if k>=DF and k<=DH:
+        return node(k,a,qadd(b,1))
+    error("NO DERIVATIVE")
+
+def variable(v):
+    if kind(v)!=VAR:
+        error("EXPECTED A VARIABLE")
+    return v
+
+# The differentiation symbols remain free until the derivative has
+# been formed. A numeric point assumption is applied to the result.
+def derivcmd(t,args):
+    if not M[M_EQS]:
+        return derivative(evalnode(t),args)
+    mask=0
+    if not args or kind(left(args))!=VAR:
+        mask=1
+    a=args
+    while a:
+        if kind(left(a))==VAR:
+            mask=mask|bits(left(a))
+        a=right(a)
+    n=M[M_EQS]
+    j=M_EQ
+    active=0
+    while n:
+        active=active|bits(M[j])
+        n=n-1
+        j=j+2
+    active=mask&active
+    if not active:
+        return derivative(evalnode(t),args)
+    old=M[M_MASK]
+    start=M[M_DOMAIN]
+    last=M[M_CASES]
+    M[M_CASES]=start
+    M[M_MASK]=old|active
+    u=atderivative(t,args,0,0)
+    M[M_MASK]=old
+    M[M_CASES]=last
+    n=M[M_EQS]
+    j=M_EQ
+    while n:
+        x=M[j]
+        if active&bits(x) and not (old&bits(x)):
+            condsubst(start,x,M[j+1])
+            u=replace(u,x,M[j+1])
+        j=j+2
+        n=n-1
+    return u
+
+def derivative(u,args):
+    prev=M[M_VAR]
+    M[M_VAR]=X
+    if not args:
+        v=diff(u)
+    else:
+        v=u
+        while args:
+            a=left(args)
+            args=right(args)
+            if kind(a)==VAR:
+                M[M_VAR]=a
+                if not args or kind(left(args))==VAR:
+                    v=diff(v)
+                    continue
+                a=left(args)
+                args=right(args)
+            n=val(a)
+            if n>32:
+                error("ORDER 0 TO 32")
+            while n:
+                v=diff(v)
+                n=n-1
+    M[M_VAR]=prev
+    return v
+
+def replace(u,v,r):
+    if u==v:
+        return r
+    if kind(v)==ARG:
+        if not (bits(u)&bits(v)):
+            return u
+        if kind(u)==VAR:
+            while v:
+                if left(v)==u:
+                    return left(r)
+                v=right(v)
+                r=right(r)
+            return u
+    if kind(u)<4 or (kind(v)==VAR and not (bits(u)&bits(v))):
+        return u
+    k=kind(u)
+    a=replace(left(u),v,r)
+    b=replace(right(u),v,r)
+    if k>=DF and k<=DH:
+        return node(k,a,b)
+    if k=='^':
+        if not b or signed(b):
+            restrict(a,SNZ)
+        if kind(b)==RAT and not (right(right(b))&1):
+            restrict(a,SGE)
+    return rebuild(k,a,b)

@@ -1,0 +1,79 @@
+# A finite limit at either infinity. Work in the expression
+# field with X as the only variable. The leading denominator must
+# stay nonzero. Do not infer a finite value from a divergent product.
+def farvalue(u):
+    if not uses(u):
+        return u
+    if degree(u)!=NIL:
+        return NIL
+    w=u
+    if kind(u)=='+':
+        u=cancel(u)
+    p=separate(u,0)
+    q=separate(u,1)
+    i=degree(p)
+    j=degree(q)
+    # Recurse only into strictly smaller summands, function arguments,
+    # or a product after eliminating one elementary factor.
+    if i==NIL or j==NIL:
+        k=kind(w)
+        if k=='+':
+            a=farvalue(left(w))
+            if a!=NIL:
+                b=farvalue(right(w))
+                if b!=NIL:
+                    return add(a,b)
+        if k=='*' or (k>=KSIN and k<=KATANH):
+            return finitefar(w)
+        return NIL
+    if i>j or j>16:
+        return NIL
+    d=coeff(expand(q),j)
+    restrict(d,SNZ)
+    if i<j:
+        return 0
+    return divi(coeff(expand(p),i),d)
+
+# First-order equivalences are used only if the argument tends to its
+# exact expansion point and the resulting rational limit is finite.
+def finitefar(u):
+    k=kind(u)
+    if k=='^':
+        g=left(u)
+        a=farvalue(g)
+        if a==NIL or not a:
+            return NIL
+        if a==1 and uses(right(u)):
+            z=farvalue(mul(cancel(sub(g,1)),right(u)))
+            if z!=NIL:
+                return unary(KEXP,z)
+        z=farvalue(right(u))
+        if z!=NIL:
+            return power(a,z)
+        return NIL
+    if k>=KSIN and k<=KATANH and k!=KSIGN:
+        z=farvalue(left(u))
+        if z!=NIL:
+            return unary(k,z)
+    if k!='*':
+        return NIL
+    v=u
+    while v!=1:
+        t=head(v,'*')
+        v=rest(v,'*',1)
+        k=kind(t)
+        if k=='+':
+            b=body(left(t))
+            a=lead(left(t))
+            if (kind(b)==KEXP or kind(b)==KCOS) and a==neg(right(t)) and not farvalue(left(b)):
+                g=left(b)
+                if kind(b)==KCOS:
+                    g=mul(neg(HALF),sq(g))
+                return farvalue(cancel(mul(mul(a,g),without(u,t))))
+        if k==KSIN or k==KTAN or k==KASIN or k==KATAN or k==KSINH or k==KTANH or k==KASINH or k==KATANH or k==KLN:
+            g=left(t)
+            if k==KLN:
+                g=cancel(sub(g,1))
+            if not farvalue(g):
+                return farvalue(cancel(mul(g,without(u,t))))
+    return NIL

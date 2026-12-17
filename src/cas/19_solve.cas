@@ -1,0 +1,226 @@
+# Real equation solving. Invert one real function layer at a time.
+# Only combine alternatives at a stage with a proven inverse.
+def solve(t,args):
+    a=evalnode(t)
+    b=0
+    x=X
+    if args:
+        b=evalnode(left(args))
+        args=right(args)
+        if args:
+            x=variable(left(args))
+            if right(args):
+                error("SOLVE(L:R:VAR)")
+    prev=M[M_VAR]
+    M[M_VAR]=x
+    solveeq(a,b)
+    M[M_VAR]=prev
+    if M[M_MODE]!=KSOLVE and M[M_MODE]!=KEQ and M[M_SOLUTIONS]!=1:
+        error("MORE THAN ONE BRANCH")
+    return M[M_S1]
+
+def solveeq(a,b):
+    M[M_SOLUTIONS]=NIL
+    M[M_S1]=0
+    M[M_S2]=0
+    M[M_PERIOD]=0
+    M[M_UNKNOWN]=M[M_VAR]
+    if uses(a) and uses(b):
+        # Retain a factor even when one entire side is a sum that
+        # addition would otherwise flatten before the zero test.
+        g=1
+        if (kind(a)=='*' and kind(b)=='+') or (kind(b)=='*' and kind(a)=='+'):
+            g=common(a,b)
+        if uses(g):
+            a=mul(g,sub(divi(a,g),divi(b,g)))
+        else:
+            a=sub(a,b)
+        b=0
+    if uses(b):
+        c=a
+        a=b
+        b=c
+    if not uses(a):
+        s=signs(sub(a,b))
+        if s==SZERO:
+            M[M_SOLUTIONS]=3
+        elif not (s&SZERO):
+            M[M_SOLUTIONS]=0
+        return 1
+    invert(a,b,0)
+    if M[M_SOLUTIONS]==NIL and hastrig(a):
+        z=harmonic(a)
+        if z!=a:
+            invert(z,b,1)
+    if M[M_SOLUTIONS]==NIL:
+        t=M[M_MAIN]
+        classic=0
+        if M[M_MODE]==KSOLVE and peek(0)=='S':
+            classic=bridge(KSOLVE,left(t),right(t))
+        wscan(sub(a,b),classic)
+    n=M[M_SOLUTIONS]
+    if n and n<=2 and (M[M_DOMAIN] or M[M_ASSUMED]) and not M[M_PERIOD]:
+        s=valid(M[M_S1])
+        if n==2:
+            if not valid(M[M_S2]):
+                n=1
+            elif not s:
+                M[M_S1]=M[M_S2]
+        M[M_SOLUTIONS]=n if s else n-1
+    return 1
+
+def valid(z):
+    if not validfor(z,M_ASS,M[M_ASSUMED]):
+        return 0
+    return validfor(z,M_SIGNS,M[M_DOMAIN])
+
+def validfor(z,i,n):
+    while n:
+        if uses(M[i]):
+            v=replace(M[i],M[M_VAR],z)
+            s=signs(v)
+            if s==SALL and not bits(v):
+                s=radicalsign(v)
+            if not (s&M[i+1]):
+                return 0
+        n=n-1
+        i=i+2
+    return 1
+
+def roots(a,b,n):
+    M[M_S1]=a
+    M[M_S2]=b
+    M[M_SOLUTIONS]=1 if n==2 and a==b else n
+    return n
+
+def invert(u,v,depth):
+    if depth>12:
+        return NIL
+    k=kind(u)
+    if u==M[M_VAR]:
+        return roots(v,0,1)
+    a=left(u)
+    b=right(u)
+    if k=='+':
+        t=u
+        x=0
+        y=0
+        while t:
+            c=head(t,'+')
+            if uses(c):
+                x=add(x,c)
+            else:
+                y=add(y,c)
+            t=rest(t,'+',0)
+        if y:
+            return invert(x,sub(v,y),depth+1)
+    if k=='*':
+        c=independent(u)
+        if c!=1:
+            restrict(c,SNZ)
+            return invert(divi(u,c),divi(v,c),depth+1)
+        y=separate(u,1)
+        if y!=1:
+            return invert(expand(sub(separate(u,0),mul(v,y))),0,depth+1)
+    if k=='^':
+        if b==NEG:
+            if not v:
+                return roots(0,0,0)
+            restrict(v,SNZ)
+            return invert(a,divi(1,v),depth+1)
+        if b==HALF:
+            if signs(v)==SNEG:
+                return roots(0,0,0)
+            restrict(v,SGE)
+            return invert(a,sq(v),depth+1)
+        if not uses(a):
+            restrict(a,SPOS)
+            restrict(sub(a,1),SNZ)
+            restrict(v,SPOS)
+            return invert(b,divi(unary(KLN,v),unary(KLN,a)),depth+1)
+        if numeric(b) and b:
+            return rootpower(a,b,v,depth)
+    # Ein(0)=0 and Ein'(t)=M(1,2,-t)>0 on the entire real line.
+    if k==KEIN and not v:
+        return invert(a,0,depth+1)
+    if k==KKUM and not v:
+        if numeric(left(b)) and numeric(right(b)) and signs(left(b))==SPOS and signs(sub(right(b),left(b)))==SPOS:
+            return roots(0,0,0)
+    if k==KLN:
+        return invert(a,unary(KEXP,v),depth+1)
+    if k==KEXP:
+        if not (signs(v)&SPOS):
+            return roots(0,0,0)
+        restrict(v,SPOS)
+        return invert(a,unary(KLN,v),depth+1)
+    if k==KCOSH:
+        if signs(sub(v,1))==SNEG:
+            return roots(0,0,0)
+        r=unary(KACOSH,v)
+        return choices(a,r,a,neg(r),depth)
+    if k==KABS:
+        if signs(v)==SNEG:
+            return roots(0,0,0)
+        restrict(v,SGE)
+        return choices(a,v,a,neg(v),depth)
+    if k>=KSIN and k<=KTAN:
+        return periodic(k,a,v,depth)
+    if k>=KASIN and k<=KATAN:
+        return principal(k,a,v,depth)
+    if k==KSINH:
+        return invert(a,unary(KASINH,v),depth+1)
+    if k==KTANH:
+        return invert(a,unary(KATANH,v),depth+1)
+    # Keep known linear factors even for quadratics. Expansion here
+    # can conceal exact roots beneath a symbolic discriminant.
+    if k=='*' and not v:
+        return choices(a,0,b,0,depth)
+    if degree(u)<=2:
+        return polysolve(expand(sub(u,v)))
+    if k=='+':
+        return generator(u,v,depth)
+    return NIL
+
+M_PERIOD=101
+M_UNKNOWN=102
+INTEGERK=126
+
+def polysolve(u):
+    a=coeff(u,2)
+    b=coeff(u,1)
+    c=coeff(u,0)
+    if not a:
+        if not b:
+            if not c:
+                return roots(0,0,3)
+            if not (signs(c)&SZERO):
+                return roots(0,0,0)
+            return NIL
+        restrict(b,SNZ)
+        return roots(divi(neg(c),b),0,1)
+    restrict(a,SNZ)
+    d=sub(sq(b),mul(small(4),mul(a,c)))
+    if signs(d)==SNEG:
+        return roots(0,0,0)
+    restrict(d,SGE)
+    t=power(d,HALF)
+    m=mul(2,a)
+    if numeric(m):
+        h=qdiv(1,m)
+        return roots(distribute(sub(t,b),h),distribute(neg(add(t,b)),h),2)
+    return roots(divi(sub(t,b),m),divi(neg(add(t,b)),m),2)
+
+def radicalsign(v):
+    if begin():
+        w=expand(v)
+        s=signs(w)
+        if s==SALL and kind(w)=='+':
+            a=left(w)
+            b=right(w)
+            p=sq(a)
+            q=sq(b)
+            if numeric(p) and numeric(q) and (signs(a)&flip(signs(b))):
+                s=signmul(signs(a),signs(sub(p,q)))
+        commit()
+        return s
+    return SALL

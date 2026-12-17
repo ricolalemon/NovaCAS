@@ -1,0 +1,200 @@
+# Normal-form expansion over arbitrary independent generators, without
+# replacing their names with a fixed list of monomials.
+def expand(u):
+    k=kind(u)
+    if k=='+':
+        return add(expand(left(u)),expand(right(u)))
+    if k=='*':
+        return distribute(expand(left(u)),expand(right(u)))
+    if k=='^' and val(right(u))<=16 and kind(left(u))=='+':
+        return expandedpower(expand(left(u)),val(right(u)))
+    return u
+
+def expandedpower(u,n):
+    v=1
+    while n:
+        if n&1:
+            v=distribute(v,u)
+        n=n>>1
+        if n:
+            u=distribute(u,u)
+    return v
+
+def distribute(u,v):
+    if kind(u)=='+':
+        return add(distribute(left(u),v),distribute(right(u),v))
+    if kind(v)=='+':
+        return add(distribute(u,left(v)),distribute(u,right(v)))
+    return mul(u,v)
+
+# Degree with respect to a selected variable. NIL distinguishes a
+# non-polynomial from a high order, a zero coefficient and order zero.
+def degree(u):
+    if not uses(u):
+        return 0
+    if u==M[M_VAR]:
+        return 1
+    k=kind(u)
+    if k=='+' or k=='*':
+        a=degree(left(u))
+        b=degree(right(u))
+        if a==NIL or b==NIL:
+            return NIL
+        if k=='+':
+            return a if a>b else b
+        return a+b if a+b<=32 else NIL
+    if k=='^':
+        a=degree(left(u))
+        b=val(right(u))
+        if a==NIL or b>32:
+            return NIL
+        n=0
+        while b:
+            n=n+a
+            if n>32:
+                return NIL
+            b=b-1
+        return n
+    return NIL
+
+def coeff(u,n):
+    x=M[M_VAR]
+    v=0
+    while u:
+        t=head(u,'+')
+        if degree(t)==n:
+            v=add(v,divi(t,power(x,small(n))))
+        u=rest(u,'+',0)
+    return v
+
+# Euclidean division uses expanded univariate forms. Non-numeric
+# leading coefficients may divide terms exactly, but cannot introduce
+# an artificial pole in an otherwise polynomial coefficient.
+def dividepoly(f,g,mode):
+    if not g:
+        return NIL
+    d=degree(g)
+    n=degree(f)
+    if not d or d>16 or n>20:
+        return NIL
+    a=coeff(g,d)
+    if not a:
+        return NIL
+    q=0
+    while f:
+        if n<d:
+            break
+        b=coeff(f,n)
+        if mode!=2 and not numeric(a):
+            c=divi(b,a)
+            if separate(c,1)!=1:
+                return NIL
+        else:
+            c=distribute(b,divi(1,a))
+        t=distribute(c,power(M[M_VAR],small(n-d)))
+        if mode!=1:
+            q=add(q,t)
+        f=sub(f,distribute(g,t))
+        if degree(f)>=n:
+            return NIL
+        n=degree(f)
+    if mode==1:
+        return f
+    if f and not mode:
+        return NIL
+    return q
+
+def polydiv(f,g):
+    return dividepoly(f,g,0)
+
+def reducepoly(f,g):
+    m=degree(f)
+    n=degree(g)
+    if not m or not n or m>16 or n>16:
+        return NIL
+    a=f
+    b=g
+    if m<n:
+        a=g
+        b=f
+    while b:
+        d=degree(b)
+        if not d or d>16:
+            return NIL
+        r=dividepoly(a,b,1)
+        if r==NIL:
+            return NIL
+        if not r:
+            if b==g:
+                return polydiv(f,g)
+            if b==f:
+                q=polydiv(g,f)
+                return divi(1,q) if q!=NIL else NIL
+            h=coeff(b,d)
+            if h!=1 and numeric(h):
+                b=distribute(qdiv(1,h),b)
+            p=polydiv(f,b)
+            q=polydiv(g,b)
+            if p==NIL or q==NIL or not q:
+                return NIL
+            return divi(p,q)
+        a=b
+        b=r
+    return NIL
+
+def separate(u,which):
+    v=1
+    while u!=1:
+        t=head(u,'*')
+        if kind(t)=='^' and signed(right(t)):
+            if which:
+                v=mul(v,power(left(t),qneg(right(t))))
+        elif not which:
+            v=mul(v,t)
+        u=rest(u,'*',1)
+    return v
+
+# Form a single fraction, normalizing numerator and denominator
+# by exact polynomial long division when a generator permits it.
+def cancel(u):
+    f=0
+    g=1
+    a=u
+    while a:
+        t=head(a,'+')
+        m=separate(t,0)
+        n=separate(t,1)
+        if g==n:
+            f=add(f,m)
+        else:
+            f=add(mul(f,n),mul(m,g))
+            g=mul(g,n)
+        a=rest(a,'+',0)
+    f=expand(f)
+    if g==1 or not f:
+        return f
+    z=divi(f,g)
+    if kind(g)=='+' or kind(g)=='*' or kind(g)=='^':
+        prev=M[M_VAR]
+        v=bits(f)&bits(g)
+        x=X
+        while x<=V:
+            if v&bits(x):
+                M[M_VAR]=x
+                q=reducepoly(f,expand(g))
+                if q!=NIL:
+                    z=q
+                    break
+            x=x+1
+        M[M_VAR]=prev
+    return z
+
+# Separate the factors independent of the integration variable.
+def independent(u):
+    v=1
+    while u!=1:
+        a=head(u,'*')
+        if not uses(a):
+            v=mul(v,a)
+        u=rest(u,'*',1)
+    return v

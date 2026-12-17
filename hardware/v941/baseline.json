@@ -1,0 +1,34 @@
+{
+  "ack_ms": 424,
+  "order": "screen",
+  "samples": [
+    {
+      "i": 0,
+      "ms": 681,
+      "sha256": "402892f7aa3ca426ee77ba4304d616f5197c1601b6b23a7dab3ba9c46337788e",
+      "home": -1,
+      "status": [
+        8705,
+        1309,
+        1,
+        0
+      ],
+      "status_ms": 821
+    },
+    {
+      "i": 1,
+      "ms": 1364,
+      "sha256": "1599b3743b4a58def0035c02f812a4688c8ec6b0b419c33585b8e3af1d5c74c9",
+      "home": 1,
+      "status": [
+        8705,
+        1309,
+        1,
+        1
+      ],
+      "status_ms": 1509
+    }
+  ],
+  "local": "2026-12-16 23:04:00",
+  "before": "3ae556d5e61a85b5b7f0097c5a02753b28e27f7e31cc260f4ca30299a30a8b43"
+}

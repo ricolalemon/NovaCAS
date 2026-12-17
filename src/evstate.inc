@@ -1,0 +1,24 @@
+; Exact similarity transforms, all matrices use a fixed 4x4 stride.
+evParseBank = 98
+evCalcBank = 99
+evViewBank = 100
+evC = lcd
+evQ = lcd+64
+evU = lcd+128
+evDim = lcd+192
+evEnds = lcd+193
+evFirst = lcd+197
+evLast = lcd+198
+evP = lcd+199
+evR = lcd+200
+evI = lcd+201
+evJ = lcd+202
+evM = lcd+203
+evSeed = lcd+204
+evMode = lcd+205
+evTemp = lcd+206
+evSum = lcd+208
+evCoeff = lcd+212
+evW = lcd+216
+evNew = lcd+232
+evFlag = base+70

@@ -1,0 +1,173 @@
+# Exact real elementary functions, with principal inverse branches.
+def unary(k,u):
+    if k>=KF and k<=KH:
+        return node(k,u,0)
+    if k==KFACT:
+        return factorial(u)
+    if k==KGAMMA:
+        restrict(u,SPOS)
+        return euler(u)
+    t=kind(u)
+    a=left(u)
+    if k==KSQRT:
+        restrict(u,SGE)
+        return power(u,HALF)
+    if k==KABS:
+        return absolute(u)
+    if k==KLN:
+        restrict(u,SPOS)
+        if u==1:
+            return 0
+        if t==NUM and u and not signed(u):
+            return loginteger(u)
+        if t==KEXP:
+            return a
+        if t=='^' and kind(right(u))==NUM:
+            if not (right(right(u))&1):
+                a=absolute(a)
+            return mul(right(u),unary(KLN,a))
+        if t=='*' and M[M_ASSUMED] and signs(a)==SPOS and signs(right(u))==SPOS:
+            return add(unary(KLN,a),unary(KLN,right(u)))
+    if k==KEXP and t==KLN:
+        return a
+    if k==KASIN or k==KACOS:
+        restrict(sub(1,sq(u)),SGE)
+        if u==HALF or u==qneg(HALF) or (t=='*' and numeric(a)):
+            m=asangle(u)
+            if m!=NIL:
+                return m if k==KASIN else sub(mul(HALF,PI),m)
+    if k==KACOSH:
+        restrict(sub(u,1),SGE)
+    if k==KATANH:
+        restrict(sub(1,sq(u)),SPOS)
+    if k==KCI:
+        restrict(u,SPOS)
+    if k==KEI:
+        restrict(u,SNZ)
+    if k==KTAN:
+        restrict(unary(KCOS,u),SNZ)
+    if k==KW or k==KWM:
+        if k==KWM:
+            restrict(u,SNEG)
+        if numeric(u):
+            if branchsign(u)==SNEG:
+                error("UNDEFINED IN REALS")
+        else:
+            h=add(u,node(KEXP,NEG,0))
+            restrict(h,SGE)
+            if not h:
+                return NEG
+    if k==KLI2:
+        restrict(sub(1,u),SGE)
+        if u==NEG:
+            return neg(divi(sq(PI),small(12)))
+    if k==KSIGN:
+        q=signs(u)
+        if q==SPOS:
+            return 1
+        if q==SNEG:
+            return NEG
+        if q==SZERO:
+            return 0
+    if not u:
+        if k==KCOS or k==KCOSH or k==KEXP:
+            return 1
+        if k==KACOS:
+            return mul(HALF,PI)
+        if k!=KLN and k!=KACOSH and k!=KCI and k!=KEI:
+            return 0
+    if u==1:
+        if k==KACOS or k==KACOSH:
+            return 0
+        if k==KASIN:
+            return mul(HALF,PI)
+        if k==KATAN:
+            return divi(PI,small(4))
+        if k==KLI2:
+            return divi(sq(PI),small(6))
+    if (k>=KSIN and k<=KTAN and t==k+3) or (k>=KSINH and k<=KTANH and t==k+3):
+        return a
+    if (k==KSIN and t==KACOS) or (k==KCOS and t==KASIN):
+        return power(sub(1,sq(a)),HALF)
+    if (k==KASINH and t==KSINH) or (k==KATANH and t==KTANH):
+        return a
+    if k==KACOSH and t==KCOSH:
+        return absolute(a)
+    if signed(lead(head(u,'+'))):
+        if k==KCOS or k==KCOSH:
+            return unary(k,neg(u))
+        if k==KSIN or k==KTAN or k==KASIN or k==KATAN or k==KSINH or k==KTANH or k==KASINH or k==KATANH or k==KERF or k==KERFI or k==KSI or k==KSIGN or k==KCL2 or k==KFRESNELS or k==KFRESNELC:
+            return neg(unary(k,neg(u)))
+        if k==KACOS and u==NEG:
+            return PI
+    if k>=KSIN and k<=KTAN and body(u)==PI:
+        x=angle(k,lead(u))
+        if x!=NIL:
+            return x
+    return node(k,u,0)
+
+def asangle(x):
+    if signed(lead(x)):
+        r=asangle(neg(x))
+        return neg(r) if r!=NIL else NIL
+    if x==HALF:
+        return divi(PI,small(6))
+    if x==mul(HALF,power(2,HALF)):
+        return divi(PI,small(4))
+    if x==mul(HALF,power(3,HALF)):
+        return divi(PI,3)
+    return NIL
+
+def rootq(a):
+    if signed(a):
+        error("NOT REAL")
+    if kind(a)==RAT:
+        n=left(a)
+        d=right(a)
+        if val(n)>180 or val(d)>180:
+            return divi(power(n,HALF),power(d,HALF))
+        return divi(power(qmul(n,d),HALF),d)
+    d=square(a)
+    if d==1:
+        return node('^',a,HALF)
+    return mul(d,power(divi(a,sq(d)),HALF))
+
+def angle(k,c):
+    if kind(c)==NUM:
+        if k!=KCOS:
+            return 0
+        return NEG if right(c)&1 else 1
+    if val(left(c))>20 or val(right(c))>12:
+        return NIL
+    n=val(qmul(c,small(12)))
+    if n==NIL:
+        return NIL
+    if k==KCOS:
+        n=n+6
+    if k==KTAN:
+        a=angle(KSIN,c)
+        b=angle(KCOS,c)
+        if a==NIL or b==NIL:
+            return NIL
+        return divi(a,b)
+    while n>=24:
+        n=n-24
+    x=1
+    if n>=12:
+        x=NEG
+        n=n-12
+    if n>6:
+        n=12-n
+    if n==0:
+        return 0
+    if n==6:
+        return x
+    if n==2:
+        return qmul(x,HALF)
+    if n==3 or n==4:
+        return mul(qmul(x,HALF),power(small(n-1),HALF))
+    if n==1 or n==5:
+        a=power(small(6),HALF)
+        b=power(2,HALF)
+        return mul(qdiv(x,small(4)),sub(a,b) if n==1 else add(a,b))
+    return NIL

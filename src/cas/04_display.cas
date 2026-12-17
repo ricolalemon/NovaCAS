@@ -1,0 +1,267 @@
+# Line printer. Fractional exponents, negative bases and grouped
+# denominators are parenthesized so the displayed answer can be reused.
+def present(v):
+    wipe()
+    i=M[M_SHOW]
+    if i:
+        if i>3:
+            say("CLEARED ")
+            putc('F'+i-4)
+        else:
+            n=slot(i)
+            M[M_SOURCE]=i
+            putc('F'+i-1)
+            j=0
+            if kind(v)==ARG:
+                putc('(')
+                while right(v):
+                    putc(left(left(v)))
+                    while j<n and peek(j)!=':':
+                        j=j+1
+                    j=j+1
+                    v=right(v)
+                    if right(v):
+                        putc(':')
+                say(")=")
+            else:
+                say("(X)=")
+            while j<n:
+                putc(peek(j))
+                j=j+1
+            M[M_SOURCE]=0
+        nl()
+        return 1
+    k=M[M_MODE]
+    if k==KSOLVE or k==KEQ:
+        showroots()
+    elif k==KDOM:
+        say("REAL DOMAIN")
+        nl()
+        if not M[M_DOMAIN] and not M[M_ASSUMED]:
+            say("ALL REAL")
+            nl()
+    elif k==KINT and M[M_BRANCH]:
+        q=M[M_BRANCHIF]
+        if M[M_BRANCH]>=2:
+            caseint(q,SPOS,v)
+            caseint(q,SNEG,M[M_ALT])
+            if M[M_BRANCH]!=4:
+                caseint(q,SZERO,M[M_ALT2])
+            if M[M_BRANCH]==3:
+                caseint(q,0,M[M_ALT3])
+        else:
+            caseint(q,SNZ,v)
+            caseint(q,SZERO,M[M_ALT])
+    elif k==KINT and M[M_STYLE]==2:
+        say("INT=DIVERGES")
+        nl()
+    elif k==KINT and M[M_STYLE]:
+        say("INT=")
+        pretty(v,0,0)
+        nl()
+        if M[M_ANTI]:
+            say("F=")
+            pretty(M[M_ANTI],0,0)
+            nl()
+    else:
+        if k==KINT:
+            say("I=")
+        elif k==KDET:
+            say("DET=")
+        elif k==KLIM:
+            say("LIM=")
+        elif k==KTAY or k==KSER:
+            say("P=")
+        elif k==KDER:
+            say("D=")
+        else:
+            say("Y=")
+        pretty(v,0,0)
+        if k==KINT:
+            say("+C")
+        nl()
+    if k==KTAY or k==KSER:
+        say("THROUGH ORDER ")
+        number(small(M[M_DEG]))
+        nl()
+    if M[M_N]:
+        say("INTEGER BOUNDS ")
+        pretty(M[M_ARG],0,0)
+        say("<=")
+        pretty(M[M_ACTIVE],0,0)
+        nl()
+    if M[M_ASSUMED]:
+        conditions(M_ASS,M[M_ASSUMED],1)
+    if M[M_DOMAIN]:
+        conditions(M_SIGNS,M[M_DOMAIN],0)
+    return 1
+
+def conditions(i,n,h):
+    while n:
+        if h:
+            say("IF ")
+        else:
+            say("WHERE ")
+        pretty(M[i],0,0)
+        r=M[i+1]
+        if r==SPOS:
+            say(">0")
+        elif r==SNEG:
+            say("<0")
+        elif r==SGE:
+            say(">=0")
+        elif r==SLE:
+            say("<=0")
+        elif r==SZERO:
+            say("=0")
+        else:
+            say("<>0")
+        nl()
+        n=n-1
+        i=i+2
+
+def pretty(u,p,mag):
+    k=kind(u)
+    a=left(u)
+    b=right(u)
+    if k==INTEGERK:
+        putc('K')
+        return 1
+    if k==VAR:
+        putc(a)
+        return 1
+    if k==PIK:
+        say("PI")
+        return 1
+    if k=='+':
+        if p>1:
+            putc('(')
+        s=0
+        while u:
+            t=head(u,'+')
+            if s:
+                if signed(lead(t)):
+                    putc('-')
+                    pretty(t,1,1)
+                else:
+                    putc('+')
+                    pretty(t,1,0)
+            else:
+                pretty(t,1,0)
+            s=1
+            u=rest(u,'+',0)
+        if p>1:
+            putc(')')
+        return 1
+    if k==NUM:
+        if signed(u) and not mag and p>2:
+            putc('(')
+            number(u)
+            putc(')')
+        else:
+            number(qneg(u) if mag and signed(u) else u)
+        return 1
+    if k=='/':
+        pretty(a,2,0)
+        putc('/')
+        pretty(b,3,0)
+        return 1
+    if k==KKUM or k==KEIN or k==KFACT or k==KABS or (k>=KSIN and k<=KH):
+        name(k)
+        if k==KKUM:
+            pretty(left(b),0,0)
+            putc(':')
+            pretty(right(b),0,0)
+            putc(':')
+        pretty(a,0,0)
+        if k==KPSI and b:
+            putc(':')
+            number(b)
+        putc(')')
+        return 1
+    if k>=DF and k<=DH:
+        putc('F'+k-DF)
+        n=val(b)
+        while n:
+            putc("'")
+            n=n-1
+        putc('(')
+        pretty(a,0,0)
+        putc(')')
+        return 1
+    if k=='^' and not signed(b):
+        if p>3 and b!=HALF:
+            putc('(')
+            prpow(a,b)
+            putc(')')
+            return 1
+        return prpow(a,b)
+    return prmul(u,p,mag)
+
+def prpow(a,b):
+    if b==HALF:
+        say("SQRT(")
+        pretty(a,0,0)
+        putc(')')
+        return 1
+    pretty(a,4,0)
+    if b!=1:
+        putc('^')
+        pretty(b,4,0)
+    return 1
+
+def denomcount(u):
+    n=0
+    while u!=1:
+        a=head(u,'*')
+        if kind(a)==RAT or (kind(a)=='^' and signed(right(a))):
+            n=n+1
+        u=rest(u,'*',1)
+    return n
+
+def prmul(u,p,mag):
+    if p>2:
+        putc('(')
+    den=denomcount(u)
+    c=lead(u)
+    if signed(c):
+        if not mag:
+            putc('-')
+        c=qneg(c)
+    if kind(c)==RAT:
+        c=left(c)
+    if c!=1:
+        number(c)
+    t=body(u)
+    written=c!=1
+    while t!=1:
+        a=head(t,'*')
+        if kind(a)!='^' or not signed(right(a)):
+            if written:
+                putc('*')
+            pretty(a,2,0)
+            written=1
+        t=rest(t,'*',1)
+    if not written:
+        putc('1')
+    if den:
+        putc('/')
+        if den>1:
+            putc('(')
+        written=0
+        while u!=1:
+            a=head(u,'*')
+            if kind(a)==RAT:
+                number(right(a))
+                written=1
+            elif kind(a)=='^' and signed(right(a)):
+                if written:
+                    putc('*')
+                prpow(left(a),qneg(right(a)))
+                written=1
+            u=rest(u,'*',1)
+        if den>1:
+            putc(')')
+    if p>2:
+        putc(')')
+    return 1

@@ -1,0 +1,76 @@
+# Turn a variable base-e exponent times a linear factor into
+# (m*x+d)*exp(p*x+q)=c. The second real W branch has its own
+# additional range. Both forms keep the original real domain.
+def wscan(u,classic):
+    t=u
+    while t:
+        a=head(t,'+')
+        t=rest(t,'+',0)
+        g=a
+        while g!=1:
+            f=head(g,'*')
+            g=rest(g,'*',1)
+            k=kind(f)
+            if k!=KEXP and k!=KLN and (k!='^' or uses(left(f)) or not uses(right(f))):
+                continue
+            r=sub(u,a)
+            v=without(a,f)
+            if k==KLN:
+                if not uses(v) and degree(left(f))==1 and degree(r)==1:
+                    restrict(v,SNZ)
+                    return wlinear(left(f),divi(r,v),1)
+                continue
+            p=left(f)
+            if k=='^':
+                # A single numerical base has a dedicated, certified
+                # comparison against the Lambert cut in the older solver.
+                if classic:
+                    continue
+                p=mul(unary(KLN,p),right(f))
+            if degree(p)!=1:
+                continue
+            if not uses(v) and degree(r)==1:
+                return wlinear(r,neg(p),neg(v))
+            if not uses(r) and degree(v)==1:
+                return wlinear(v,p,neg(r))
+    return NIL
+
+def wlinear(l,p,c):
+    x=M[M_VAR]
+    m=diff(l)
+    a=diff(p)
+    if not m or not a:
+        return NIL
+    restrict(m,SNZ)
+    h=divi(neg(replace(l,x,0)),m)
+    if not c:
+        return roots(h,0,1)
+    restrict(a,SNZ)
+    z=mul(divi(mul(a,c),m),unary(KEXP,neg(replace(p,x,h))))
+    d=add(z,node(KEXP,NEG,0))
+    s=branchsign(z) if numeric(z) else signs(d)
+    if s==SNEG:
+        return roots(0,0,0)
+    if not (s&SPOS):
+        restrict(d,SZERO)
+        return roots(add(h,divi(NEG,a)),0,1)
+    r=add(h,divi(node(KW,z,0) if z else 0,a))
+    if not (signs(z)&SNEG):
+        return roots(r,0,1)
+    start=M[M_DOMAIN]
+    y=add(h,divi(node(KWM,z,0),a))
+    if s==SPOS and signs(z)==SNEG:
+        return roots(r,y,2)
+    guards=0
+    if s!=SPOS:
+        guards=node(ARG,node(ARG,d,SPOS),guards)
+    if signs(z)!=SNEG:
+        guards=node(ARG,node(ARG,z,SNEG),guards)
+    t=appendcase(y,guards,start,0)
+    guards=0
+    if s&SNEG:
+        guards=node(ARG,node(ARG,d,SGE),0)
+    t=appendcase(r,guards,start,t)
+    if not t:
+        return roots(0,0,0)
+    return roots(t,0,4)

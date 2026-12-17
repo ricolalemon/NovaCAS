@@ -1,0 +1,21 @@
+; Private state for derivatives, finite Taylor jets and substitution.
+hdDiffID = 6
+hdTayID = 7
+hdSubID = 8
+hdCalcBank = 93
+hdViewBank = 94
+hdOrder = base+40
+hdIndex = base+41
+hdMode = base+42              ; 0 symbolic, 1 at X, 2 order n, 3 replace
+kAt = base+43
+hdTarget = base+45
+hdMixed = base+46
+hdVars = base+60              ; actual variable tags, up to three
+hdSmooth = base+63
+hdArg = base+64
+hdDegree = base+65
+hdAnswer = base+67
+hdTerms = result
+hdMax = 32
+hdJetBank = 95
+hdLongBank = 96

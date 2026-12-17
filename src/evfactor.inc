@@ -1,0 +1,51 @@
+evFactors:
+    call cxPrepare
+    xor a
+    ld (cxTask),a
+evOneBlock:
+    ld (evFirst),a
+    ld hl,evEnds
+    ld e,a
+    ld d,0
+    add hl,de
+    ld a,(hl)
+    ld (evLast),a
+    ld hl,rpN
+    call rpClear
+    ld a,(evFirst)
+evCp:
+    ld (evI),a
+    ld hl,evLast
+    ld c,(hl)
+    call evCAt
+    call rpPair
+    call negative
+    push hl
+    push de
+    ld a,(evI)
+    ld hl,evFirst
+    sub (hl)
+    ld hl,rpN
+    call rpAddr
+    ld b,h
+    ld c,l
+    pop de
+    pop hl
+    call rpPut
+    ld a,(evI)
+    ld hl,evLast
+    cp (hl)
+    jr z,evLeading
+    inc a
+    jr evCp
+evLeading:
+    inc bc
+    ld a,1
+    ld (bc),a
+    call cxDecompose
+    ld a,(evLast)
+    call evNext
+    jr c,evOneBlock
+    ld a,cxNumerical
+    ld (nextBank),a
+    jp doneEngine

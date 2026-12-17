@@ -1,0 +1,78 @@
+# INF is an endpoint, never an ordinary real number. Prove that
+# every X-dependent restriction holds on the entire integration
+# ray, then take the two primitive limits independently.
+def endpoint(t):
+    if infsign(t):
+        return t
+    return evalnode(t)
+
+def intgoal(f,top,args,lo,hi):
+    if args and (infsign(lo) or infsign(hi)):
+        if infsign(lo)==infsign(hi):
+            error("CHECK ENDPOINTS")
+        decay(f)
+        return NIL
+    if top and (not args or splitbound(f,lo,hi)):
+        return f
+    return NIL
+
+# Divergence for nonzero affine frequency, only at the top level.
+# A damped product and a sum require independent cancellation checks.
+def oscillates(f):
+    if M[M_DOMAIN] or (kind(f)!=KSIN and kind(f)!=KCOS):
+        return 0
+    g=left(f)
+    return degree(g)==1 and not (signs(diff(g))&SZERO)
+
+def decay(f):
+    # Fix the decaying branch before the erf/erfi choice. Other
+    # elementary terms are checked directly on the primitive.
+    k=kind(f)
+    if k=='+' or k=='*':
+        decay(left(f))
+        return decay(right(f))
+    if k==KEXP and degree(left(f))==2:
+        requirepath(coeff(expand(left(f)),2),SNEG)
+    return 1
+
+def raycheck(g,s,a,b):
+    if infsign(a):
+        z=a
+        a=b
+        b=z
+    d=degree(g)
+    if d==2:
+        p=expand(g)
+        u=coeff(p,2)
+        r=sub(mul(small(4),mul(u,coeff(p,0))),sq(coeff(p,1)))
+        requirepath(r,SPOS)
+        return requirepath(u,s)
+    if d!=1 or infsign(a):
+        error("CHECK INTERVAL")
+    z=replace(g,M[M_VAR],a)
+    m=diff(g)
+    if infsign(b)==SNEG:
+        m=neg(m)
+    if s==SNZ:
+        return requirepath(mul(z,m),SPOS)
+    requirepath(z,s)
+    return requirepath(m,s)
+
+def atbound(f,x,b):
+    i=infsign(b)
+    if not i:
+        return replace(f,x,b)
+    M[M_PATH]=1
+    r=tail(f,i)
+    M[M_PATH]=0
+    return r
+
+def direction(u,i):
+    n=degree(u)
+    if not n or n>16:
+        error("CHECK GROWTH")
+    a=coeff(expand(u),n)
+    restrict(a,SNZ)
+    if i==SNEG and n&1:
+        return neg(a)
+    return a

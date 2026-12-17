@@ -1,0 +1,153 @@
+# Integration by parts uses the decreasing degree of the polynomial.
+# Both linear phases and coefficients can depend on other variables.
+def productint(u):
+    t=u
+    while t!=1:
+        f=head(t,'*')
+        k=kind(f)
+        r=without(u,f)
+        if k=='+':
+            v=expremainder(f,r,u)
+            if v!=NIL:
+                return v
+        if k=='^':
+            a=left(f)
+            p=right(f)
+            if p==NEG and degree(a)==1 and (kind(r)==KSIN or kind(r)==KCOS or kind(r)==KEXP) and degree(left(r))==1:
+                return overlinear(u,a,r)
+            if degree(a)==2 and degree(r)==1 and numeric(p):
+                return numerator(f,r)
+        elif k==KSIN or k==KCOS or k==KEXP or k==KSINH or k==KCOSH or k==KLN:
+            if (k==KEXP or k==KSIN or k==KCOS) and degree(left(f))==2 and degree(r)<=10:
+                return moments2(f,expand(r))
+            if (k==KEXP or k==KSIN or k==KCOS) and degree(r)==NIL and uses(left(f)):
+                z=chainover(u,k,left(f),r)
+                if z!=NIL:
+                    return z
+            if degree(left(f))==1:
+                n=degree(r)
+                if n<=8:
+                    if k==KLN:
+                        return logpolynomial(f,r)
+                    return parts(u,f,r,n)
+                if k==KEXP and (kind(r)==KSIN or kind(r)==KCOS or kind(r)==KSINH or kind(r)==KCOSH) and degree(left(r))==1:
+                    return exptrig(f,r)
+        t=rest(t,'*',1)
+    return NIL
+
+def parts(u,f,r,n):
+    a=left(f)
+    k=kind(f)
+    d=diff(a)
+    if not numeric(d) and u==M[M_TOPINT] and signs(d)&SZERO:
+        R=anti(expand(r),0)
+        if R==NIL:
+            return NIL
+        M[M_BRANCH]=1
+        M[M_BRANCHIF]=d
+        M[M_ALT]=mul(R,unary(k,replace(a,M[M_VAR],0)))
+    else:
+        restrict(d,SNZ)
+    v=0
+    w=divi(1,d)
+    while r:
+        if k==KSIN:
+            k=KCOS
+            w=neg(w)
+        elif k==KCOS:
+            k=KSIN
+        elif k==KSINH:
+            k=KCOSH
+        elif k==KCOSH:
+            k=KSINH
+        v=add(v,mul(w,mul(r,node(k,a,0))))
+        if not n:
+            break
+        r=diff(r)
+        n=n-1
+        w=neg(divi(w,d))
+    return v
+
+def exptrig(f,r):
+    a=diff(left(f))
+    b=diff(left(r))
+    k=kind(r)
+    y=1
+    if k==KSIN or k==KCOS:
+        d=add(sq(a),sq(b))
+        if k==KCOS:
+            y=NEG
+    else:
+        d=sub(sq(a),sq(b))
+    restrict(d,SNZ)
+    if k==KSIN or k==KSINH:
+        k=k+1
+    else:
+        k=k-1
+    g=node(k,left(r),0)
+    return divi(mul(f,sub(mul(a,r),mul(y,mul(b,g)))),d)
+
+def overlinear(u,v,r):
+    # g=alpha*v+beta, so sin(g)/v uses Si and Ci.
+    g=left(r)
+    d=diff(v)
+    e=diff(g)
+    restrict(d,SNZ)
+    restrict(e,SNZ)
+    t=mul(divi(e,d),v)
+    b=sub(g,expand(t))
+    if uses(b):
+        b=expand(b)
+    if uses(b):
+        return NIL
+    k=kind(r)
+    if k==KEXP:
+        return divi(mul(unary(KEXP,b),node(KEI,t,0)),d)
+    c=unary(KCOS,b)
+    s=unary(KSIN,b)
+    if k==KCOS:
+        q=c
+        c=neg(s)
+        s=q
+    if not s and M[M_SPECIAL]==u:
+        M[M_REMOVABLE]=v
+    z=add(mul(c,node(KSI,t,0)),mul(s,node(KCI,absolute(t),0)))
+    return divi(z,d)
+
+def logpolynomial(f,p):
+    g=left(f)
+    a=diff(g)
+    if g!=M[M_VAR]:
+        z=anti(expand(p),0)
+        if z==NIL:
+            return NIL
+        r=rationalint(expand(z),g,0)
+        if r==NIL:
+            return NIL
+        return sub(mul(z,f),mul(a,r))
+    p=expand(p)
+    z=0
+    while p:
+        t=head(p,'+')
+        n=small(degree(t)+1)
+        z=add(z,mul(divi(mul(t,g),n),sub(f,divi(1,n))))
+        p=rest(p,'+',0)
+    return z
+
+def numerator(f,r):
+    p=expand(left(f))
+    a=coeff(p,2)
+    b=coeff(p,1)
+    restrict(a,SNZ)
+    r=expand(r)
+    m=divi(coeff(r,1),mul(2,a))
+    n=sub(coeff(r,0),mul(b,m))
+    v=primitive('^',left(f),right(f),f,0)
+    if v==NIL:
+        return NIL
+    if not n:
+        return mul(m,v)
+    g=quadrature(f)
+    if g==NIL:
+        return NIL
+    return add(mul(m,v),mul(n,g))

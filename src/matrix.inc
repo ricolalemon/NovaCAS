@@ -1,0 +1,19 @@
+jList = lcd+308
+jMatrix = jList+9
+jCof = jMatrix+9
+jRhs = jCof+9
+jSize = jRhs+3
+jNum = jSize+1
+jSolve = jSize+2
+jRow = jSize+3
+jCol = jSize+4
+jWhich = jSize+5
+jDet = jSize+6
+jTotal = jSize+7
+jMark = jSize+8
+jTrace = jSize+9
+jType = jSize+10
+jTmp = jSize+11
+jLimit = jTmp+1
+
+zRaw = lcd+370

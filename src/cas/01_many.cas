@@ -1,0 +1,47 @@
+# Explicit argument lists are part of the stored source so that old
+# single-X slots keep working. Bind all formal symbols at once, also
+# in restrictions collected from the body. Swaps must not cascade.
+def parameters(t):
+    if not right(t):
+        return 0
+    k=variable(left(t))
+    restargs=parameters(right(t))
+    if bits(restargs)&bits(k):
+        error("DUPLICATE VARIABLE")
+    return node(ARG,k,restargs)
+
+def arguments(t):
+    if not t:
+        return 0
+    u=evalnode(left(t))
+    return node(ARG,u,arguments(right(t)))
+
+def applymany(t,u,outer,values):
+    vs=parameters(t)
+    if kind(u)!=ARG:
+        u=node(ARG,u,0)
+    p=u
+    while right(t):
+        if not p:
+            error("TOO FEW ARGUMENTS")
+        t=right(t)
+        p=right(p)
+    if p:
+        error("TOO MANY ARGUMENTS")
+    return bind(specialize(left(t),outer,values,vs),vs,u)
+
+def multipoint(t,x,a):
+    vs=0
+    rs=0
+    while 1:
+        if not a:
+            error("MISSING VALUE")
+        if bits(vs)&bits(x):
+            error("DUPLICATE VARIABLE")
+        vs=node(ARG,x,vs)
+        rs=node(ARG,evalnode(left(a)),rs)
+        a=right(a)
+        if not a:
+            return bind(t,vs,rs)
+        x=variable(left(a))
+        a=right(a)

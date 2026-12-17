@@ -1,0 +1,373 @@
+[
+  {
+    "i": 0,
+    "run": "A",
+    "label": "start",
+    "key": null,
+    "expr": "(X-1)(X+2)",
+    "result": [],
+    "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+  },
+  {
+    "i": 1,
+    "run": "A",
+    "label": "onekey",
+    "key": "enter",
+    "expr": "(X-1)(X+2)",
+    "result": [
+      "Y=X^2+X-2",
+      "X=-2,1",
+      "D=2X+1",
+      "I=X^3/3+X^2/2-2X+C"
+    ],
+    "sha256": "126b429cbf0aad0b7e3e2ee4e6d30b9ef66fffbc29e69e8b74abd7256c06afff"
+  },
+  {
+    "i": 2,
+    "run": "A",
+    "label": "palette1",
+    "key": "clear",
+    "expr": "",
+    "result": [],
+    "sha256": "1b203a3eed61f9ea50852491748351b70874823f5b92f50fb8bf9b1cc4ff1e6c"
+  },
+  {
+    "i": 3,
+    "run": "A",
+    "label": "palette",
+    "key": "apps",
+    "expr": "",
+    "result": [],
+    "sha256": "8afe56848bce2235f32c5376ba46a725882ce2dd8f3b1cca9e7b5c654a4dc9ef"
+  },
+  {
+    "i": 4,
+    "run": "A",
+    "label": "boundsInput1",
+    "key": "2",
+    "expr": "INT(",
+    "result": [],
+    "sha256": "9901a258000d227ba5069d7e106049a00245066418af9b700ddf6b92387795f8"
+  },
+  {
+    "i": 5,
+    "run": "A",
+    "label": "boundsInput",
+    "key": "demo",
+    "expr": "INT(X^2:A:Y)",
+    "result": [],
+    "sha256": "b8d7fc94eae63475bb2b9c76103a6b8ef0586b9070306502baa65ed2b215fc84"
+  },
+  {
+    "i": 6,
+    "run": "A",
+    "label": "preview1",
+    "key": "apps",
+    "expr": "INT(X^2:A:Y)",
+    "result": [],
+    "sha256": "8afe56848bce2235f32c5376ba46a725882ce2dd8f3b1cca9e7b5c654a4dc9ef"
+  },
+  {
+    "i": 7,
+    "run": "A",
+    "label": "preview",
+    "key": "enter",
+    "expr": "INT(X^2:A:Y)",
+    "result": [],
+    "sha256": "24d9f9d5ca96d2f5f07e03d38ad486717cdb099dcd512320e6a8cca36cbcb82a"
+  },
+  {
+    "i": 8,
+    "run": "A",
+    "label": "bounds1",
+    "key": "0",
+    "expr": "INT(X^2:A:Y)",
+    "result": [],
+    "sha256": "b8d7fc94eae63475bb2b9c76103a6b8ef0586b9070306502baa65ed2b215fc84"
+  },
+  {
+    "i": 9,
+    "run": "A",
+    "label": "bounds",
+    "key": "enter",
+    "expr": "INT(X^2:A:Y)",
+    "result": [
+      "INT=Y^3/3-A^3/3",
+      "F=X^3/3"
+    ],
+    "sha256": "232f52b38bc22d15a404fa1c27b274b30d3223138d3aaaba2555ca359c64b342"
+  },
+  {
+    "i": 10,
+    "run": "A",
+    "label": "definite",
+    "key": "apps",
+    "expr": "INT(X^2:A:Y)",
+    "result": [],
+    "sha256": "15a1189262d83be4ab2f5bc81f9f3b28a56e83ce885c5ac9aacbdcdba208828b"
+  },
+  {
+    "i": 11,
+    "run": "A",
+    "label": "primitive",
+    "key": "down",
+    "expr": "INT(X^2:A:Y)",
+    "result": [],
+    "sha256": "7353a618cf082b375aacd6b18f547c1266f436cc8b59c29379c54be3993e0dd7"
+  },
+  {
+    "i": 12,
+    "run": "A",
+    "label": "pick1",
+    "key": "0",
+    "expr": "INT(X^2:A:Y)",
+    "result": [
+      "INT=Y^3/3-A^3/3",
+      "F=X^3/3"
+    ],
+    "sha256": "232f52b38bc22d15a404fa1c27b274b30d3223138d3aaaba2555ca359c64b342"
+  },
+  {
+    "i": 13,
+    "run": "A",
+    "label": "pick",
+    "key": "ans",
+    "expr": "INT(X^2:A:Y)",
+    "result": [],
+    "sha256": "12deb8d7b4c5c6f64c635f5242f83721d49d3bdf904ffcffb36d2c05110b9d78"
+  },
+  {
+    "i": 14,
+    "run": "A",
+    "label": "copy",
+    "key": "5",
+    "expr": "X^3/3",
+    "result": [],
+    "sha256": "dc4fc2c42dc2d258554e50ae9f24e656ad9dc5b8beb5e2c619cb1197dc549086"
+  },
+  {
+    "i": 15,
+    "run": "A",
+    "label": "deriveInput1",
+    "key": "apps",
+    "expr": "X^3/3",
+    "result": [],
+    "sha256": "89b4dbb398da14606522d1555e15a8547754fdf16121377f6764f4b7c7763cf2"
+  },
+  {
+    "i": 16,
+    "run": "A",
+    "label": "deriveInput",
+    "key": "3",
+    "expr": "DER(X^3/3)",
+    "result": [],
+    "sha256": "09f6854cd3484e11c15082feb6b087f264c9f7e500fd8729f2bdbcfac4c905cd"
+  },
+  {
+    "i": 17,
+    "run": "A",
+    "label": "derive",
+    "key": "enter",
+    "expr": "DER(X^3/3)",
+    "result": [
+      "D=X^2"
+    ],
+    "sha256": "1db0e7ba08fbc0f0a33b8b1a1fde0637caefd70407c811d23a2db83b4b20727f"
+  },
+  {
+    "i": 18,
+    "run": "A",
+    "label": "functions1",
+    "key": "clear",
+    "expr": "",
+    "result": [],
+    "sha256": "1b203a3eed61f9ea50852491748351b70874823f5b92f50fb8bf9b1cc4ff1e6c"
+  },
+  {
+    "i": 19,
+    "run": "A",
+    "label": "functions2",
+    "key": "apps",
+    "expr": "",
+    "result": [],
+    "sha256": "8afe56848bce2235f32c5376ba46a725882ce2dd8f3b1cca9e7b5c654a4dc9ef"
+  },
+  {
+    "i": 20,
+    "run": "A",
+    "label": "functions3",
+    "key": "right",
+    "expr": "",
+    "result": [],
+    "sha256": "141adb9a5fcd62fd981d52e0eaa2e1e8414641b658bf5add88e1f1d5a14f2620"
+  },
+  {
+    "i": 21,
+    "run": "A",
+    "label": "functions",
+    "key": "right",
+    "expr": "",
+    "result": [],
+    "sha256": "a2d553576ffdb36e01d656b31129b2ca630d9bc836448f820d4fa43cbf8f97d6"
+  },
+  {
+    "i": 22,
+    "run": "A",
+    "label": "defInput1",
+    "key": "4",
+    "expr": "DEF(F:",
+    "result": [],
+    "sha256": "7fce60f7b2416bcc1cb296148ee4c57a0d7ad8b62a1014b720f6ac845ab13885"
+  },
+  {
+    "i": 23,
+    "run": "A",
+    "label": "defInput",
+    "key": "demo",
+    "expr": "DEF(F:X^2+1)",
+    "result": [],
+    "sha256": "d36e3bad890774fd8961df79708d7ad2bb28a33f292e0088ebb90b8a409b7f44"
+  },
+  {
+    "i": 24,
+    "run": "A",
+    "label": "defined",
+    "key": "enter",
+    "expr": "DEF(F:X^2+1)",
+    "result": [
+      "F(X)=X^2+1"
+    ],
+    "sha256": "69f739f6a7213711e0dee51c948f0750ed9edfc09247f36d3b2be63aab692153"
+  },
+  {
+    "i": 25,
+    "run": "A",
+    "label": "callInput1",
+    "key": "clear",
+    "expr": "",
+    "result": [],
+    "sha256": "1b203a3eed61f9ea50852491748351b70874823f5b92f50fb8bf9b1cc4ff1e6c"
+  },
+  {
+    "i": 26,
+    "run": "A",
+    "label": "callInput2",
+    "key": "apps",
+    "expr": "",
+    "result": [],
+    "sha256": "8afe56848bce2235f32c5376ba46a725882ce2dd8f3b1cca9e7b5c654a4dc9ef"
+  },
+  {
+    "i": 27,
+    "run": "A",
+    "label": "callInput3",
+    "key": "right",
+    "expr": "",
+    "result": [],
+    "sha256": "141adb9a5fcd62fd981d52e0eaa2e1e8414641b658bf5add88e1f1d5a14f2620"
+  },
+  {
+    "i": 28,
+    "run": "A",
+    "label": "callInput4",
+    "key": "right",
+    "expr": "",
+    "result": [],
+    "sha256": "a2d553576ffdb36e01d656b31129b2ca630d9bc836448f820d4fa43cbf8f97d6"
+  },
+  {
+    "i": 29,
+    "run": "A",
+    "label": "callInput5",
+    "key": "1",
+    "expr": "F(",
+    "result": [],
+    "sha256": "2c53833972b1e0d91e3e347b27dafcefebd28050d54be199c75a79c4efb644e3"
+  },
+  {
+    "i": 30,
+    "run": "A",
+    "label": "callInput6",
+    "key": "3",
+    "expr": "F(3",
+    "result": [],
+    "sha256": "894c2dc494af3eebb8034f228ad74db49f9b3a6145a9c6f1d12295d80a6ac937"
+  },
+  {
+    "i": 31,
+    "run": "A",
+    "label": "callInput",
+    "key": ")",
+    "expr": "F(3)",
+    "result": [],
+    "sha256": "3c9967e7ef50991cea09f2f88677dd7b7ea1fbbd55304e69df30f19fa42db311"
+  },
+  {
+    "i": 32,
+    "run": "A",
+    "label": "called",
+    "key": "enter",
+    "expr": "F(3)",
+    "result": [
+      "Y=10",
+      "X=NONE IN REALS",
+      "D=0",
+      "I=10*X+C"
+    ],
+    "sha256": "6867cc66ea79f1ec7ae6db1de24503ea97177265c5cf229500a36a1bd4f98927"
+  },
+  {
+    "i": 33,
+    "run": "A",
+    "label": "backspace1",
+    "key": "clear",
+    "expr": "",
+    "result": [],
+    "sha256": "1b203a3eed61f9ea50852491748351b70874823f5b92f50fb8bf9b1cc4ff1e6c"
+  },
+  {
+    "i": 34,
+    "run": "A",
+    "label": "backspace2",
+    "key": "X",
+    "expr": "X",
+    "result": [],
+    "sha256": "3e10466c8dc4525600e46901212380e166f70eb352774d8433d9ade42fc3932a"
+  },
+  {
+    "i": 35,
+    "run": "A",
+    "label": "backspace3",
+    "key": "+",
+    "expr": "X+",
+    "result": [],
+    "sha256": "14c61b4f7e83b31b45dd78700734d763e906f43dcbd09c8b9d087704dd1bfb62"
+  },
+  {
+    "i": 36,
+    "run": "A",
+    "label": "backspace4",
+    "key": "3",
+    "expr": "X+3",
+    "result": [],
+    "sha256": "2769f374b1bfc7c62bbc9cc594e83153572b4cf4699c1242d5c8dd7eaedc6f8e"
+  },
+  {
+    "i": 37,
+    "run": "A",
+    "label": "backspace",
+    "key": "del",
+    "expr": "X+",
+    "result": [],
+    "sha256": "14c61b4f7e83b31b45dd78700734d763e906f43dcbd09c8b9d087704dd1bfb62"
+  },
+  {
+    "i": 38,
+    "run": "A",
+    "label": "end",
+    "key": "2",
+    "expr": "X+2",
+    "result": [],
+    "sha256": "1813a9fbd204c2185b3e2c995c6b6c7fa033f56d02dead30490c73648838b6e5"
+  }
+]

@@ -1,0 +1,29 @@
+# For z<0 rational, compare 1/(-z) with e via the continued
+# fraction [2; 1,2,1, 1,4,1, 1,6,1,...]. Each reciprocal reverses
+# the sense. A rational always terminates. Subtracting ones avoids
+# overflow from a large intermediate numerator.
+def branchsign(z):
+    if not signed(z):
+        return SPOS
+    v=qneg(z)
+    if kind(v)==NUM:
+        return SNEG
+    k=2
+    t=2
+    i=0
+    s=SPOS
+    while 1:
+        v=qdiv(1,v)
+        while k:
+            v=qadd(v,NEG)
+            if not v or signed(v):
+                return flip(s)
+            k=k-1
+        if not signed(qadd(v,NEG)):
+            return s
+        k=1
+        if i==1:
+            k=t
+            t=t+2
+        i=i+1 if i<2 else 0
+        s=flip(s)

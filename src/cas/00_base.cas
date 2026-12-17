@@ -1,0 +1,316 @@
+# Every value in an expression program is an unsigned byte.
+# Entries 0..14 are seeded by vmRun and are shared by all expressions.
+NUM = 0
+RAT = 1
+VAR = 2
+PIK = 3
+ARG = 4
+LABEL = 5
+DF = 6
+DG = 7
+DH = 8
+X = 4
+Y = 5
+A = 6
+B = 7
+T = 8
+Z = 9
+U = 10
+V = 11
+PI = 12
+NEG = 13
+HALF = 14
+NIL = 255
+# Globals. Keep ranges disjoint, including the end of each vector.
+M_MODE = 0
+M_VAR = 1
+M_DOMAIN = 2
+M_POS = 3
+M_SOURCE = 4
+M_START = 5
+M_LEN = 6
+M_BUSY = 7
+M_ARG = 8
+M_ACTIVE = 9
+M_STYLE = 10
+M_OUT = 11
+M_TREE = 12
+M_ANTI = 13
+M_CONDS = 14
+M_CASES = 15
+M_DEFINED = 16
+M_ASSUMED = 17
+M_SHOW = 18
+M_PROOF = 19
+M_VIA = 20
+M_CASE = 21
+M_TRY = 22
+M_GUARD = 23
+M_N = 24
+M_SIGNS = 25
+# [25..64] 20 pairs of (expression, sign set) for restrictions.
+M_ASS = 65
+# [65..84] 10 pairs of (expression, sign set) for hypotheses.
+M_TMP = 85
+# [85..115] page-specific scratch.
+SNEG = 1
+SZERO = 2
+SPOS = 4
+SLE = 3
+SNZ = 5
+SGE = 6
+SALL = 7
+
+def numeric(u):
+    return kind(u)<2
+
+def signed(u):
+    if kind(u)==RAT:
+        u=left(u)
+    return kind(u)==0 and left(u)>=128
+
+def uses(u):
+    return bits(u)&bits(M[M_VAR])
+
+def neg(u):
+    if numeric(u):
+        return qneg(u)
+    if kind(u)=='+':
+        return add(neg(left(u)),neg(right(u)))
+    return mul(NEG,u)
+
+def sub(u,v):
+    return add(u,neg(v))
+
+def divi(u,v):
+    if v==NEG:
+        return neg(u)
+    if numeric(u) and numeric(v):
+        return qdiv(u,v)
+    if kind(u)==KGAMMA and kind(v)==KGAMMA:
+        q=eulerratio(left(u),left(v))
+        if q!=NIL:
+            return q
+    return mul(u,power(v,NEG))
+
+def sq(u):
+    return power(u,2)
+
+def baseof(u):
+    if kind(u)=='^':
+        return left(u)
+    return u
+
+def exponent(u):
+    if kind(u)=='^':
+        return right(u)
+    return 1
+
+def head(u,k):
+    if kind(u)==k:
+        return left(u)
+    return u
+
+def rest(u,k,identity):
+    if kind(u)==k:
+        return right(u)
+    return identity
+
+def lead(u):
+    if numeric(u):
+        return u
+    if kind(u)=='*' and numeric(left(u)):
+        return left(u)
+    return 1
+
+def body(u):
+    if numeric(u):
+        return 1
+    if kind(u)=='*' and numeric(left(u)):
+        return right(u)
+    return u
+
+# Compare products by the leading indeterminate. Equal monomials
+# always share a handle, even when their factors arrived permuted.
+def key(u):
+    if u==1:
+        return NIL
+    return baseof(head(u,'*'))
+
+def add(a,b):
+    if not a:
+        return b
+    if not b:
+        return a
+    if kind(a)=='+':
+        return add(left(a),add(right(a),b))
+    h=head(b,'+')
+    r=rest(b,'+',0)
+    u=body(a)
+    v=body(h)
+    if u==v:
+        t=qadd(lead(a),lead(h))
+        if not t:
+            return r
+        t=mul(t,u)
+        if not r:
+            return t
+        return node('+',t,r)
+    x=key(u)
+    y=key(v)
+    if x<y or (x==y and u>v):
+        return node('+',a,b)
+    if not r:
+        return node('+',b,a)
+    v=add(a,r)
+    return node('+',h,v) if v else h
+
+def mul(a,b):
+    if not a or not b:
+        return 0
+    if a==1:
+        return b
+    if b==1:
+        return a
+    if kind(a)=='*':
+        return mul(left(a),mul(right(a),b))
+    h=head(b,'*')
+    r=rest(b,'*',1)
+    if numeric(a):
+        if numeric(h):
+            c=qmul(a,h)
+            if c==1:
+                return r
+            if r==1:
+                return c
+            return node('*',c,r)
+        return node('*',a,b)
+    x=baseof(a)
+    y=baseof(h)
+    if not numeric(h) and x==y:
+        return mul(power(x,add(exponent(a),exponent(h))),r)
+    if not numeric(h) and x<y:
+        return node('*',a,b)
+    if r==1:
+        return node('*',b,a)
+    c=mul(a,r)
+    if c==1:
+        return h
+    if numeric(head(c,'*')) or baseof(head(c,'*'))<=y:
+        return mul(h,c)
+    return node('*',h,c)
+
+def power(a,b):
+    if a==1 or b==1:
+        return a
+    if not b:
+        if not a:
+            error("UNDEFINED")
+        return 1
+    ka=kind(a)
+    kb=kind(b)
+    if not a and kb<2:
+        if signed(b):
+            error("UNDEFINED")
+        return 0
+    if ka<2 and kb==0:
+        if b==NEG:
+            return qdiv(1,a)
+        if b==2:
+            return qmul(a,a)
+        if a==NEG:
+            return NEG if right(b)&1 else 1
+        if b==3:
+            return qmul(a,qmul(a,a))
+        if val(b)<16 or (signed(b) and val(qneg(b))<16):
+            n=val(qneg(b)) if signed(b) else val(b)
+            c=1
+            while n:
+                c=qmul(c,a)
+                n=n-1
+            return qdiv(1,c) if signed(b) else c
+    if ka=='^':
+        r=right(a)
+        if kb==0:
+            return power(left(a),mul(r,b))
+        if b==HALF and kind(r)==0 and not (right(r)&1):
+            return absolute(power(left(a),qmul(HALF,r)))
+    if ka=='*' and kb==0:
+        return mul(power(left(a),b),power(right(a),b))
+    if ka==KABS and kb==0 and not (right(b)&1):
+        return power(left(a),b)
+    if ka<2 and b==HALF:
+        return rootq(a)
+    if ka<2 and kb==RAT and signed(b) and qneg(b)==HALF:
+        return mul(qdiv(1,a),rootq(a))
+    if ka<2 and kb==RAT:
+        return realpower(a,b)
+    return node('^',a,b)
+
+def binary(k,u,v):
+    if k=='+':
+        return add(u,v)
+    if k=='*':
+        return mul(u,v)
+    if k=='^':
+        return power(u,v)
+    return unary(k,u)
+
+def absolute(u):
+    if numeric(u):
+        return qneg(u) if signed(u) else u
+    if kind(u)==KABS or kind(u)==KEXP or kind(u)==KCOSH:
+        return u
+    if kind(u)=='^' and kind(right(u))==0 and not (right(right(u))&1):
+        return u
+    if M[M_ASSUMED] or not bits(u):
+        p=signs(u)
+        if not (p&SNEG):
+            return u
+        if not (p&SPOS):
+            return neg(u)
+    if signed(lead(u)):
+        return absolute(neg(u))
+    return node(KABS,u,0)
+
+def rebuild(k,u,v):
+    if k==ARG:
+        return node(k,u,v)
+    if k==KKUM:
+        return kummer(left(v),right(v),u)
+    if k==KPSI:
+        restrict(u,SPOS)
+        return node(k,u,v)
+    if k=='+' or k=='*' or k=='^':
+        return binary(k,u,v)
+    return unary(k,u)
+
+M_MAIN = 85
+M_TOPINT = 86
+M_BRANCH = 87
+M_BRANCHIF = 88
+M_ALT = 89
+M_ALT2 = 90
+M_REMOVABLE = 91
+M_PATH = 92
+M_SPECIAL = 93
+M_SOLUTIONS = 94
+M_S1 = 95
+M_S2 = 96
+M_ALT3 = 97
+M_BRSEC = 101
+M_MASK = 103
+M_FRAME = 104
+M_EQS = 105
+M_EQ = 106
+
+# Remove one factor from a canonical product, without introducing a
+# reciprocal, a spurious pole or two unnecessary exponentials.
+def without(u,t):
+    if u==t:
+        return 1
+    a=left(u)
+    b=right(u)
+    if a==t:
+        return b
+    return mul(a,without(b,t))

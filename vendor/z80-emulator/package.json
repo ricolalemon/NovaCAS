@@ -1,0 +1,11 @@
+{
+  "name": "z80-emulator",
+  "version": "2.3.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "repository": "https://github.com/lkesteloot/trs80.git",
+  "dependencies": {
+    "z80-base": "^2.0.1"
+  }
+}

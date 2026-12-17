@@ -1,0 +1,15 @@
+# Pull back the three logarithmic-derivative kernels through g.
+# For Si, g'/g * sin(g) extends continuously through polynomial zeros.
+# Retain the holes on the indefinite answer and reject actual poles.
+def chainover(u,k,g,r):
+    c=chainratio(mul(g,r),g)
+    if c==NIL:
+        return NIL
+    if k==KSIN:
+        if u==M[M_SPECIAL] and degree(g)<=16:
+            M[M_REMOVABLE]=separate(r,1)
+        return mul(c,node(KSI,g,0))
+    restrict(g,SNZ)
+    if k==KCOS:
+        return mul(c,node(KCI,absolute(g),0))
+    return mul(c,node(KEI,g,0))

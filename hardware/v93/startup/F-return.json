@@ -1,0 +1,52 @@
+{
+  "ack_ms": 428,
+  "samples": [
+    {
+      "name": "F-wait0.bin",
+      "ms_after_ack": 5294,
+      "sha256": "89998dc127a8d6876169ce69e6a8b6a6203341e451c7a2682bd9fccc3534a3a0"
+    },
+    {
+      "name": "F-wait1.bin",
+      "ms_after_ack": 9553,
+      "sha256": "89998dc127a8d6876169ce69e6a8b6a6203341e451c7a2682bd9fccc3534a3a0"
+    },
+    {
+      "name": "F-wait2.bin",
+      "ms_after_ack": 15813,
+      "sha256": "89998dc127a8d6876169ce69e6a8b6a6203341e451c7a2682bd9fccc3534a3a0"
+    },
+    {
+      "name": "F-wait3.bin",
+      "ms_after_ack": 26084,
+      "sha256": "89998dc127a8d6876169ce69e6a8b6a6203341e451c7a2682bd9fccc3534a3a0"
+    },
+    {
+      "name": "F-wait4.bin",
+      "ms_after_ack": 38346,
+      "sha256": "89998dc127a8d6876169ce69e6a8b6a6203341e451c7a2682bd9fccc3534a3a0"
+    },
+    {
+      "name": "F-wait5.bin",
+      "ms_after_ack": 82442,
+      "sha256": "89998dc127a8d6876169ce69e6a8b6a6203341e451c7a2682bd9fccc3534a3a0"
+    },
+    {
+      "name": "F-wait6.bin",
+      "ms_after_ack": 94279,
+      "sha256": "9021fc1dab28ea8d90a7c74ec721114df1ee0083a013760297e17274c070b72e"
+    }
+  ],
+  "after_sample5": {
+    "14": 8755,
+    "17": 1155,
+    "45": 1,
+    "55": 0
+  },
+  "after_sample6": {
+    "14": 8755,
+    "17": 1155,
+    "45": 1,
+    "55": 1
+  }
+}

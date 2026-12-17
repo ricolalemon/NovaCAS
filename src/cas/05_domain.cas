@@ -1,0 +1,222 @@
+# Sets of possible signs. Unknown is {negative,zero,positive}.
+# Conditions on divisions and functions survive structural cancellation.
+def flip(s):
+    return ((s&SNEG)<<1)<<1 | ((s&SPOS)>>1)>>1 | (s&SZERO)
+
+def signmul(x,y):
+    r=(x|y)&SZERO
+    if x&y&SNZ:
+        r=r|SPOS
+    if x&flip(y)&SNZ:
+        r=r|SNEG
+    return r
+
+def signs(u):
+    if not u:
+        return SZERO
+    if numeric(u):
+        return SNEG if signed(u) else SPOS
+    x=infer(u)
+    if M[M_MASK] and bits(u)&M[M_MASK]:
+        return x
+    opposite=NIL
+    if kind(u)=='+' and (M[M_ASSUMED] or M[M_PATH]):
+        opposite=neg(u)
+    i=M_ASS
+    n=M[M_ASSUMED]
+    while n:
+        if M[i]==u:
+            x=x&M[i+1]
+        elif M[i]==opposite:
+            x=x&flip(M[i+1])
+        elif kind(u)==VAR:
+            t=M[i]
+            if kind(t)=='+' and left(t)==u and numeric(right(t)):
+                z=M[i+1]
+                if signed(right(t)) and not (z&SNEG):
+                    x=x&SPOS
+                elif not signed(right(t)) and not (z&SPOS):
+                    x=x&SNEG
+        i=i+2
+        n=n-1
+    if M[M_PATH] and not uses(u):
+        n=M[M_DOMAIN]
+        i=M_SIGNS
+        while n:
+            if M[i]==u:
+                return x&M[i+1]
+            if M[i]==opposite:
+                return x&flip(M[i+1])
+            n=n-1
+            i=i+2
+    return x
+
+def infer(u):
+    k=kind(u)
+    if u==PI or k==KEXP or k==KCOSH or k==KGAMMA:
+        return SPOS
+    if k==VAR:
+        return SALL
+    if k==KWM:
+        return SNEG
+    if k==KW:
+        return signs(left(u))
+    if k==KLN and numeric(left(u)) and signs(left(u))==SPOS:
+        return signs(sub(left(u),1))
+    a=left(u)
+    b=right(u)
+    if k=='+' or k=='*':
+        if k=='+' and b==1:
+            if kind(a)==KWM:
+                return SLE
+            if kind(a)==KW:
+                return SGE
+        x=signs(a)
+        y=signs(b)
+        if k=='*':
+            return signmul(x,y)
+        z=(x|y)&SNZ
+        if x&flip(y):
+            z=z|SZERO
+        return z
+    if k=='^' or k==KABS:
+        x=signs(a)
+        if k==KABS:
+            y=1
+        elif numeric(b):
+            if signed(b):
+                x=x&SNZ
+            y=kind(b)==RAT and not (right(right(b))&1)
+            if kind(b)==RAT:
+                b=left(b)
+            if not (right(b)&1):
+                y=1
+        else:
+            return SPOS if x==SPOS else SALL
+        if y:
+            return (x&SZERO) | (SPOS if x&SNZ else 0)
+        return x
+    if k==KSIGN or k==KSINH or k==KTANH or k==KASINH or k==KATAN:
+        return signs(a)
+    return SALL
+
+def restrict(u,s):
+    if M[M_GUARD]:
+        return 1
+    if kind(u)=='*':
+        if s==SNZ:
+            restrict(left(u),SNZ)
+            return restrict(right(u),SNZ)
+        if numeric(left(u)):
+            if signed(left(u)):
+                s=flip(s)
+            return restrict(right(u),s)
+    if (kind(u)==KABS or (kind(u)=='^' and (s==SNZ or numeric(right(u))))) and (s==SNZ or (s==SPOS and not (signs(u)&SNEG))):
+        return restrict(left(u),SNZ)
+    x=signs(u)
+    if (s&x)==x:
+        return 1
+    s=s&x
+    if not s:
+        error("UNDEFINED IN REALS")
+    return record(M_SIGNS,M_DOMAIN,20,u,s)
+
+def record(first,idx,cap,u,s):
+    i=first
+    n=M[idx]
+    if idx==M_DOMAIN:
+        i=i+(M[M_CASES]<<1)
+        n=n-M[M_CASES]
+    elif M[M_FRAME]:
+        i=i+(M[M_FRAME]<<1)
+        n=n-M[M_FRAME]
+    opposite=NIL
+    if n and kind(u)=='+':
+        opposite=neg(u)
+    while n:
+        if M[i]==opposite:
+            u=opposite
+            s=flip(s)
+        if M[i]==u:
+            s=s&M[i+1]
+            if not s:
+                error("CONTRADICTION")
+            M[i+1]=s
+            return 1
+        n=n-1
+        i=i+2
+    if M[idx]>=cap:
+        error("TOO MANY CONDITIONS")
+    M[i]=u
+    M[i+1]=s
+    M[idx]=M[idx]+1
+    return 1
+
+def hypothesis(u,s):
+    if kind(u)=='*' and numeric(left(u)):
+        if signed(left(u)):
+            s=flip(s)
+        u=right(u)
+    x=signs(u)&s
+    if not x:
+        error("FALSE ASSUMPTION")
+    return record(M_ASS,M_ASSUMED,10,u,x)
+
+# The inner scope's assumptions become restrictions of its result.
+# Keep earlier records unchanged even if this call narrows a sign.
+def scoped(t,args):
+    eq=M[M_EQS]
+    outer=M[M_FRAME]
+    n=M[M_ASSUMED]
+    M[M_FRAME]=n
+    withargs(args)
+    u=evalnode(t)
+    new=M[M_ASSUMED]
+    M[M_EQS]=eq
+    M[M_ASSUMED]=n
+    M[M_FRAME]=outer
+    while n<new:
+        i=M_ASS+(n<<1)
+        restrict(M[i],M[i+1])
+        n=n+1
+    return u
+
+def withargs(args):
+    if not args:
+        error("WITH(EXPR:GT(A:0))")
+    while args:
+        test=left(args)
+        args=right(args)
+        k=kind(test)
+        if k>=KGT and k<=KNE:
+            a=evalnode(left(test))
+            orig=a
+            value=0
+            b=right(test)
+            if b:
+                if right(b):
+                    error("BAD HYPOTHESIS")
+                value=evalnode(left(b))
+                a=sub(a,value)
+            s=SPOS
+            if k==KGE:
+                s=SGE
+            if k==KLT:
+                s=SNEG
+            if k==KLE:
+                s=SLE
+            if k==KEQ:
+                s=SZERO
+            if k==KNE:
+                s=SNZ
+            hypothesis(a,s)
+            if k==KEQ and kind(orig)==VAR and numeric(value):
+                if M[M_EQS]>=5:
+                    error("TOO MANY VALUES")
+                j=M_EQ+(M[M_EQS]<<1)
+                M[j]=orig
+                M[j+1]=value
+                M[M_EQS]=M[M_EQS]+1
+        else:
+            hypothesis(evalnode(test),SPOS)
+    return 1

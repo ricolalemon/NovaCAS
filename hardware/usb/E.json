@@ -1,0 +1,91 @@
+{
+  "timezone": "America/Chicago",
+  "date": "2026-12-16",
+  "phase": "E",
+  "transport": "NovaView 3.2 native IOKit",
+  "mode": "standby",
+  "observation": {
+    "launched": "2026-12-16 10:19:35.495",
+    "through": "2026-12-16 11:20:02.863",
+    "elapsed": 3627.368,
+    "reads": [
+      {
+        "local": "2026-12-16 10:19:35.837",
+        "pre": 1,
+        "post": 1,
+        "packets": 18,
+        "ms": 337,
+        "portPower": 3,
+        "devicePower": 2,
+        "connects": 20,
+        "overcurrent": 0,
+        "enum": 0,
+        "eof2Now": 0,
+        "view": "nova"
+      },
+      {
+        "local": "2026-12-16 11:20:02.863",
+        "pre": 1,
+        "post": 1,
+        "packets": 18,
+        "ms": 339,
+        "portPower": 3,
+        "devicePower": 2,
+        "connects": 20,
+        "overcurrent": 0,
+        "enum": 0,
+        "eof2Now": 0,
+        "view": "nova"
+      }
+    ],
+    "batches": [
+      {
+        "attempts": 2,
+        "valid": 2,
+        "timeout": 0,
+        "nova": 2,
+        "done": 0,
+        "other": 0,
+        "packets": 36,
+        "spanMs": 3627007,
+        "times": [
+          337,
+          339
+        ]
+      }
+    ],
+    "events": [],
+    "matchedKernelLogEntries": 0
+  },
+  "port": {
+    "firstRelevantSample": "2026-12-16 10:19:42",
+    "lastRelevantSample": "2026-12-16 11:19:42",
+    "recorded": 121,
+    "portSampleIndexSpan": 3601,
+    "events": [],
+    "portStatus": [
+      4357
+    ],
+    "portPower": [
+      3
+    ],
+    "devicePower": [
+      2
+    ],
+    "sameIdentity": true,
+    "gapAbove3s": 0,
+    "connectCount": [
+      20
+    ],
+    "over": [
+      0
+    ],
+    "enumerationFailures": [
+      0
+    ],
+    "currentEOF2": [
+      0
+    ]
+  },
+  "scope": "Viewer activity, local registry events and port samples. View category only. No identifying data, raw image or formula. No claim of uninterrupted communication between samples."
+}

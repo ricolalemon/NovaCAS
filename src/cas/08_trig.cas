@@ -1,0 +1,145 @@
+# Trigonometric normal forms. Expand sums and integer multiples in
+# one direction, reduce products and powers to harmonics in the other.
+# Match a common coefficient times 1 - sin(g)^2 or 1 - cos(g)^2,
+# and ratios with the same argument and exponent.
+def trigshort(u):
+    if kind(u)=='+':
+        f=left(u)
+        g=right(u)
+        if numeric(f):
+            f=right(u)
+            g=left(u)
+        a=body(f)
+        if numeric(g) and qneg(g)==lead(f) and kind(a)=='^' and right(a)==2:
+            b=left(a)
+            if kind(b)==KSIN or kind(b)==KCOS:
+                z=unary(KCOS if kind(b)==KSIN else KSIN,left(b))
+                return mul(g,sq(z))
+            if kind(b)==KTANH:
+                return divi(g,sq(unary(KCOSH,left(b))))
+            if kind(b)==KCOSH:
+                return mul(neg(g),sq(unary(KSINH,left(b))))
+        elif numeric(g) and g==lead(f) and kind(a)=='^' and right(a)==2:
+            b=left(a)
+            if kind(b)==KTAN:
+                return divi(g,sq(unary(KCOS,left(b))))
+            if kind(b)==KSINH:
+                return mul(g,sq(unary(KCOSH,left(b))))
+        if kind(a)=='^' and right(a)==2 and kind(body(g))=='^' and right(body(g))==2 and lead(f)==qneg(lead(g)):
+            x=left(a)
+            y=left(body(g))
+            if left(x)==left(y):
+                if kind(x)==KCOSH and kind(y)==KSINH:
+                    return lead(f)
+                if kind(y)==KCOSH and kind(x)==KSINH:
+                    return lead(g)
+    v=body(u)
+    if kind(v)=='*':
+        f=left(v)
+        g=right(v)
+        if kind(baseof(f))==KCOS:
+            t=f
+            f=g
+            g=t
+        a=baseof(f)
+        b=baseof(g)
+        if kind(a)==KSIN and kind(b)==KCOS and left(a)==left(b):
+            e=exponent(f)
+            if kind(e)==NUM and not signed(e) and exponent(g)==qneg(e):
+                return mul(lead(u),power(node(KTAN,left(a),0),e))
+    return u
+
+def trigexpand(u):
+    k=kind(u)
+    if k<4:
+        return u
+    a=trigexpand(left(u))
+    if k==KSIN or k==KCOS:
+        return expand(splitangle(k,a))
+    if k==KTAN:
+        return divi(expand(splitangle(KSIN,a)),expand(splitangle(KCOS,a)))
+    if k=='+' or k=='*' or k=='^':
+        return expand(binary(k,a,trigexpand(right(u))))
+    return node(k,a,right(u))
+
+def splitangle(k,t):
+    if kind(t)=='+':
+        a=left(t)
+        b=right(t)
+    elif kind(t)=='*' and val(left(t))>=2 and val(left(t))<=10:
+        n=val(left(t))
+        a=mul(small(n>>1),right(t))
+        b=mul(small(n-(n>>1)),right(t))
+    else:
+        return unary(k,t)
+    ca=splitangle(KCOS,a)
+    sa=splitangle(KSIN,a)
+    if a==b:
+        cb=ca
+        sb=sa
+    else:
+        cb=splitangle(KCOS,b)
+        sb=splitangle(KSIN,b)
+    if k==KSIN:
+        return add(mul(sa,cb),mul(ca,sb))
+    return sub(mul(ca,cb),mul(sa,sb))
+
+def harmonic(u):
+    k=kind(u)
+    if k=='+':
+        return add(harmonic(left(u)),harmonic(right(u)))
+    if k=='*':
+        return harmonics(harmonic(left(u)),harmonic(right(u)))
+    if k=='^':
+        n=val(right(u))
+        if n>=2 and n<=12 and hastrig(left(u)):
+            a=harmonic(left(u))
+            v=a
+            while n>1:
+                v=harmonics(v,a)
+                n=n-1
+            return v
+    return u
+
+def hastrig(u):
+    k=kind(u)
+    if k==KSIN or k==KCOS:
+        return 1
+    if k=='+' or k=='*':
+        return hastrig(left(u)) or hastrig(right(u))
+    if k=='^' and val(right(u))<=12:
+        return hastrig(left(u))
+    return 0
+
+def oscillation(u):
+    while u!=1:
+        t=head(u,'*')
+        if kind(t)==KSIN or kind(t)==KCOS:
+            return t
+        u=rest(u,'*',1)
+    return 0
+
+def harmonics(u,v):
+    if kind(u)=='+':
+        return add(harmonics(left(u),v),harmonics(right(u),v))
+    if kind(v)=='+':
+        return add(harmonics(u,left(v)),harmonics(u,right(v)))
+    x=oscillation(u)
+    y=oscillation(v)
+    if not x or not y:
+        return mul(u,v)
+    c=mul(HALF,mul(divi(u,x),divi(v,y)))
+    a=left(x)
+    b=left(y)
+    if kind(x)==kind(y):
+        f=unary(KCOS,sub(a,b))
+        g=unary(KCOS,add(a,b))
+        if kind(x)==KSIN:
+            g=neg(g)
+    else:
+        if kind(x)==KCOS:
+            a=left(y)
+            b=left(x)
+        f=unary(KSIN,add(a,b))
+        g=unary(KSIN,sub(a,b))
+    return add(mul(c,f),mul(c,g))

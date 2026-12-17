@@ -1,0 +1,207 @@
+def caseint(q,s,v):
+    say("IF ")
+    pretty(q,0,0)
+    if s==SNZ:
+        say("<>0")
+    if s==SZERO or not s:
+        say("=0")
+        if M[M_BRANCH]==3:
+            say(" AND ")
+            pretty(M[M_BRSEC],0,0)
+            if s:
+                say("<>0")
+            else:
+                say("=0")
+    if s==SPOS:
+        say(">0")
+    if s==SNEG:
+        say("<0")
+    nl()
+    if M[M_STYLE]:
+        say("INT=")
+    else:
+        say("I=")
+    pretty(v,0,0)
+    if not M[M_STYLE]:
+        say("+C")
+    nl()
+
+def splitbound(u,lo,hi):
+    if entirefamily(u):
+        return 1
+    if kind(u)=='*':
+        u=divi(u,independent(u))
+    if kind(u)=='^' and not numeric(right(u)) and not uses(right(u)) and degree(left(u))==1:
+        x=M[M_VAR]
+        return replace(left(u),x,lo) and replace(left(u),x,hi)
+    return 0
+
+def entirefamily(u):
+    if kind(u)=='*':
+        return entirefamily(left(u)) and entirefamily(right(u))
+    if not uses(u) or degree(u)<=8:
+        return 1
+    k=kind(u)
+    if k=='^' and not uses(left(u)) and degree(right(u))==1:
+        return 1
+    return (k==KEXP or k==KSIN or k==KCOS or k==KSINH or k==KCOSH) and degree(left(u))<=2
+
+def boundvalue(f,lo,hi):
+    x=M[M_VAR]
+    return sub(replace(f,x,hi),replace(f,x,lo))
+
+def definitecases(lo,hi):
+    M[M_ALT]=boundvalue(M[M_ALT],lo,hi)
+    if M[M_BRANCH]>=2:
+        M[M_ALT2]=boundvalue(M[M_ALT2],lo,hi)
+    if M[M_BRANCH]==3:
+        M[M_ALT3]=boundvalue(M[M_ALT3],lo,hi)
+
+# Sufficient interval proofs. No principal-value integration. Parameter
+# conditions can prove a quadratic positive throughout a symbolic path.
+def bounded(f,lo,hi,mark):
+    n=M[M_DOMAIN]-mark
+    i=0
+    while i<(n<<1):
+        W[i]=M[M_SIGNS+(mark<<1)+i]
+        i=i+1
+    M[M_DOMAIN]=mark
+    i=0
+    while i<(n<<1):
+        if not uses(W[i]):
+            restrict(W[i],W[i+1])
+        i=i+2
+    M[M_PATH]=1
+    mask=M[M_MASK]
+    M[M_MASK]=mask|bits(M[M_VAR])
+    M[M_DEFINED]=0
+    i=0
+    while i<(n<<1):
+        if uses(W[i]):
+            interval(W[i],W[i+1],lo,hi)
+        i=i+2
+    M[M_PATH]=0
+    M[M_MASK]=mask
+    x=M[M_VAR]
+    b=endcalc(f,x,hi,2)
+    a=endcalc(f,x,lo,1)
+    return sub(b,a)
+
+def interval(g,s,lo,hi):
+    if g==M[M_REMOVABLE] and s==SNZ:
+        return 1
+    if g==M[M_TRY] and s==SPOS:
+        s=SGE
+    r=signs(g)
+    if (r&s)==r:
+        return 1
+    if infsign(lo) or infsign(hi):
+        return raycheck(g,s,lo,hi)
+    d=degree(g)
+    if d>2:
+        error("CHECK INTERVAL")
+    a=replace(g,M[M_VAR],lo)
+    b=replace(g,M[M_VAR],hi)
+    u=M[M_SPECIAL]
+    if kind(u)=='^' and left(u)==g and not uses(right(u)):
+        e=right(u)
+        if d==2 and e==qneg(HALF) and s==SPOS and (not a or not b):
+            # A simple zero of a quadratic gives the integrable
+            # square-root singularity. A double zero is logarithmic.
+            v=expand(g)
+            h=sub(sq(coeff(v,1)),mul(small(4),mul(coeff(v,2),coeff(v,0))))
+            requirepath(h,SPOS)
+            s=SGE
+        if d==1 and (not a or not b or s==SNZ):
+            n=add(e,1)
+            if not numeric(n) or (kind(e)==RAT and signs(n)==SPOS):
+                requirepath(n,SPOS)
+                if not a:
+                    M[M_DEFINED]=M[M_DEFINED]|1
+                if not b:
+                    M[M_DEFINED]=M[M_DEFINED]|2
+                if s==SNZ and kind(e)==RAT and right(right(e))&1:
+                    return 1
+                if s==SPOS:
+                    s=SGE
+    if d==2:
+        return quadpath(g,s,lo,hi,a,b)
+    if s==SNZ:
+        return requirepath(mul(a,b),SPOS)
+    # For a standalone logarithm g log(g) tends to zero at g=0+.
+    if s==SPOS and (kind(u)==KLN or kind(u)==KLOGEND) and left(u)==g:
+        if kind(u)==KLOGEND and (not a or not b):
+            requirepath(right(u),SPOS)
+        if not a and b:
+            M[M_DEFINED]=1
+            return requirepath(b,SPOS)
+        if a and not b:
+            M[M_DEFINED]=2
+            return requirepath(a,SPOS)
+    if d==1 and s==SPOS and (not a or not b):
+        if a or b:
+            M[M_DEFINED]=M[M_DEFINED]|(8 if a else 4)
+            return requirepath(a if a else b,SPOS)
+    requirepath(a,s)
+    return requirepath(b,s)
+
+def endcalc(f,x,t,flag):
+    if M[M_DEFINED]&flag:
+        return 0
+    if M[M_DEFINED]&((flag<<1)<<1):
+        return finiteend(f,x,t)
+    return atbound(f,x,t)
+
+# A polynomial vanishing here dominates any bounded trig product
+# times fixed powers of affine logs. Keep all other summands.
+def finiteend(f,x,t):
+    if degree(f)<=32:
+        return replace(f,x,t)
+    k=kind(f)
+    a=left(f)
+    b=right(f)
+    if k=='+':
+        return add(finiteend(a,x,t),finiteend(b,x,t))
+    if k=='*':
+        r=f
+        while r!=1:
+            p=head(r,'*')
+            r=rest(r,'*',1)
+            if degree(p)<=32 and not replace(p,x,t) and softgrow(without(f,p)):
+                return 0
+        return mul(finiteend(a,x,t),finiteend(b,x,t))
+    if k==KLN and degree(a)<=32 and replace(a,x,t):
+        return replace(f,x,t)
+    if k=='^' and (val(b)<=32 or (kind(b)==RAT and not signed(b))):
+        return power(finiteend(a,x,t),b)
+    if (k==KSIN or k==KCOS or k==KEXP or (k==KKUM and not uses(b))) and degree(a)<=32:
+        return replace(f,x,t)
+    error("CHECK INTERVAL")
+
+def quadpath(g,s,lo,hi,l,r):
+    z=expand(g)
+    a=coeff(z,2)
+    b=coeff(z,1)
+    c=coeff(z,0)
+    h=sub(mul(small(4),mul(a,c)),sq(b))
+    if signs(h)==SPOS and (signs(a)&s)==signs(a):
+        return 1
+    if s==SNZ:
+        requirepath(mul(l,r),SPOS)
+    else:
+        requirepath(l,s)
+        requirepath(r,s)
+    x=add(mul(mul(2,a),lo),b)
+    y=add(mul(mul(2,a),hi),b)
+    if not (signs(mul(x,y))&SNEG):
+        return 1
+    # If the vertex can lie between the endpoints, the extreme
+    # value h/(4a) must also be on the permitted side of zero.
+    if s==SNZ:
+        return requirepath(mul(l,mul(a,h)),SPOS)
+    return requirepath(mul(h,a),s)
+
+def requirepath(g,s):
+    if not (signs(g)&s):
+        error("CHECK INTERVAL")
+    return restrict(g,s)

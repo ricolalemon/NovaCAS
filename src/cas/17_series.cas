@@ -1,0 +1,173 @@
+# Formal Taylor arithmetic over expression coefficients. W is a stack
+# of 16-byte vectors. No samples or finite differences are taken.
+M_ORDER = 98
+M_CENTER = 99
+M_DEG = 100
+
+def seriescommand(k,t,args):
+    if not args:
+        error("MISSING POINT OR ORDER")
+    v=left(args)
+    limit=k==KLIM
+    x=0
+    n=0
+    if limit:
+        x=evalnode(v)
+        if right(args):
+            error("LIM(F:POINT)")
+    else:
+        n=val(v)
+        if n>12:
+            error("ORDER 0 TO 12")
+        if right(args):
+            if right(right(args)):
+                error("SER(F:N:POINT)")
+            x=evalnode(left(right(args)))
+    if bits(x)&1:
+        error("POINT CONTAINS X")
+    mark=M[M_DOMAIN]
+    old=M[M_CASES]
+    M[M_CASES]=mark
+    u=boundexpr(t,1)
+    M[M_CASES]=old
+    seriesconds(mark,x)
+    continuous(u,x)
+    M[M_CENTER]=x
+    M[M_DEG]=n
+    prev=M[M_VAR]
+    M[M_VAR]=X
+    # If g -> 1 then log(g)/(g-1) extends continuously by 1.
+    # Reduce to a product only when it has a proven finite limit.
+    if limit and kind(u)=='^' and uses(right(u)) and replace(left(u),X,x)==1:
+        result=unary(KEXP,quotseries(mul(sub(left(u),1),right(u)),x,0,1))
+    else:
+        result=quotseries(u,x,n,limit)
+    M[M_VAR]=prev
+    return result
+
+def quotseries(u,x,n,limit):
+    p=separate(u,0)
+    q=separate(u,1)
+    if limit:
+        a=replace(q,X,x)
+        if a:
+            restrict(a,SNZ)
+            return divi(replace(p,X,x),a)
+    j=0
+    if q!=1 and not replace(q,X,x):
+        M[M_ORDER]=6
+        series(q,0)
+        while j<=6 and not W[j]:
+            j=j+1
+        if j>6 or n+j>15:
+            error("ORDER LIMIT")
+    M[M_ORDER]=n+j
+    series(p,0)
+    if q!=1:
+        series(q,16)
+        i=0
+        while i<j:
+            if W[i]:
+                error("POLE AT POINT")
+            i=i+1
+        d=W[16+j]
+        restrict(d,SNZ)
+        i=0
+        while i<=n:
+            r=W[j+i]
+            l=1
+            while l<=i:
+                r=sub(r,mul(W[16+j+l],W[i-l]))
+                l=l+1
+            W[i]=divi(r,d)
+            i=i+1
+    z=W[0]
+    i=1
+    h=sub(X,x)
+    while i<=n:
+        if W[i]:
+            z=add(z,mul(W[i],power(h,small(i))))
+        i=i+1
+    return z
+
+def seriesconds(mark,x):
+    n=M[M_DOMAIN]
+    if n==mark:
+        return 1
+    M[M_DOMAIN]=n-1
+    i=M_SIGNS+((n-1)<<1)
+    a=M[i]
+    s=M[i+1]
+    seriesconds(mark,x)
+    v=replace(a,X,x)
+    if not v and bits(a)&1:
+        if s==SNZ:
+            return 1
+        if s&SZERO:
+            error("CHECK ONE-SIDED LIMITS")
+    return restrict(v,s)
+
+def continuous(u,x):
+    if not (bits(u)&1) or kind(u)<4:
+        return 1
+    k=kind(u)
+    if k==KSIGN:
+        y=replace(left(u),X,x)
+        if not y:
+            error("CHECK ONE-SIDED LIMITS")
+        restrict(y,SNZ)
+    if (k>=KF and k<=KH) or (k>=DF and k<=DH) or k==KFACT:
+        error("NEED CONTINUITY")
+    continuous(left(u),x)
+    return continuous(right(u),x)
+
+def emptyvec(o):
+    i=0
+    while i<=M[M_ORDER]:
+        W[o+i]=0
+        i=i+1
+
+def series(u,o):
+    if o>192:
+        error("SERIES DEPTH")
+    n=M[M_ORDER]
+    if not uses(u) or u==X or not n:
+        emptyvec(o)
+        if u==X:
+            W[o]=M[M_CENTER]
+            if n:
+                W[o+1]=1
+        else:
+            W[o]=replace(u,X,M[M_CENTER])
+        return 1
+    k=kind(u)
+    a=left(u)
+    b=right(u)
+    if k=='+' or k=='*':
+        series(a,o)
+        series(b,o+16)
+        if k=='*':
+            return convolution(o,o+16)
+        j=0
+        while j<=n:
+            W[o+j]=add(W[o+j],W[o+16+j])
+            j=j+1
+        return 1
+    if k=='^' and uses(b):
+        return series(node(KEXP,mul(b,node(KLN,a,0)),0),o)
+    emptyvec(o)
+    series(a,o+16)
+    return compose(k,b,o)
+
+def convolution(o,b):
+    i=M[M_ORDER]+1
+    while i:
+        i=i-1
+        r=0
+        j=0
+        while j<=i:
+            if W[o+j] and W[b+i-j]:
+                r=add(r,mul(W[o+j],W[b+i-j]))
+            j=j+1
+        W[o+i]=r
+    return 1

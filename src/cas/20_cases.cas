@@ -1,0 +1,99 @@
+def preimages(u,a,b,n):
+    u=expand(u)
+    c=coeff(u,1)
+    d=coeff(u,0)
+    restrict(c,SNZ)
+    x=divi(sub(a,d),c)
+    y=0
+    if n==2:
+        y=divi(sub(b,d),c)
+    return roots(x,y,n)
+
+def rootpower(a,b,v,d):
+    n=left(b) if kind(b)==RAT else b
+    plusminus=not (right(n)&1)
+    if signed(b):
+        if signs(v)==SZERO:
+            return roots(0,0,0)
+        restrict(v,SNZ)
+    if plusminus or (kind(b)==RAT and not (right(right(b))&1)):
+        if signs(v)==SNEG:
+            return roots(0,0,0)
+        restrict(v,SGE)
+    r=power(v,qdiv(1,b))
+    if plusminus:
+        return choices(a,r,a,neg(r),d)
+    return invert(a,r,d+1)
+
+def principal(k,a,v,d):
+    lower=mul(HALF,PI)
+    upper=lower
+    s=SGE
+    if k==KACOS:
+        lower=0
+        upper=PI
+    if k==KATAN:
+        s=SPOS
+    l=add(v,lower)
+    r=sub(upper,v)
+    if not (signs(l)&s) or not (signs(r)&s):
+        return roots(0,0,0)
+    restrict(l,s)
+    restrict(r,s)
+    return invert(a,unary(k-3,v),d+1)
+
+def hasperiod(u):
+    if kind(u)==INTEGERK:
+        return 1
+    if kind(u)<4:
+        return 0
+    return hasperiod(left(u)) or hasperiod(right(u))
+
+def periodic(k,a,v,d):
+    if hasperiod(v):
+        return NIL
+    p=mul(PI,node(INTEGERK,0,0))
+    M[M_PERIOD]=1
+    if k==KTAN:
+        return invert(a,add(p,unary(KATAN,v)),d+1)
+    t=sub(1,sq(v))
+    if signs(t)==SNEG:
+        return roots(0,0,0)
+    restrict(t,SGE)
+    if not v:
+        if k==KCOS:
+            p=add(p,mul(HALF,PI))
+        return invert(a,p,d+1)
+    p=mul(2,p)
+    r=unary(KASIN if k==KSIN else KACOS,v)
+    if v==1 or v==NEG:
+        return invert(a,add(p,r),d+1)
+    s=sub(PI,r) if k==KSIN else neg(r)
+    return choices(a,add(p,r),a,add(p,s),d)
+
+def showroots():
+    n=M[M_SOLUTIONS]
+    if n==4:
+        printset(M[M_S1])
+        if M[M_PERIOD]:
+            say("K INTEGER")
+            nl()
+        return 1
+    putc(left(M[M_UNKNOWN]))
+    putc('=')
+    if n==NIL:
+        say("UNSOLVED")
+    elif n==3:
+        say("ALL IN DOMAIN")
+    elif n==0:
+        say("NONE IN REALS")
+    else:
+        pretty(M[M_S1],0,0)
+        if n==2:
+            putc(',')
+            pretty(M[M_S2],0,0)
+    nl()
+    if M[M_PERIOD] and n and n!=NIL:
+        say("K INTEGER")
+        nl()
+    return 1

@@ -1,0 +1,14 @@
+/build/
+/node_modules/
+/.venv/
+/*.8xp
+/*.8xv
+/*.html
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+*.8xk
+*.rom
+TI84-backup*/
+*.zip

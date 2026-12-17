@@ -1,0 +1,403 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaCAS 9.5 Beta · TI-84 Plus Simulator</title>
+<style>
+:root{--ink:#142c31;--accent:#145b53;--line:#ced4cb;--paper:#f6f6ef;--mono:"SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box}body{color:var(--ink);background:var(--paper);margin:0;font:15px/1.6 system-ui,"PingFang SC",sans-serif}main,header,footer{width:min(1080px,91%);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:20px 0}
+.logo{display:flex;align-items:center;gap:12px;line-height:1;font-size:21px;letter-spacing:-.7px;font-weight:750}.logo svg{fill:var(--accent)}.fine,footer{font:12px var(--mono);letter-spacing:.05em;color:#50655f}.fine i{display:inline-block;width:7px;height:7px;border-radius:100%;background:#358675;margin-right:8px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,425px);gap:8%;align-items:center;padding:42px 0 50px}
+h1{font-size:clamp(32px,3.4vw,48px);font-weight:680;line-height:1.22;margin:12px 0 24px;letter-spacing:-.04em}
+label{font:12px var(--mono);color:var(--accent);letter-spacing:.12em}
+form{display:flex;background:white;border:1px solid #b6bfb8;border-radius:10px;padding:5px;box-shadow:0 2px 3px #16261d0a}
+input{font:20px var(--mono);flex:1;border:none;padding:10px;outline:none;min-width:0;color:var(--ink);background:transparent}form:focus-within{outline:2px solid #267064}
+button{cursor:pointer;font:inherit;border:0;color:inherit;background:none;touch-action:manipulation}button:focus-visible,summary:focus-visible{outline:3px solid #e88042;outline-offset:3px}
+form button{font-size:15px;font-weight:600;background:var(--accent);color:#fff;border-radius:7px;padding:10px 20px}form button:hover{background:#0e4940}#warn{color:#992c10;font-size:14px;margin:6px 0}
+.presets{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 30px}.presets button{border:1px solid var(--line);border-radius:18px;padding:5px 12px;font:14px/1.3 Georgia,serif}.presets button:hover{background:#e4ebe3}
+.analysis{min-height:255px}h2{font-size:15px;margin:0 0 8px;color:var(--accent)}dl{margin:0}dl div{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;border-top:1px solid var(--line);padding:9px 0}dt{font-size:14px;color:#5b6e6a}dd{font:17px/1.4 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#note,details{font-size:13px;color:#51635d}#note{margin:12px 0}summary{cursor:pointer;display:list-item;color:var(--accent);font-weight:600}details{border-top:1px solid var(--line);padding-top:14px}
+.device{width:100%;background:linear-gradient(145deg,#34454b,#203338 75%);border-radius:24px 24px 38px 38px;padding:19px 25px 27px;box-shadow:0 5px 0 #102328,0 20px 32px -13px #1934326b,inset 0 1px 1px #fff4}
+.brand{display:flex;align-items:center;justify-content:space-between;color:#f5f5e8;font:600 15px var(--mono);letter-spacing:.12em;margin-bottom:12px}.brand span{font-size:10px;color:#a6c4ba;letter-spacing:.15em}
+canvas{width:100%;display:block;border:8px solid #112327;border-radius:10px;aspect-ratio:auto 3/2}
+#keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 9px;margin-top:18px}
+#keys button{padding:0;min-height:35px;background:#ecede6;font:550 17px var(--mono);border-radius:6px 6px 10px 10px;box-shadow:inset 0 1px #ffffff5c,0 3px 0 #112125;color:#152a2f}
+#keys .top,#keys .small{color:#f2f5ea;background:#50656b;font:650 11px system-ui;min-height:28px}#keys .top{background:#537b77}#keys .fn,#keys .op{font-size:14px;background:#bdcdc7}#keys .op{background:#476068;color:#fafcf7;font-size:19px}#keys [data-key="X"]{color:#143530;background:#8fd1bd}#keys [data-key=enter]{background:#f7b164;color:#382309}#keys button:hover{filter:brightness(1.11)}#keys button:active{transform:translateY(2px);box-shadow:0 1px 0 #112125}
+footer{border:0;border-top:1px solid var(--line);font-size:11px;letter-spacing:0;gap:12px;line-height:1.7}
+@media(max-width:820px){main{gap:32px;grid-template-columns:minmax(0,1fr) 340px}.device{padding:16px}#keys{gap:7px}dd{font-size:15px}dl div{grid-template-columns:76px minmax(0,1fr)}.fine{font-size:11px}}
+@media(max-width:735px){main{display:flex;flex-direction:column;padding:24px 0 38px}section{width:100%}.device{max-width:420px}h1{font-size:31px}.analysis{min-height:0;margin:12px 0 18px}header{padding:16px 0}input{font-size:17px}form button{padding:8px 12px}.presets{margin-bottom:18px}footer{display:block}.fine{font-size:10px}}
+.analysis dl div:has(.reuse){grid-template-columns:78px minmax(0,1fr) 42px;gap:10px}
+.reuse{padding:4px 6px;color:var(--accent);font-size:12px;border-radius:6px;background:#e2ede5}
+.reuse:hover{background:#c8e0d4}details+details{margin-top:14px}details .presets{margin-bottom:12px}
+#keys [data-key=catalog],#keys [data-key=ans],#keys [data-key=PI],#keys [data-key=INF],#keys [data-key=apps]{background:#385c5e;font-size:13px}
+@media(max-width:500px){.analysis dl div:has(.reuse){grid-template-columns:65px minmax(0,1fr) 40px;gap:6px}}
+[hidden]{display:none!important}
+main{align-items:start}.device{position:sticky;top:22px}section{min-width:0;padding-top:26px}
+.toolbar,.historyFooter,#runs button{display:flex;align-items:center;gap:14px}.toolbar{margin:9px 0 4px;min-height:30px}
+.toolbar button,.historyFooter button{padding:3px 0;font-size:13px;font-weight:600;color:var(--accent)}
+#guide i{font:italic bold 18px Georgia,serif;margin-right:3px}
+kbd{font:11px var(--mono);font-weight:500;border:1px solid #ccd5cc;padding:2px 4px;border-radius:4px;margin-left:4px}
+.toolbar button:hover,.historyFooter button:hover{color:#092d2a;text-decoration:underline}
+#length{margin-left:auto;font:12px var(--mono);color:#546a60}#length[data-full="1"]{color:#aa3612}
+#workspace[data-draft="1"] .analysis>:not(#draft){display:none}
+#draft{border-block:1px solid var(--line);padding:18px 0;color:#3d5851;font-size:14px}
+#draft p{margin:6px 0}#warn:empty{display:none}
+#exampleQuery{display:block;margin-top:14px}input[type=search]{background:#fff;border:1px solid #bccac0;border-radius:7px;width:100%;font:14px system-ui,sans-serif}
+input[type=search]:focus{outline:2px solid #267064}
+#runs{margin-top:12px}#runs button{width:100%;padding:10px 6px;text-align:left;border-bottom:1px solid var(--line)}#runs span{font-size:12px;color:var(--accent);flex-shrink:0}
+#runs code{font:14px var(--mono);overflow-wrap:anywhere}#runs button:hover{background:#e3ece2}
+.historyFooter{justify-content:space-between;margin:10px 0}#manual p{line-height:1.8}#manual{scroll-margin-top:12px}
+@media(max-height:818px),(max-width:735px){.device{position:static}}
+@media(max-width:900px){section{padding-top:6px}.toolbar{gap:10px}kbd{display:none}}
+@media(max-width:735px){section{padding-top:0}.presets button{min-height:32px}#keys button{min-height:40px}#keys .top,#keys .small{min-height:35px}input[type=search]{font-size:16px}}
+dialog{padding:0;color:var(--ink);border:1px solid #d8dfd4;border-radius:20px;width:min(825px,95vw);max-height:92dvh;background:#fbfbf6;box-shadow:0 40px 85px -25px #172c2c61}
+dialog::backdrop{background:#09252880;backdrop-filter:blur(5px)}
+dialog button{font-size:14px}dialog .topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+dialog>.topline{padding:15px 24px;background:#fff;border-bottom:1px solid var(--line)}
+dialog h2,dialog h3{font-size:20px;color:var(--ink);margin:0;letter-spacing:-.035em}
+#closeCommands{font:26px/32px system-ui;width:34px;border-radius:50%;background:#edf1e9}
+#commandBody{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:500px}
+.finder{padding:18px 16px;background:#f0f2ea;border-right:1px solid var(--line);display:flex;flex-direction:column}
+#findCommand{flex:0 0 auto}#commandList{height:390px;overflow:auto;overscroll-behavior:contain;margin-top:12px;scrollbar-width:thin}
+#commandList button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 11px;text-align:left;border-radius:8px;font-weight:500;gap:5px}
+#commandList code,#keyRoute{font:12px var(--mono);color:var(--accent)}
+#commandList button:hover{background:#e3e9df}#commandList button[aria-pressed=true]{background:var(--accent);color:white}
+#commandList button[aria-pressed=true] code{color:#d5f2e2}#commandList button:focus-visible{outline-offset:-3px}
+#options{padding:26px 28px;align-self:start;min-width:0}
+#resetExample,#fromEdit{color:var(--accent);font-weight:550;font-size:13px;background:none;padding:0}
+#resetExample:hover,#fromEdit:hover{text-decoration:underline}
+#keyRoute{margin-top:6px;line-height:1.6}#explain{font-size:14px;margin:14px 0 18px;color:#3d5750}
+#builder{display:block;padding:0;background:none;border:none;box-shadow:none;outline:none}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#fields label{font:13px system-ui;letter-spacing:0;color:#38564f;min-width:0}
+#fields label:first-child,#fields label:last-child:nth-child(even),#fields label.wide{grid-column:1/-1}
+#fields input{display:block;margin-top:5px;font:16px var(--mono);border-radius:7px;border:1px solid #bfcbc3;background:white;width:100%}
+#fields input:focus{outline:2px solid #267064}
+#sampleBox{background:#eaf1e9;padding:10px 13px;border-radius:9px;margin:17px 0}
+#sampleBox label{font:12px system-ui;letter-spacing:0}#sample{display:block;font:16px/1.4 var(--mono);overflow-wrap:anywhere;margin-top:4px}
+#validation{color:#9e3917;font-size:13px}#execute{display:flex;justify-content:end;gap:10px}#execute button{font-size:14px}
+#insertSample{color:var(--accent);background:transparent;border:1px solid #b6c6bd}#insertSample:hover{background:#e5eee7}
+#execute button:disabled{cursor:default;opacity:.55}
+@media(max-width:700px){dialog{border-radius:16px}dialog>.topline{padding:11px 16px}#commandBody{display:block;min-height:0}
+.finder{border:none;border-bottom:1px solid var(--line);padding:12px 14px}
+#commandList{height:116px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;align-content:start}
+#commandList button{font-size:13px;padding:7px;min-height:36px}#commandList code{font-size:10px}#options{padding:18px 15px}#execute button{flex:1}
+#explain{margin:10px 0}#fields label.wide{grid-column:auto}#sampleBox{margin:12px 0}}
+@media(max-width:400px){#commandList code{display:none}#commandList button{justify-content:center}#execute button{padding:9px 6px}}
+.screenFrame{position:relative;container-type:inline-size}#echo{position:absolute;inset:8px;display:grid;grid-template-rows:auto 1fr auto;background:#c2d3b3;line-height:1.3;color:#152d31}
+#echo>div{display:flex;align-items:center;justify-content:space-between;font-size:clamp(11px,4cqw,15px);padding:1.2% 4%;font-weight:650;background:#152d31;color:#c2d3b3}
+#echoCount{font-family:var(--mono)}
+#echoText{display:block;padding:4%;font:clamp(14px,5.3cqw,21px)/1.45 var(--mono);overflow:auto;white-space:pre-wrap;word-break:break-all;min-height:0}
+#sel{background:#152d31;color:#c2d3b3}#sel:empty{border-left:2px solid #152d31;margin:0 1px}
+#commandList{scrollbar-gutter:stable}
+#commandList button span{min-width:0;overflow-wrap:anywhere}
+#fields.matrix{grid-template-columns:1fr 1fr}
+#fields.matrix label{grid-column:auto}
+dialog>.topline{position:sticky;top:0;z-index:1}
+@media(max-width:700px){#commandList{height:auto;max-height:116px;scrollbar-gutter:auto}#fields:not(.matrix) label.wide{grid-column:1/-1}}
+@media(max-width:360px){#fields.matrix label{grid-column:1/-1}}
+#workspace[aria-busy] #submit{background:#91401f}
+#workspace[aria-busy] #subtitle{display:flex;align-items:center;gap:.65em}
+#workspace[aria-busy] #subtitle:before{content:"";width:.8em;height:.8em;border:2px solid #c1d2c4;border-top-color:var(--accent);border-radius:50%;animation:progress .8s linear infinite}
+@keyframes progress{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#workspace[aria-busy] #subtitle:before{animation:none}}
+#keys button:disabled,#workspace button:disabled{cursor:default;opacity:.62}
+.toolbar{flex-wrap:wrap;row-gap:2px}
+#practiceBack{color:var(--accent);font:600 13px system-ui;text-underline-offset:4px}
+#keyGuide{width:min(764px,95vw);overscroll-behavior:contain}
+#closeKeys{font:26px/32px system-ui;width:34px;border-radius:50%;background:#edf1e9}
+.lesson{padding:19px 24px 15px}
+.lesson code{font:16px/1.45 var(--mono);overflow-wrap:anywhere}
+#lessonFormula{display:block;min-width:0;flex:1;color:var(--ink)}
+#lessonAction{border:1px solid #b6c7bc;border-radius:8px;padding:7px 9px;color:var(--ink);background:white;font:14px system-ui}
+#lessonAction:focus-visible,#lessonRange:focus-visible{outline:3px solid #e88042;outline-offset:3px}
+.lesson .topline{flex-wrap:wrap}
+.lessonVisual{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin:17px 0;align-items:center}
+.lessonDevice{background:#21393e;padding:14px 15px 17px;border-radius:15px;box-shadow:0 3px 0 #102328}
+.lessonDevice .brand{margin-bottom:10px;font-size:12px}
+#lessonLCD{image-rendering:pixelated;border:0;border-radius:2px;background:#c2d3b3}
+#lessonText{min-width:0}
+#lessonCaption{font-size:13px;letter-spacing:.03em;color:#526963}
+#lessonCaps{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:9px 0 16px}
+#lessonCaps kbd{display:inline-block;margin:0;background:#243f44;color:#fff;border:0;padding:7px 13px;border-radius:8px;box-shadow:0 3px 0 #132b31;font:650 19px/1.45 system-ui}
+#lessonCaps kbd:first-child:not(:only-child){background:#8c6317;box-shadow:0 3px 0 #674309}
+#lessonHint{margin:0;font-size:15px;min-height:4.8em}
+#lessonFollowing{color:var(--accent);margin:12px 0 0;font-size:13px}
+#lessonScroll{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;margin-top:10px}
+#lessonScroll button{min-width:36px;min-height:36px;background:#e1ece1;border-radius:7px;color:var(--accent);font-size:18px}
+#lessonScroll button:not(:disabled):hover{background:#c9dfce}
+#lessonScroll button:disabled{opacity:.4;cursor:default}
+#lessonLines{font-size:13px;flex-basis:100%;color:var(--accent)}
+.lessonControls{display:flex;align-items:center;gap:15px;margin:11px 0}
+.lessonControls button{border-radius:9px;padding:10px 17px;border:1px solid #baccbe;font-weight:600}
+.lessonControls button:disabled{opacity:.48;cursor:default}
+#lessonNext{background:var(--accent);color:white;border-color:var(--accent)}
+#lessonRange{height:42px;accent-color:var(--accent);padding:0;cursor:pointer;margin:0;max-width:100%}
+#lessonPath{margin:7px 0 0}
+#lessonPath summary{padding:2px 0}
+#lessonList{display:flex;gap:6px;flex-wrap:wrap;max-height:157px;overflow:auto;padding:5px 4px;margin:7px -4px}
+#lessonList button{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:5px 9px;background:#e5ede3;color:var(--ink);border-radius:6px;font:13px/1.3 var(--mono)}
+#lessonList [aria-current=step]{background:var(--accent);color:white}
+#lessonList button:hover{box-shadow:inset 0 0 0 1px #427265}
+.lessonFine{font-size:12px;color:#4d645e;display:flex;align-items:center;gap:9px 15px;justify-content:space-between;flex-wrap:wrap}
+#lessonAlternate{color:var(--accent);font-size:14px;font-weight:600;padding:3px 0}
+#lessonAlternate:hover{text-decoration:underline}
+.lessonBottom{margin:13px 0 0}
+.lesson p{overflow-wrap:anywhere}
+#lessonNotice{font-size:13px;color:#51635d;margin:7px 0 0}
+#keyGuide[aria-busy] #lessonLCD{opacity:.6}
+@media(max-width:675px){
+ .lesson{padding:12px 16px 14px}
+ .lessonVisual{grid-template-columns:minmax(0,1fr);margin:13px 0;gap:17px}
+ .lessonDevice{width:min(100%,342px);margin:auto;padding:10px 12px 12px}
+ .lessonDevice .brand{margin-bottom:7px}
+ #lessonFormula{flex-basis:100%;font-size:15px}
+ #lessonAction{font-size:16px;padding:4px 8px}
+ #lessonCaps{margin:6px 0 11px}
+ #lessonCaps kbd{padding:5px 11px;font-size:16px}
+ #lessonHint{min-height:0;font-size:14px}
+ #lessonFollowing{margin:6px 0 0}
+ #lessonNotice{font-size:12px}
+ .lessonControls{position:sticky;bottom:0;background:#fbfbf6;padding:6px 0;gap:9px;margin:5px 0;z-index:1}
+ .lessonControls button{padding:10px 12px}
+ .lessonFine .desktopKeys{display:none}
+ #lessonList button{min-height:40px}
+}
+@media(max-width:380px){.toolbar{gap:3px 8px}.toolbar button{font-size:12px}#length{font-size:11px}.lesson{padding-inline:12px}}
+@media(max-height:740px) and (max-width:675px){
+ .lessonDevice{width:min(100%,248px)}.lessonDevice .brand{display:none}
+ .lessonVisual{gap:12px;margin:10px 0 7px}
+ #keyGuide:not([data-stage=start]) #lessonNotice,#keyGuide[data-stage=result][data-action=enter] #lessonHint{display:none}
+ #lessonCaption,#lessonCaps{display:inline-flex;align-items:center;vertical-align:middle}
+ #lessonCaps{margin:0 0 3px 9px}
+ #lessonHint{margin-top:6px}
+ #lessonScroll{margin-top:5px}
+ #lessonScroll button{min-width:40px}
+}
+@media(max-height:710px) and (min-width:676px),(max-height:480px) and (min-width:510px){
+ .lesson{padding:9px 16px}
+ .lessonVisual{grid-template-columns:minmax(0,.96fr) minmax(0,1fr);gap:14px;margin:10px 0}
+ .lessonControls{position:sticky;bottom:0;background:#fbfbf6;padding:6px 0;gap:10px;margin:3px 0;z-index:1}
+ .lessonDevice{width:min(100%,max(203px,55dvh));margin:auto;padding:9px 11px 12px}
+ .lessonDevice .brand{display:none}
+ #keyGuide>.topline{padding:6px 16px}
+ #keyGuide h2{font-size:17px}
+ #lessonHint{min-height:0}
+ #lessonFollowing,#lessonScroll{margin-top:6px}
+ #lessonCaps{margin:4px 0 9px}
+ #lessonCaps kbd{font-size:15px;padding:4px 10px}
+ #lessonFormula{flex-basis:0;font-size:14px}
+ #lessonAction{font-size:13px;padding:4px 6px}
+ #lessonNotice{font-size:12px;margin:4px 0 0}
+}
+@media(max-height:480px) and (min-width:510px){
+ #keyGuide{max-height:97dvh}
+ #lessonNotice{display:none}
+ #lessonCaption,#lessonCaps{display:inline-flex;align-items:center;vertical-align:middle}
+ #lessonCaps{margin:0 0 3px 5px}
+ #lessonHint{font-size:13px;margin:5px 0 0}
+ #keyGuide[data-stage=result][data-action=enter] #lessonHint{display:none}
+ #lessonScroll{gap:3px 8px}
+ #lessonLines{flex-basis:100%}
+ #lessonScroll button{min-width:36px}
+ #lessonRange{height:36px}
+ .lessonControls button{padding:7px 14px}
+}
+#ends{display:flex;gap:5px;margin:-7px 0;letter-spacing:0}
+#ends button{padding:0 7px;min-height:30px;border:1px solid #78968e;background:#3b5f60;color:#f5f5e8;font-size:12px;border-radius:6px;white-space:nowrap}
+#ends button:hover:not(:disabled){background:#467370}
+#ends button:disabled{border-color:transparent;opacity:.48;cursor:default}
+#ends:not([hidden])+#lcdInfo{letter-spacing:.02em;font:12px var(--mono)}
+#lessonScroll{column-gap:6px}
+#lessonFirst,#lessonLast{font-family:system-ui,sans-serif}
+@media(max-width:400px){#ends button{padding:0 5px}#ends:not([hidden])+#lcdInfo{font-size:11px}#lessonScroll button{min-width:32px;padding:0 5px}}
+@media(max-width:405px){header .logo{font-size:18px;gap:7px;white-space:nowrap}header .fine{letter-spacing:0;font-size:10px}}
+@media(max-width:350px){header .logo{font-size:16px;gap:5px}header .logo svg{width:23px;height:23px}}
+footer{column-gap:16px;flex-wrap:wrap}footer a,#manual a{color:#006357;font:14px system-ui;text-underline-offset:3px}
+@media(max-width:735px){footer span{display:block}footer span+span{margin-top:4px}}
+.logo{white-space:nowrap}button{line-height:1.2}#note,#explain,#lessonHint,#warn{overflow-wrap:anywhere}#itemName{overflow-wrap:anywhere}
+@media(max-width:600px){header{flex-wrap:wrap;gap:6px}.fine{font-size:10px}footer{flex-wrap:wrap}}
+@media(max-width:380px){.model{display:none}}
+#results dt{overflow-wrap:anywhere;line-height:1.3}
+.analysis #results div{grid-template-columns:100px minmax(0,1fr);column-gap:10px}
+.analysis #results div:has(.reuse){grid-template-columns:100px minmax(0,1fr) 48px}
+@media(max-width:460px),(min-width:736px) and (max-width:920px){
+ .analysis #results div,.analysis #results div:has(.reuse){grid-template-columns:minmax(0,1fr) 48px;gap:4px 8px}
+ #results dt{font-size:13px;font-weight:600}
+ #results dd{grid-row:2;grid-column:1/-1}
+ #results .reuse{grid-row:1;grid-column:2}
+}
+</style></head><body>
+<header><div class="logo"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0c2 12 4 14 16 16-12 2-14 4-16 16C14 20 12 18 0 16 12 14 14 12 16 0Z"/><circle cx="26" cy="5" r="3"/></svg>NovaCAS 9.5 Beta</div><div class="fine"><span id="localTag"><i></i><span class="model">TI-84 Plus · </span>Simulator</span><a id="practiceBack" hidden>← Back</a></div></header>
+<main><section id="workspace">
+<label for="formula">01 / Expression</label>
+<h1>Explore an expression</h1>
+<form id="edit"><input id="formula" aria-label="Expression" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="Try X^3−2X" aria-describedby="length warn"><button id="submit" type="submit">Analyze ↵</button></form>
+<div class="toolbar"><button id="guide" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K"><i>ƒ</i> Commands <kbd>⌘ K</kbd></button><button id="teach" aria-haspopup="dialog" title="Show how to enter this on the calculator">Key guide</button><button id="undo" hidden>Cancel edit</button><span id="length" aria-label="Characters"></span></div>
+<p id="warn" role="alert"></p>
+<div class="presets">
+<button data-formula="AT((-8)^X:X:2/3)">Fractional power</button>
+<button data-formula="AT(DER(X*ABS(X)):X:0)">Slope at zero</button>
+<button data-formula="X^0-1">Zero power</button>
+<button data-formula="INT(SIN(X)^A*COS(X)^B:0:PI/2)">Trig powers</button>
+<button data-formula="LIM(COS(A/X)^(B*X^2):INF)">Power limit</button>
+<button data-formula="KUM(2:3:X)">Kummer function</button>
+<button data-formula="::X^4*EXP(-X^2):-INF:INF">Gaussian integral</button>
+<button data-formula="::SIN(X)^5*COS(X)^4:0:PI">Trig integral</button>
+<button data-formula="COS(X)-X:0:1" data-action="trace">cos(x) = x</button>
+<button data-formula="::X^X:0:1" data-action="trace">∫₀¹ xˣ dx</button>
+<button data-formula="DER(GAMMA(X):2)">Gamma derivatives</button>
+<button data-formula="::SIN(X)/X:0:INF">Dirichlet integral</button>
+<button id="apps">APPS · CAS menu</button>
+<button data-formula="INT(1/(A^2+(B*X)^2))">Parametric integral</button>
+<button data-formula="INT(X^2:A:Y)">Variable bounds</button>
+<button data-formula="WITH(SIMP(LN(X*Y)-LN(X)):X:Y)">Assumptions</button>
+<button data-formula="INT(1/(X^2+A))">Real branches</button>
+<button data-formula="SIMP((X^2-1)/(X^2+3X+2))">Domain restrictions</button>
+<button data-formula="TEXP(SIN(2X))">Double angles</button>
+</div>
+
+<div class="analysis" aria-live="polite"><div id="draft" hidden><h2>Editing</h2><p>Press Enter to analyze the expression.</p><p>Select text to wrap in a function. Esc cancels.</p></div><h2 id="subtitle"></h2><dl id="results"></dl><p id="note"></p></div>
+<details id="examples"><summary>More examples</summary><input id="exampleQuery" type="search" autocomplete="off" aria-label="Find examples" placeholder="Search examples"><p id="noExample" hidden>No matches.</p><div class="presets">
+<button data-formula="AT(0^X:X:2)">Zero base</button>
+<button data-formula="AT(DER(ABS(X)):X:0)">A cusp</button>
+<button data-formula="AT(DER(ABS(X)^3:2):X:0)">Second derivative of an absolute power</button>
+<button data-formula="GE(((X-2)/(X-3))^0)">Zeros and poles</button>
+<button data-formula="SOLVE((X-A)*EXP(X):-X*(X-A))">Common factors</button>
+<button data-formula="INT(INT(LN(X+Y):Y:0:X):X:0:A)">Double integral</button>
+<button data-formula="EIN(X)">Ein</button>
+<button data-formula="(6*X+5)*SIN(3*X^2+5*X+2)">Polynomial substitution</button>
+<button data-formula="DER(INT(X^2*EXP(X^5)))">Differentiate an integral</button>
+<button data-formula="INT(EXP(X^3):A:Y)">Cubic exponential</button>
+<button data-formula="INT(X^A*(1-X)^B:0:1)">Beta integral</button>
+<button data-formula="INT(LN(X)+LN(1-X):0:1)">Log endpoints</button>
+<button data-formula="INT(PSI(X:3))">Polygamma</button>
+<button data-formula="2^(-X)-X">2⁻ˣ = x</button>
+<button data-formula="EXP(X)-3X">eˣ = 3x</button>
+<button data-formula="ERF(X)">Error function</button>
+<button data-formula="(10/(X+4)^2)*EXP((3*X+2)/(X+4))">Rational substitution</button>
+<button data-formula="X^X">Integral of xˣ</button>
+<button data-formula="::1/(X^4+1):0:INF">Improper integral</button>
+<button data-formula="1/((X-1)^2*(X+2)^3)">Repeated poles</button>
+<button data-formula="DIFF(EXP(SIN(X)):7:0)">Seventh derivative</button>
+<button data-formula="DIFF(SIN(X*Y)*EXP(A):X:Y:A)">Mixed partials</button>
+<button data-formula="TAY(1/(1-X-X^2):12)">Fibonacci generating function</button>
+<button data-formula="TAY(COS(X):6:PI/4)">Series at π/4</button>
+<button data-formula="SUB(X^2+Y^2:Y:SIN(X))">Symbolic substitution</button>
+<button data-formula="SUM(1/(X*(X+1)):1:A)">Telescoping sum</button>
+<button data-formula="SUM(1/X^3:1:INF)">ζ(3)</button>
+<button data-formula="PROD(4X^2/(4X^2-1):1:INF)">Wallis product</button>
+<button data-formula="SUM(X^7/2^X:0:INF)">Infinite series</button>
+<button data-formula="APART((X^2+1)/(X*(X-1)^2))">Partial fractions</button>
+<button data-formula="GCD(X^15-1:X^12-1)">Polynomial GCD</button>
+<button data-formula="SUM((X+Y)^2:1:A)">Sum of squares</button>
+<button data-formula="PROD(1+1/X:1:50)">Rational product</button>
+<button data-formula="SIN(X^(-2))">sin(1/x²)</button>
+<button data-formula="W(X)">Lambert W</button>
+<button data-formula="SIN(X):PI/6" data-action="trace">Tangent line</button>
+<button data-formula="LN(SIN(X))">ln(sin x)</button>
+<button data-formula="TAN(X^2)">Series for tan(x²)</button>
+<button data-formula="COS(SIN(COS(SIN(COS(SIN(COS(COS(X))))))))">Nested functions</button>
+<button data-formula="SIN(LN(X))">sin(ln x)</button>
+<button data-formula="COS(2*LN(3X+1))">cos(2 ln(3x+1))</button>
+<button data-formula="EXP(SIN(X))*COS(X)">Exponential substitution</button>
+<button data-formula="COS(X)/(1+SIN(X)^2)">Arctangent integral</button>
+<button data-formula="SIN(EXP(X))-1/2">sin(eˣ) − ½</button>
+<button data-formula="LN(LN(X))-2">Nested logs</button>
+<button data-formula="SQRT(EXP(2X)-1)-3">Exponential radical</button>
+<button data-formula="TAN(LN(2X+1))">tan(ln(2x+1))</button>
+<button data-formula="EXP(-X^2)">Gaussian primitive</button>
+<button data-formula="(X^2-Y^2)/(X-Y)" data-action="deep">Multivariate cancellation</button>
+<button data-formula="(X+Y+A)^3" data-action="deep">Expand in three variables</button>
+<button data-formula="(X^3+3X+1)/(X+1)" data-action="deep">Polynomial division</button>
+<button data-formula="SIN(X^2)">Fresnel integral</button>
+<button data-formula="X^2*COS(X^4)">Power substitution</button>
+<button data-formula="2^2048">2²⁰⁴⁸</button>
+<button data-formula="300!">300!</button>
+<button data-formula="LN(X)/X">∫ ln(x)/x</button>
+<button data-formula="1/(X^3+X+1)">Cubic denominator</button>
+<button data-formula="::X^3+2X:0:2">Definite integral</button>
+<button data-formula="X^3+X+1">Cubic equation</button>
+<button data-formula="X^2+Y^2-5:X+Y-3">Circle and line</button>
+<button data-formula="1:1:0:0:0:1:1:0:0:0:1:1:0:0:0:1">4 × 4 matrix</button>
+<button data-formula="2:1:1:2">Eigenvectors</button>
+<button data-formula="4:5:7:4:1:8:1:6:5" data-action="deep">3 × 3 spectrum</button>
+<button data-formula="0:-1:1:0" data-action="deep">Complex eigenvalues</button>
+<button data-formula="ROOTS(X^5-X-1)">Quintic roots</button>
+<button data-formula="EQ((X^2-1)/(X-1):X+1)">A removable hole</button>
+<button data-formula="NE(X^2:4)">Two excluded roots</button>
+<button data-formula="GE((X^2-1)/(X-1))">Inequality with a hole</button>
+<button data-formula="LT((X^2-2)/(X^2-5))">Radical endpoints</button>
+<button data-formula="GB(X^2-Y:X^3-A)">Eliminate X</button>
+<button data-formula="RED(X^3+Y^3+A^3:X+Y+A-6:XY+YA+AX-11:XYA-6)">Power sums</button>
+<button data-formula=":1:-2:10:X^24*EXP(X)*COS(3X):1:2">Resonance</button>
+<button data-formula=":1:0:1:0::1:2:3:4">Boundary values</button>
+<button data-formula=":1:-2:1:X^2::2:3:-4">Shifted initial conditions</button>
+<button data-formula=":1:0:0:-9.8:0.29:3.8">Initial values</button>
+<button data-formula=":::X:2:1">Separation of variables</button>
+<button data-formula="SIN(X)/X" data-action="stat">lim sin(x)/x</button>
+<button data-formula="(1+1/X)^X:INF" data-action="stat">Limit of (1+1/x)ˣ</button>
+<button data-formula="TAN(X):PI/2" data-action="stat">Limits of tan(x)</button>
+</div></details>
+<details id="history" hidden><summary>Recent calculations</summary><div id="runs"></div><div class="historyFooter">Saved in this tab<button id="forget">Clear history</button></div></details>
+<details id="manual"><summary>Syntax and controls</summary>
+<p>Enter an expression and press Enter. To solve an equation, type both sides with an equals sign. Angles are in radians.</p>
+<p>Use X, Y, A, B, T, Z, U or N. Separate adjacent names with *. PRGM enters a colon on the calculator.</p>
+<p>Try DER(X*Y:Y) for a partial derivative or INT(X^2:X:0:3) for a definite integral. Open Commands for more examples and argument names.</p>
+<p>Key guide shows how to enter the current expression on the TI-84 Plus. Use the arrows to step through it.</p>
+<p>APPS opens the command menu or a typeset view of the result. ZOOM opens help. Y= loads an example. DEL erases the preceding character.</p>
+<p>CLEAR stops a calculation. MODE exits NOVA. Reloading this page clears the simulator’s saved functions and history.</p>
+</details></section>
+<div class="device" aria-label="Calculator"><div class="brand">NOVA <span id="ends" hidden role="group" aria-label="Scroll results"><button id="toStart" title="2nd then left" aria-keyshortcuts="Home">First</button><button id="toEnd" title="2nd then right" aria-keyshortcuts="End">Last</button></span><span id="lcdInfo">96 × 64 &nbsp; / &nbsp; Z80</span></div><div class="screenFrame"><canvas id="lcd" width="480" height="320" aria-label="LCD"></canvas>
+<div id="echo" hidden aria-hidden="true"><div>Editing <span id="echoCount"></span></div><code id="echoText"><span id="before"></span><mark id="sel"></mark><span id="after"></span></code>
+<div class="echoBottom">DEL Backspace<span>ENTER Run</span></div></div></div>
+<div id="keys"></div></div>
+</main><footer><span>NovaCAS 9.5 Beta · Z80 simulator</span><span><a href="https://github.com/ricolalemon/NovaCAS">GitHub</a></span><span>CPU · z80-emulator / MIT</span></footer>
+<dialog id="commands" aria-labelledby="guideTitle">
+<div class="topline"><h2 id="guideTitle">Commands</h2><button id="closeCommands" aria-label="Close commands">×</button></div>
+<div id="commandBody">
+<div class="finder"><input type="search" id="findCommand" autocomplete="off" placeholder="Find integrals, matrices, GB…" aria-label="Search commands" autofocus>
+<div id="commandList" role="group" aria-label="Commands"></div></div>
+<div id="options"><div class="topline"><h3 id="itemName"></h3><button id="resetExample">Reset</button></div>
+<div id="keyRoute"></div>
+<p id="explain"></p>
+<form id="builder">
+<div id="fields"></div>
+<button type="button" id="fromEdit">Use current input</button>
+<div id="sampleBox"><label for="sample">Expression</label><output id="sample"></output></div>
+<p role="alert" id="validation"></p>
+<div id="execute"><button type="button" id="insertSample">Insert</button><button id="runCommand" type="submit">Run ↵</button></div>
+</form>
+</div></div></dialog>
+<dialog id="keyGuide" aria-labelledby="lessonTitle" aria-describedby="lessonNotice">
+<div class="topline"><h2 id="lessonTitle">Key guide</h2><button id="closeKeys" aria-label="Close guide">×</button></div>
+<div class="lesson">
+<div class="topline"><code id="lessonFormula"></code><select id="lessonAction" aria-label="Operation">
+<option value="enter">ENTER · Analyze</option><option value="deep">WINDOW · Expand / matrix</option>
+<option value="stat">STAT · Limits / series</option><option value="trace">TRACE · Numerical</option>
+<option value="scan">GRAPH · Analyze</option></select></div>
+<p id="lessonNotice">Follow the keys in order from the NOVA editor.</p>
+<div class="lessonVisual">
+<div class="lessonDevice"><div class="brand">NOVA 9<span id="lessonFrame">After key · simulation</span></div>
+<canvas id="lessonLCD" width="96" height="64" role="img" aria-label="Screen"></canvas></div>
+<div id="lessonText" aria-live="polite" aria-atomic="true">
+<div id="lessonCaption"></div><div id="lessonCaps"></div>
+<p id="lessonHint"></p><p id="lessonFollowing"></p>
+<div id="lessonScroll" hidden role="group" aria-label="Scroll results">
+<span id="lessonLines"></span>
+<button id="lessonFirst" aria-label="First" title="2nd left">⇤</button>
+<button id="lessonLineUp" aria-label="Line up" title="Scroll up">↑</button>
+<button id="lessonLineDown" aria-label="Line down" title="Scroll down">↓</button>
+<button id="lessonPageUp" aria-label="Page up" title="Previous page">←</button>
+<button id="lessonPageDown" aria-label="Page down" title="Next page">→</button>
+<button id="lessonLast" aria-label="Last" title="2nd right">⇥</button>
+</div>
+</div></div>
+<div class="lessonControls">
+<button id="lessonPrev">Back</button>
+<input type="range" id="lessonRange" min="1" max="2" value="1" aria-label="Move through keys">
+<button id="lessonNext" autofocus>Next</button>
+</div>
+<div class="lessonFine"><button id="lessonAlternate" hidden></button><span class="desktopKeys">← → Step   Home Start   End Result</span></div>
+<details id="lessonPath"><summary>All keys</summary><div id="lessonList" role="group" aria-label="Jump to a key"></div></details>
+<div class="lessonFine lessonBottom"><span>Close to return to your calculation.</span></div>
+</div></dialog>
+<script>__SCRIPT__</script></body></html>

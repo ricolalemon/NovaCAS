@@ -1,0 +1,610 @@
+{
+  "OS": "2.53",
+  "screen": "96x64",
+  "model": "TI-84 Plus",
+  "program": "NovaCAS 8.0",
+  "version": {
+    "NVPLUS.8xv": "c0f49b42f1ac48e23f0f4f738f6d76ae5bbd6c7be1e09b4e204153f2cf9cdb7f",
+    "NVPRO.8xv": "66a8a6448e364736df4c649895ab524b40ccc8e2fd4120e6746128356d1137a0",
+    "NVINTS.8xv": "cfab252ce6585a3125f4f865d7a0fd969cb6558aa884b13f43049f55f48690e9",
+    "NVROOTS.8xv": "bcb7ee847857f5f8b30baa2bf513f141084754abf906106055426a29a87cbb5b",
+    "NVTOOLS.8xv": "f26ab344d7ccd05dbc3a15a926c068a5536f79ca2000ebd14728625675e61273",
+    "NVPOLY.8xv": "d5988c2c0df602f96347ca575b7a319cf692d1915e8719b7a1f5ad806a6242d6",
+    "NVREAL.8xv": "8318c4cee8da22b51519dd41b5c936c81c72d4189431bc5d306c5729ba112d88",
+    "NVOPS.8xv": "6c246427f4cd367e00e47dd82a40aa6d7e26e6ceeea29224b07e020423170e14",
+    "NVCALC.8xv": "18f96d4f874fa7fffd56e7b26886a1dc995ccac333c4e615d848d51d2f9e19bf",
+    "NVMATH.8xv": "32b4779a809547874e1e584bdb28a16ec6e28373a5d31cc704e2342f49802411",
+    "NOVACAS.8xp": "20fc361029eb62abb25f733e745d415db0f791bbf526469323d64f951f2b88db",
+    "NVPOWER.8xp": "bfc085e933cfe47bc0f239dfb577bf94170e2ec35e58d0d011db3b77a9f3feb3"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "name": "00-start",
+      "key": null,
+      "sha256": "b997a33dcff4d6dd0db2bbb409135675efa58f841b0ea8e53401209f6184e445",
+      "input": "(X-1)(X+2)"
+    },
+    {
+      "index": 1,
+      "name": "01-help",
+      "key": "zoom",
+      "sha256": "fcc66f26df30439da15f113cf514cf9fa49c0e4eb0056d119595aabca4a7c0e2",
+      "input": "(X-1)(X+2)"
+    },
+    {
+      "index": 2,
+      "name": "02-calculus",
+      "key": "right",
+      "sha256": "c7e4aa337a75091dae96e1bb2268829bc954f26c60c9654a7608a2ff505bd894",
+      "input": "(X-1)(X+2)"
+    },
+    {
+      "index": 3,
+      "name": "03-intInput",
+      "key": "1",
+      "sha256": "a413928d42ed5639966e49907b9aa29a67b1cad7be86ddb6ceb610241920a2e9",
+      "input": "X^2*EXP(X)*COS(X)"
+    },
+    {
+      "index": 4,
+      "name": "04-int",
+      "key": "enter",
+      "sha256": "8f9d73fd253bfa689fa1165baa51d3a303d5c2fb4a8baf0029f8bf3c18544a19",
+      "input": "X^2*EXP(X)*COS(X)"
+    },
+    {
+      "index": 5,
+      "name": "05-bvpZoom",
+      "key": "zoom",
+      "sha256": "fcc66f26df30439da15f113cf514cf9fa49c0e4eb0056d119595aabca4a7c0e2",
+      "input": "X^2*EXP(X)*COS(X)"
+    },
+    {
+      "index": 6,
+      "name": "06-bvpList",
+      "key": "right",
+      "sha256": "c7e4aa337a75091dae96e1bb2268829bc954f26c60c9654a7608a2ff505bd894",
+      "input": "X^2*EXP(X)*COS(X)"
+    },
+    {
+      "index": 7,
+      "name": "07-bvpInput",
+      "key": "9",
+      "sha256": "f1ec18f536eaedb840ce739d51f8cdf730011d527bd3f2ef3a6d44eeb4bd1d78",
+      "input": ":1:0:1:0::1:2:3:4"
+    },
+    {
+      "index": 8,
+      "name": "08-bvp",
+      "key": "enter",
+      "sha256": "5f1eaca0a70460b499ed7019d44f04b4b513b5691256d8ef2e6bb8e6dcfc8932",
+      "input": ":1:0:1:0::1:2:3:4"
+    },
+    {
+      "index": 9,
+      "name": "09-basisZoom",
+      "key": "zoom",
+      "sha256": "fcc66f26df30439da15f113cf514cf9fa49c0e4eb0056d119595aabca4a7c0e2",
+      "input": ":1:0:1:0::1:2:3:4"
+    },
+    {
+      "index": 10,
+      "name": "10-basisList",
+      "key": "left",
+      "sha256": "a85d8bd7678f91e10130d9439ed916bdf72e0b3376b8315a2d2f6360791ce73b",
+      "input": ":1:0:1:0::1:2:3:4"
+    },
+    {
+      "index": 11,
+      "name": "11-basisInput",
+      "key": "9",
+      "sha256": "92b18d5f6e3ee8f42c489fcb269714dd59845bb5f4e445a9b2d033f7d769e1fe",
+      "input": "GB(X*Y-1:Y^2-X)"
+    },
+    {
+      "index": 12,
+      "name": "12-basis",
+      "key": "enter",
+      "sha256": "fc702ac6d64161582919e35b3664ed2fa88265fbbb90281628f64eba57426525",
+      "input": "GB(X*Y-1:Y^2-X)"
+    },
+    {
+      "index": 13,
+      "name": "13-eigenZoom",
+      "key": "zoom",
+      "sha256": "fcc66f26df30439da15f113cf514cf9fa49c0e4eb0056d119595aabca4a7c0e2",
+      "input": "GB(X*Y-1:Y^2-X)"
+    },
+    {
+      "index": 14,
+      "name": "14-eigenList",
+      "key": "left",
+      "sha256": "a85d8bd7678f91e10130d9439ed916bdf72e0b3376b8315a2d2f6360791ce73b",
+      "input": "GB(X*Y-1:Y^2-X)"
+    },
+    {
+      "index": 15,
+      "name": "15-eigenInput",
+      "key": "6",
+      "sha256": "b2b2ecd1cbc5474df07ca4737753faf735ee6e0a870285e994835c25be23b48d",
+      "input": "2:1:1:2"
+    },
+    {
+      "index": 16,
+      "name": "16-eigen",
+      "key": "window",
+      "sha256": "b47b06e2fe94c1465c8d98319e6f51b8a1e331c43bbe65872346ee8134315171",
+      "input": "2:1:1:2"
+    },
+    {
+      "index": 17,
+      "name": "17-sumZoom",
+      "key": "zoom",
+      "sha256": "fcc66f26df30439da15f113cf514cf9fa49c0e4eb0056d119595aabca4a7c0e2",
+      "input": "2:1:1:2"
+    },
+    {
+      "index": 18,
+      "name": "18-sumList",
+      "key": "left",
+      "sha256": "a85d8bd7678f91e10130d9439ed916bdf72e0b3376b8315a2d2f6360791ce73b",
+      "input": "2:1:1:2"
+    },
+    {
+      "index": 19,
+      "name": "19-sumInput",
+      "key": "7",
+      "sha256": "cb556a4315cd1360f18cb98e7db84256ed03693b3f025b53073ec73b82a3c89e",
+      "input": "SUM(1/X^2:1:INF)"
+    },
+    {
+      "index": 20,
+      "name": "20-sum",
+      "key": "enter",
+      "sha256": "1024467c0d89db3280478c3dca5b251327435f48a16dc426d71e068cf4212141",
+      "input": "SUM(1/X^2:1:INF)"
+    },
+    {
+      "index": 21,
+      "name": "21-signZoom",
+      "key": "zoom",
+      "sha256": "fcc66f26df30439da15f113cf514cf9fa49c0e4eb0056d119595aabca4a7c0e2",
+      "input": "SUM(1/X^2:1:INF)"
+    },
+    {
+      "index": 22,
+      "name": "22-signList",
+      "key": "left",
+      "sha256": "a85d8bd7678f91e10130d9439ed916bdf72e0b3376b8315a2d2f6360791ce73b",
+      "input": "SUM(1/X^2:1:INF)"
+    },
+    {
+      "index": 23,
+      "name": "23-signInput",
+      "key": "3",
+      "sha256": "a0b272543db4a169b114a45ba8864e58b199f97864c7205e4c9a80f44b27a639",
+      "input": "GT((X-2)/(X+1):0)"
+    },
+    {
+      "index": 24,
+      "name": "24-sign",
+      "key": "enter",
+      "sha256": "bec64f047da6179f0eff4c31c215ee14b532ed9274a1e6639d70ecb3d48f07d5",
+      "input": "GT((X-2)/(X+1):0)"
+    },
+    {
+      "index": 25,
+      "name": "25-quadZoom",
+      "key": "zoom",
+      "sha256": "fcc66f26df30439da15f113cf514cf9fa49c0e4eb0056d119595aabca4a7c0e2",
+      "input": "GT((X-2)/(X+1):0)"
+    },
+    {
+      "index": 26,
+      "name": "26-quadList",
+      "key": "right",
+      "sha256": "c7e4aa337a75091dae96e1bb2268829bc954f26c60c9654a7608a2ff505bd894",
+      "input": "GT((X-2)/(X+1):0)"
+    },
+    {
+      "index": 27,
+      "name": "27-quadInput",
+      "key": "6",
+      "sha256": "9592c9cc4004f69e453e1514eebfb9cb60bedcf4b401b1eb99909de02fe050cb",
+      "input": "::X^X:0:1"
+    },
+    {
+      "index": 28,
+      "name": "28-quad",
+      "key": "trace",
+      "sha256": "a92cca93555e47eaa816bc31f38badfe883a9dae3fe2685b41b3e51a8f5c90df",
+      "input": "::X^X:0:1"
+    },
+    {
+      "index": 29,
+      "name": "29-definiteZoom",
+      "key": "zoom",
+      "sha256": "fcc66f26df30439da15f113cf514cf9fa49c0e4eb0056d119595aabca4a7c0e2",
+      "input": "::X^X:0:1"
+    },
+    {
+      "index": 30,
+      "name": "30-definiteList",
+      "key": "right",
+      "sha256": "c7e4aa337a75091dae96e1bb2268829bc954f26c60c9654a7608a2ff505bd894",
+      "input": "::X^X:0:1"
+    },
+    {
+      "index": 31,
+      "name": "31-definiteInput",
+      "key": "2",
+      "sha256": "fbfca8d099c0e28bd0ff1bf2465a82e97a16bb76832bd3c5a90c36dbbbb0a6a0",
+      "input": "::X^3+2X:0:2"
+    },
+    {
+      "index": 32,
+      "name": "32-definite",
+      "key": "enter",
+      "sha256": "315f0d49450be9edca3f763409fdd91793a4ac81f4f8e0c2baefdce250490137",
+      "input": "::X^3+2X:0:2"
+    },
+    {
+      "index": 33,
+      "name": "33-empty",
+      "key": "clear",
+      "sha256": "175beeb5ff9c73b48724e79b973ab26d4839b01acbfcfc0855e5e8bc526c5824",
+      "input": ""
+    },
+    {
+      "index": 34,
+      "name": "34-group",
+      "key": "sin",
+      "sha256": "91acc025f5cb0af93445e802354efbf4b73b4390263dfe33d81eca67609b2a40",
+      "input": "SIN("
+    },
+    {
+      "index": 35,
+      "name": "35-groupX",
+      "key": "X",
+      "sha256": "7d79679498b4fd14cb83693ef4418c6d1ecaa5b3f671b67c310619bce6477b7a",
+      "input": "SIN(X"
+    },
+    {
+      "index": 36,
+      "name": "36-groupX2",
+      "key": "2",
+      "sha256": "36e7aaae6325a84cbbb448e2718cdb82335f855b46a385d15b1a242af24845a9",
+      "input": "SIN(X2"
+    },
+    {
+      "index": 37,
+      "name": "37-back",
+      "key": "del",
+      "sha256": "7d79679498b4fd14cb83693ef4418c6d1ecaa5b3f671b67c310619bce6477b7a",
+      "input": "SIN(X"
+    },
+    {
+      "index": 38,
+      "name": "38-close",
+      "key": "enter",
+      "sha256": "6501a2d3d32c1b5fedc8c12e18d8ef47a24e1a7729ffeb44bcfea5ddaf0dcbf7",
+      "input": "SIN(X)"
+    },
+    {
+      "index": 39,
+      "name": "39-previous",
+      "key": "entry",
+      "sha256": "7d79679498b4fd14cb83693ef4418c6d1ecaa5b3f671b67c310619bce6477b7a",
+      "input": "SIN(X"
+    },
+    {
+      "index": 40,
+      "name": "40-closed",
+      "key": ")",
+      "sha256": "2ded40d3fa2f2dfc94ca26d453f39dcc6ef16652dfc3c761fab724f812a1f923",
+      "input": "SIN(X)"
+    },
+    {
+      "index": 41,
+      "name": "41-sine",
+      "key": "enter",
+      "sha256": "6501a2d3d32c1b5fedc8c12e18d8ef47a24e1a7729ffeb44bcfea5ddaf0dcbf7",
+      "input": "SIN(X)"
+    },
+    {
+      "index": 42,
+      "name": "42-again",
+      "key": "clear",
+      "sha256": "175beeb5ff9c73b48724e79b973ab26d4839b01acbfcfc0855e5e8bc526c5824",
+      "input": ""
+    },
+    {
+      "index": 43,
+      "name": "43-catalog",
+      "key": "catalog",
+      "sha256": "12565db1190ae6d16bfbf6085b715353e5cc90df2099974f307cb280ae48ac57",
+      "input": ""
+    },
+    {
+      "index": 44,
+      "name": "44-commands",
+      "key": "left",
+      "sha256": "b69fad49ff33f63fdba55d2c91a8d914beedfaf7879051fdef4ca109d37c16ed",
+      "input": ""
+    },
+    {
+      "index": 45,
+      "name": "45-logic",
+      "key": "left",
+      "sha256": "17ccd57b1ab07dc132390ee7326b9687b90c41daf5a2e9bdba0b4b06bc787f9a",
+      "input": ""
+    },
+    {
+      "index": 46,
+      "name": "46-eq",
+      "key": "8",
+      "sha256": "1fee0cde76401555f08edf6458fcc46446bb09f2ee5ecbdb6be12a5c0205f022",
+      "input": "EQ("
+    },
+    {
+      "index": 47,
+      "name": "47-functions",
+      "key": "catalog",
+      "sha256": "12565db1190ae6d16bfbf6085b715353e5cc90df2099974f307cb280ae48ac57",
+      "input": "EQ("
+    },
+    {
+      "index": 48,
+      "name": "48-abs",
+      "key": "4",
+      "sha256": "5832aaf4d9ac00eeb644da64b11aa996041cfabc1c29408cdca01ff3c7ba6221",
+      "input": "EQ(ABS("
+    },
+    {
+      "index": 49,
+      "name": "49-abs0",
+      "key": "2",
+      "sha256": "610747ba17f2bc2b4444ab04f2892316633ff22b55cb05e96a294e780274dd6b",
+      "input": "EQ(ABS(2"
+    },
+    {
+      "index": 50,
+      "name": "50-abs1",
+      "key": "X",
+      "sha256": "2a9650911ea5ff85ea517c62b8fbf10c5a29a0f488dba8bd898e863c3e3413d1",
+      "input": "EQ(ABS(2X"
+    },
+    {
+      "index": 51,
+      "name": "51-abs2",
+      "key": "+",
+      "sha256": "e455911d647d8bad7215e9893f97af851cb81d7497736b4ddb5c9d958e4916a1",
+      "input": "EQ(ABS(2X+"
+    },
+    {
+      "index": 52,
+      "name": "52-abs3",
+      "key": "1",
+      "sha256": "e507f5e87a9c5ffd937e6316088a053845341d1a1c44a622e90e42a52cf84941",
+      "input": "EQ(ABS(2X+1"
+    },
+    {
+      "index": 53,
+      "name": "53-abs4",
+      "key": ")",
+      "sha256": "003f778620d955860b167a8de88f447179b30859b27655e827258c74758b564b",
+      "input": "EQ(ABS(2X+1)"
+    },
+    {
+      "index": 54,
+      "name": "54-abs5",
+      "key": ":",
+      "sha256": "1a026050d6c24c4899f7c23c4b5a72fa3315ad05e6538a4d70ea05020176b722",
+      "input": "EQ(ABS(2X+1):"
+    },
+    {
+      "index": 55,
+      "name": "55-abs6",
+      "key": "3",
+      "sha256": "8b4607e35e97295bad75d0cecdb988666c413a8e9752566c26f7cab0c1ba5da6",
+      "input": "EQ(ABS(2X+1):3"
+    },
+    {
+      "index": 56,
+      "name": "56-absRoots",
+      "key": "enter",
+      "sha256": "52d35c6afe00a6d5d4179ab1fa7ab8b776eb0e9607d3eade3b0217e960cd729b",
+      "input": "EQ(ABS(2X+1):3)"
+    },
+    {
+      "index": 57,
+      "name": "57-complexZoom",
+      "key": "zoom",
+      "sha256": "fcc66f26df30439da15f113cf514cf9fa49c0e4eb0056d119595aabca4a7c0e2",
+      "input": "EQ(ABS(2X+1):3)"
+    },
+    {
+      "index": 58,
+      "name": "58-complexList",
+      "key": "left",
+      "sha256": "a85d8bd7678f91e10130d9439ed916bdf72e0b3376b8315a2d2f6360791ce73b",
+      "input": "EQ(ABS(2X+1):3)"
+    },
+    {
+      "index": 59,
+      "name": "59-complexInput",
+      "key": "2",
+      "sha256": "8b14a08f3d7d4f49a0227e337a51831883bc254475a34bd236c81fcd3d0a8481",
+      "input": "ROOTS(X^5-X-1)"
+    },
+    {
+      "index": 60,
+      "name": "60-complex",
+      "key": "enter",
+      "sha256": "5a4d2a6ba731f839d2e9051aeb0439e0f022c68e8f9a047aa422d2387591c246",
+      "input": "ROOTS(X^5-X-1)"
+    },
+    {
+      "index": 61,
+      "name": "61-derivativeZoom",
+      "key": "zoom",
+      "sha256": "fcc66f26df30439da15f113cf514cf9fa49c0e4eb0056d119595aabca4a7c0e2",
+      "input": "ROOTS(X^5-X-1)"
+    },
+    {
+      "index": 62,
+      "name": "62-derivativeList",
+      "key": "right",
+      "sha256": "c7e4aa337a75091dae96e1bb2268829bc954f26c60c9654a7608a2ff505bd894",
+      "input": "ROOTS(X^5-X-1)"
+    },
+    {
+      "index": 63,
+      "name": "63-derivativeInput",
+      "key": "4",
+      "sha256": "890182be3b80019743bdb239844dcb76597db3240d7ffeb29be481dd8a6d9d99",
+      "input": "DIFF(X^4:2:1)"
+    },
+    {
+      "index": 64,
+      "name": "64-derivative",
+      "key": "enter",
+      "sha256": "5e8b5f73ffc8fe617731678c5743b4eccacac63818aa342cbc174876550dddb3",
+      "input": "DIFF(X^4:2:1)"
+    },
+    {
+      "index": 65,
+      "name": "65-edit",
+      "key": "enter",
+      "sha256": "9e67cd2d8ede1eb72ae430b46985c070ea52c7437faf0f886b81596fe96926f0",
+      "input": "DIFF(X^4:2:1)"
+    },
+    {
+      "index": 66,
+      "name": "66-longZoom",
+      "key": "zoom",
+      "sha256": "fcc66f26df30439da15f113cf514cf9fa49c0e4eb0056d119595aabca4a7c0e2",
+      "input": "DIFF(X^4:2:1)"
+    },
+    {
+      "index": 67,
+      "name": "67-longList",
+      "key": "right",
+      "sha256": "c7e4aa337a75091dae96e1bb2268829bc954f26c60c9654a7608a2ff505bd894",
+      "input": "DIFF(X^4:2:1)"
+    },
+    {
+      "index": 68,
+      "name": "68-longInput",
+      "key": "1",
+      "sha256": "a413928d42ed5639966e49907b9aa29a67b1cad7be86ddb6ceb610241920a2e9",
+      "input": "X^2*EXP(X)*COS(X)"
+    },
+    {
+      "index": 69,
+      "name": "69-firstChar",
+      "key": "up",
+      "sha256": "72e3defce4340d81fcc04ab176f656e5d56db0803e0ee4c059ab8b6041510348",
+      "input": "X^2*EXP(X)*COS(X)"
+    },
+    {
+      "index": 70,
+      "name": "70-afterX",
+      "key": "right",
+      "sha256": "5c39391ebefef39d4aeca5fa1accb918cb9660df4fffcb1e07dc06bae3d4ed91",
+      "input": "X^2*EXP(X)*COS(X)"
+    },
+    {
+      "index": 71,
+      "name": "71-afterPower",
+      "key": "right",
+      "sha256": "9246313b9939426550f5d6f5a04f180e4bca7d24e8c02689d06742a81c933781",
+      "input": "X^2*EXP(X)*COS(X)"
+    },
+    {
+      "index": 72,
+      "name": "72-after2",
+      "key": "right",
+      "sha256": "a231b49bedbe414707c00b1758f101875b29e91c3f7618e79889c6c7dc2a44dd",
+      "input": "X^2*EXP(X)*COS(X)"
+    },
+    {
+      "index": 73,
+      "name": "73-remove2",
+      "key": "del",
+      "sha256": "6bce2bd997681acecafe893b1b8b25ac56a05a257571a6a37853060f5aef5baa",
+      "input": "X^*EXP(X)*COS(X)"
+    },
+    {
+      "index": 74,
+      "name": "74-replace8",
+      "key": "8",
+      "sha256": "4aea00008a555d7e758ad0159d5d162fb04c6512f70f583777196a4ebe7ed54a",
+      "input": "X^8*EXP(X)*COS(X)"
+    },
+    {
+      "index": 75,
+      "name": "75-long",
+      "key": "enter",
+      "sha256": "88bf44c315afe1b81763720386057c21d36c3fce2d739458b25ed47cde7de5df",
+      "input": "X^8*EXP(X)*COS(X)"
+    },
+    {
+      "index": 76,
+      "name": "76-lineDown",
+      "key": "down",
+      "sha256": "6412d48c80fe9bfaac5a8b3d917776e4d144c49fa973ae229eca6cf2f8cf0ecd",
+      "input": "X^8*EXP(X)*COS(X)"
+    },
+    {
+      "index": 77,
+      "name": "77-lineUp",
+      "key": "up",
+      "sha256": "88bf44c315afe1b81763720386057c21d36c3fce2d739458b25ed47cde7de5df",
+      "input": "X^8*EXP(X)*COS(X)"
+    },
+    {
+      "index": 78,
+      "name": "78-pageDown",
+      "key": "right",
+      "sha256": "92605eb83ccf2fa3dccdb86c657ed1db19032055f8e4b40cae624fac5be46d53",
+      "input": "X^8*EXP(X)*COS(X)"
+    },
+    {
+      "index": 79,
+      "name": "79-pageUp",
+      "key": "left",
+      "sha256": "88bf44c315afe1b81763720386057c21d36c3fce2d739458b25ed47cde7de5df",
+      "input": "X^8*EXP(X)*COS(X)"
+    },
+    {
+      "index": 80,
+      "name": "80-longEdit",
+      "key": "enter",
+      "sha256": "c24cf26bf5cad4783d155a73dab2acfa5ebe477b3723e1f89fb0b99f9cfd07fb",
+      "input": "X^8*EXP(X)*COS(X)"
+    },
+    {
+      "index": 81,
+      "name": "81-startAgain",
+      "key": null,
+      "sha256": "b997a33dcff4d6dd0db2bbb409135675efa58f841b0ea8e53401209f6184e445",
+      "input": "(X-1)(X+2)"
+    },
+    {
+      "index": 82,
+      "name": "82-firstResult",
+      "key": "enter",
+      "sha256": "3201efc8bc1a623b8e640d2d4833c92ceab6ea651cfe01b43ab545be72e7d84c",
+      "input": "(X-1)(X+2)"
+    },
+    {
+      "index": 83,
+      "name": "83-firstEdit",
+      "key": "enter",
+      "sha256": "ef6903186fd8b81592573e30ac2ecf368d7091bb856fc6e1ff3e85ba631069ee",
+      "input": "(X-1)(X+2)"
+    }
+  ]
+}

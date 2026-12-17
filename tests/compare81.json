@@ -1,0 +1,118 @@
+{
+  "compositions": {
+    "8.0": {
+      "count": 320,
+      "answers": {
+        "finite": 250,
+        "local": 22,
+        "rootsum": 4,
+        "unresolved": 44
+      },
+      "median": 7184973.0,
+      "p95": 14146572,
+      "maximum": 35546018
+    },
+    "8.1": {
+      "count": 320,
+      "answers": {
+        "finite": 316,
+        "rootsum": 4
+      },
+      "median": 7368519.5,
+      "p95": 8737571,
+      "maximum": 14146572
+    }
+  },
+  "polynomials": {
+    "8.0": {
+      "count": 420,
+      "answers": {
+        "finite": 18,
+        "local": 49,
+        "unresolved": 353
+      },
+      "median": 13101826.0,
+      "p95": 14296861,
+      "maximum": 15413173
+    },
+    "8.1": {
+      "count": 420,
+      "answers": {
+        "finite": 420
+      },
+      "median": 7814441.5,
+      "p95": 8432859,
+      "maximum": 8633658
+    }
+  },
+  "quotients": {
+    "8.0": {
+      "count": 350,
+      "answers": {
+        "local": 19,
+        "unresolved": 331
+      },
+      "median": 18510884.5,
+      "p95": 21256129,
+      "maximum": 22509968
+    },
+    "8.1": {
+      "count": 350,
+      "answers": {
+        "finite": 350
+      },
+      "median": 10265772.0,
+      "p95": 11413935,
+      "maximum": 11922871
+    }
+  },
+  "perturbations": {
+    "8.0": {
+      "count": 60,
+      "answers": {
+        "local": 9,
+        "unresolved": 51
+      },
+      "median": 13096910.5,
+      "p95": 14655173,
+      "maximum": 17010051
+    },
+    "8.1": {
+      "count": 60,
+      "answers": {
+        "finite": 3,
+        "local": 9,
+        "unresolved": 48
+      },
+      "median": 14647184.5,
+      "p95": 15726970,
+      "maximum": 17660516
+    }
+  },
+  "unique": {
+    "8.0": {
+      "count": 1118,
+      "answers": {
+        "finite": 262,
+        "local": 94,
+        "rootsum": 4,
+        "unresolved": 758
+      },
+      "median": 13319019.5,
+      "p95": 20286446,
+      "maximum": 35546018
+    },
+    "8.1": {
+      "count": 1118,
+      "answers": {
+        "finite": 1057,
+        "local": 9,
+        "rootsum": 4,
+        "unresolved": 48
+      },
+      "median": 7897918.0,
+      "p95": 13732332,
+      "maximum": 17660516
+    }
+  }
+}

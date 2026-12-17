@@ -1,0 +1,12 @@
+NovaCAS 9.5 Beta | Offline simulator
+
+Extract the ZIP and open NovaCAS.html in your browser. The simulator runs locally.
+
+Try AT((-8)^X:X:2/3) and press Enter. The result should be 4.
+Choose Commands to explore the argument fields, or Key guide to follow each
+button press on a TI-84 Plus. Press Esc to stop a calculation.
+
+The simulator stores functions and history in the current page. Reloading clears them.
+Copy any definitions you want to keep before closing the tab.
+
+https://github.com/ricolalemon/NovaCAS

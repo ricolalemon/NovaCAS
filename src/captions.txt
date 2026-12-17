@@ -1,0 +1,17 @@
+titleResult|  APPS VIEW
+titleTree|  APPS VIEW
+titleProbe|  PROBE
+barResults| <> PROBE  ENTER EDIT
+barExtra|2ND (-) COPY  ENTER EDIT
+barScroll| UP/DN  <> PAGE
+barOtherScroll| UP/DN SCROLL
+barProbe| <> PROBE  GRAPH BACK
+barTrig| RAD  K INT  ENTER EDIT
+titleDetails|  DEEP
+titleSides|  LIMIT
+barPages| <> PAGE   ENTER EDIT
+barSides| <> POINT   ENTER EDIT
+titleSeries| LIM + TAYLOR
+barSeries| <> POINT   GRAPH BACK
+titlePoint|  ODE DATA
+barPoint| ENTER EDIT   MODE EXIT

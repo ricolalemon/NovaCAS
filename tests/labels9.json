@@ -1,0 +1,92 @@
+[
+ [
+  1,
+  true,
+  " @ NOVA 8   ZOOM HELP",
+  " @ NOVA 9  APPS CAS"
+ ],
+ [
+  1,
+  true,
+  " @ NOVA 8   SCAN",
+  " @ NOVA 9   APPS VIEW"
+ ],
+ [
+  1,
+  true,
+  " @ NOVA 8  WINDOW DEEP",
+  " @ NOVA 9   APPS VIEW"
+ ],
+ [
+  1,
+  true,
+  " @ NOVA 8   ODE DATA",
+  " @ NOVA 9   ODE DATA"
+ ],
+ [
+  1,
+  true,
+  " @ NOVA 8   DEEP",
+  " @ NOVA 9   DEEP"
+ ],
+ [
+  1,
+  true,
+  " @ NOVA 8   PROBE",
+  " @ NOVA 9   PROBE"
+ ],
+ [
+  1,
+  true,
+  " @ NOVA 8   KEYS",
+  " @ NOVA 9   KEYS"
+ ],
+ [
+  1,
+  true,
+  " @ NOVA 8  LIM + TAYLOR",
+  " @ NOVA 9  LIM + TAYLOR"
+ ],
+ [
+  1,
+  true,
+  " @ NOVA 8   LIMIT",
+  " @ NOVA 9   LIMIT"
+ ],
+ [
+  1,
+  true,
+  " @ NOVA 8   WORKING...",
+  " @ NOVA 9   WORKING..."
+ ],
+ [
+  36,
+  false,
+  "2ND 0 MENU   Y= DEMO",
+  "2ND 0 MENU Y= DEMO"
+ ],
+ [
+  36,
+  false,
+  "2ND 0 MENU    <> MOVE",
+  "2ND 0 MENU <> MOVE"
+ ],
+ [
+  36,
+  false,
+  "2ND ENTER LAST   <> MOVE",
+  "2ND ENTER LAST <> MOVE"
+ ],
+ [
+  39,
+  false,
+  "APPS EX    Y= DEMOS",
+  "APPS CAS   Y= DEMOS"
+ ],
+ [
+  45,
+  false,
+  "DEL BACK   CLEAR RESET",
+  "DEL BACK  ZOOM HELP"
+ ]
+]

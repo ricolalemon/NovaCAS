@@ -1,0 +1,178 @@
+# Search for a common generator g in a*g^2+b*g=v. The generator
+# can be a monomial, a function of a nonlinear argument or a scaled
+# exponential. Solve for g first, then invert each child independently.
+def generator(u,v,depth):
+    t=u
+    while t:
+        term=head(t,'+')
+        t=rest(t,'+',0)
+        c=independent(term)
+        g=divi(term,c)
+        k=kind(g)
+        if k=='^' and right(g)==HALF:
+            z=expand(sub(v,sub(u,term)))
+            if degree(z)<=1 and degree(left(g))<=2:
+                restrict(c,SNZ)
+                z=divi(z,c)
+                if signs(z)==SNEG:
+                    return roots(0,0,0)
+                restrict(z,SGE)
+                return polysolve(expand(sub(left(g),sq(z))))
+        if k=='*' or not uses(g):
+            continue
+        h=sq(g)
+        if k==KEXP:
+            h=unary(KEXP,distribute(2,left(g)))
+        elif k=='^' and not uses(left(g)):
+            h=power(left(g),distribute(2,right(g)))
+        r=matching(u,g,h,v)
+        if r!=NIL:
+            n=M[M_SOLUTIONS]
+            a=M[M_S1]
+            b=M[M_S2]
+            M[M_SOLUTIONS]=NIL
+            if not n:
+                return roots(0,0,0)
+            if n==1:
+                return invert(g,a,depth+1)
+            if n==2:
+                return choices(g,a,g,b,depth)
+            return NIL
+    if not v:
+        f=factorout(u)
+        if kind(f)=='*' and kind(divi(f,independent(f)))=='*':
+            return invert(f,0,depth+1)
+    return phaseform(u,v,depth)
+
+def phaseform(u,v,depth):
+    p=left(u)
+    q=right(u)
+    a=independent(p)
+    b=independent(q)
+    f=divi(p,a)
+    g=divi(q,b)
+    if kind(f)==KCOS and kind(g)==KSIN:
+        return shiftsin(g,f,b,a,v,depth)
+    if kind(f)==KSIN and kind(g)==KCOS:
+        return shiftsin(f,g,a,b,v,depth)
+    return NIL
+
+# For equal phase sin and cos, divide by the sine coefficient
+# before shifting. atan(b/a) then has positive cosine for either
+# sign of a so the amplitude a*sqrt(1+(b/a)^2) keeps its sign.
+def shiftsin(f,g,a,b,v,d):
+    if left(f)!=left(g):
+        return NIL
+    restrict(a,SNZ)
+    t=divi(b,a)
+    r=power(add(1,sq(t)),HALF)
+    y=add(left(f),unary(KATAN,t))
+    return periodic(KSIN,y,divi(v,mul(a,r)),d)
+
+def matching(u,g,h,v):
+    a=0
+    b=0
+    while u:
+        t=head(u,'+')
+        u=rest(u,'+',0)
+        w=independent(t)
+        z=divi(t,w)
+        if z==g:
+            b=add(b,w)
+        elif z==h or z==sq(g):
+            a=add(a,w)
+        else:
+            return NIL
+    if not a or not b:
+        return NIL
+    x=M[M_VAR]
+    return polysolve(expand(sub(add(mul(a,sq(x)),mul(b,x)),v)))
+
+# Real inverse trees. Each child inherits the same outer conditions.
+# Newly introduced conditions are kept with that child's roots only.
+# Merge only identical guarded candidates. Never show a partial union
+# if even one of the children cannot be solved.
+def choices(a,b,c,d,depth):
+    if a==c:
+        if b==d:
+            return invert(a,b,depth+1)
+        if degree(a)==1:
+            return preimages(a,b,d,2)
+    r=takecase(c,d,depth,0)
+    if r!=NIL:
+        r=takecase(a,b,depth,r)
+    if r==NIL:
+        M[M_SOLUTIONS]=NIL
+        return NIL
+    if not r:
+        return roots(0,0,0)
+    v=left(r)
+    t=right(r)
+    if not right(v):
+        if not t:
+            return roots(left(v),0,1)
+        if not right(t) and not right(left(t)):
+            return roots(left(v),left(left(t)),2)
+    return roots(r,0,4)
+
+def takecase(a,b,dep,tail):
+    start=M[M_DOMAIN]
+    prev=M[M_CASES]
+    M[M_CASES]=start
+    M[M_SOLUTIONS]=NIL
+    invert(a,b,dep+1)
+    if M[M_SOLUTIONS]==NIL:
+        wscan(sub(a,b),0)
+    n=M[M_SOLUTIONS]
+    if n==NIL or n==3:
+        tail=NIL
+    elif n==4:
+        r=M[M_S1]
+        while r:
+            w=left(r)
+            tail=appendcase(left(w),right(w),start,tail)
+            r=right(r)
+    elif n:
+        if n==2:
+            tail=appendcase(M[M_S2],0,start,tail)
+        tail=appendcase(M[M_S1],0,start,tail)
+    M[M_DOMAIN]=start
+    M[M_CASES]=prev
+    return tail
+
+def appendcase(z,guards,start,tail):
+    if not M[M_PERIOD] and not valid(z):
+        return tail
+    n=M[M_DOMAIN]
+    while n>start:
+        n=n-1
+        i=M_SIGNS+(n<<1)
+        cond=node(ARG,M[i],M[i+1])
+        guards=node(ARG,cond,guards)
+    w=node(ARG,z,guards)
+    r=tail
+    n=0
+    while r:
+        if left(r)==w:
+            return tail
+        n=n+1
+        if n>=8:
+            error("MORE THAN 8 ROOTS")
+        r=right(r)
+    return node(ARG,w,tail)
+
+def printset(r):
+    while r:
+        putc(left(M[M_UNKNOWN]))
+        putc('=')
+        w=left(r)
+        pretty(left(w),0,0)
+        nl()
+        h=right(w)
+        while h:
+            c=left(h)
+            M[M_TMP]=left(c)
+            M[M_TMP+1]=right(c)
+            conditions(M_TMP,1,0)
+            h=right(h)
+        r=right(r)

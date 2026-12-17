@@ -1,0 +1,1059 @@
+[
+  {
+    "i": 0,
+    "run": "D",
+    "label": "start",
+    "key": null,
+    "expr": "(X-1)(X+2)",
+    "result": [],
+    "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+  },
+  {
+    "i": 1,
+    "run": "D",
+    "label": "basic",
+    "key": "enter",
+    "expr": "(X-1)(X+2)",
+    "result": [
+      "Y=X^2+X-2",
+      "X=-2,1",
+      "D=2X+1",
+      "I=X^3/3+X^2/2-2X+C"
+    ],
+    "sha256": "126b429cbf0aad0b7e3e2ee4e6d30b9ef66fffbc29e69e8b74abd7256c06afff"
+  },
+  {
+    "i": 2,
+    "run": "D",
+    "label": "gaussin1",
+    "key": "clear",
+    "expr": "",
+    "result": [],
+    "sha256": "1b203a3eed61f9ea50852491748351b70874823f5b92f50fb8bf9b1cc4ff1e6c"
+  },
+  {
+    "i": 3,
+    "run": "D",
+    "label": "gaussin2",
+    "key": "apps",
+    "expr": "",
+    "result": [],
+    "sha256": "8afe56848bce2235f32c5376ba46a725882ce2dd8f3b1cca9e7b5c654a4dc9ef"
+  },
+  {
+    "i": 4,
+    "run": "D",
+    "label": "gaussin3",
+    "key": "2",
+    "expr": "INT(",
+    "result": [],
+    "sha256": "9901a258000d227ba5069d7e106049a00245066418af9b700ddf6b92387795f8"
+  },
+  {
+    "i": 5,
+    "run": "D",
+    "label": "gaussin4",
+    "key": "exp",
+    "expr": "INT(EXP(",
+    "result": [],
+    "sha256": "430b366c91a8c4b52e6f8d6f4737723fdd27679dd1ff105369e70181d3235646"
+  },
+  {
+    "i": 6,
+    "run": "D",
+    "label": "gaussin5",
+    "key": "-",
+    "expr": "INT(EXP(-",
+    "result": [],
+    "sha256": "ed45ebfb950068c757ab6fe29b19d7c306f6a9cc48ea408b880fcaffb9a87324"
+  },
+  {
+    "i": 7,
+    "run": "D",
+    "label": "gaussin6",
+    "key": "A",
+    "expr": "INT(EXP(-A",
+    "result": [],
+    "sha256": "806c79e442629c73dc291eeaa344e6bea3389b835d95f28be7818d1ae1cd8a77"
+  },
+  {
+    "i": 8,
+    "run": "D",
+    "label": "gaussin7",
+    "key": "*",
+    "expr": "INT(EXP(-A*",
+    "result": [],
+    "sha256": "9ca934dd789ea8c4bbf2c8cfda2f22ffca1e4cc212a2bc3596fad6c28dfa5223"
+  },
+  {
+    "i": 9,
+    "run": "D",
+    "label": "gaussin8",
+    "key": "X",
+    "expr": "INT(EXP(-A*X",
+    "result": [],
+    "sha256": "9262505d166304a4073433d97daa9239a3e6f23dfedd03ab238c6fd38a771f3f"
+  },
+  {
+    "i": 10,
+    "run": "D",
+    "label": "gaussin9",
+    "key": "sq",
+    "expr": "INT(EXP(-A*X^2",
+    "result": [],
+    "sha256": "2c30bc764a38f47224e8912c05c439c09c08da237c89f273ad30e9ffea5b7673"
+  },
+  {
+    "i": 11,
+    "run": "D",
+    "label": "gaussin10",
+    "key": ")",
+    "expr": "INT(EXP(-A*X^2)",
+    "result": [],
+    "sha256": "18b9cae43024d8a008174da9ad998bff7dbe2a383fe36117cef1aa63053abc58"
+  },
+  {
+    "i": 12,
+    "run": "D",
+    "label": "gaussin11",
+    "key": ":",
+    "expr": "INT(EXP(-A*X^2):",
+    "result": [],
+    "sha256": "4228a824482041bb04987db56710d09bce086204c06fe1cfe40587c16a7d4bd0"
+  },
+  {
+    "i": 13,
+    "run": "D",
+    "label": "gaussin12",
+    "key": "-",
+    "expr": "INT(EXP(-A*X^2):-",
+    "result": [],
+    "sha256": "cef26bb1c67c47ea5d013528ab898d9bafc59e51822cd8f27728b0c00f56a497"
+  },
+  {
+    "i": 14,
+    "run": "D",
+    "label": "gaussin13",
+    "key": "inf",
+    "expr": "INT(EXP(-A*X^2):-INF",
+    "result": [],
+    "sha256": "359f0d95965ff5ac8059084e078589139747501a53070304c30bea71dcfce8d0"
+  },
+  {
+    "i": 15,
+    "run": "D",
+    "label": "gaussin14",
+    "key": ":",
+    "expr": "INT(EXP(-A*X^2):-INF:",
+    "result": [],
+    "sha256": "3d2def0a4cfaee6fcf880acc59ff6c1d05c877060a61d6697b611263737e7053"
+  },
+  {
+    "i": 16,
+    "run": "D",
+    "label": "gaussin15",
+    "key": "inf",
+    "expr": "INT(EXP(-A*X^2):-INF:INF",
+    "result": [],
+    "sha256": "04ebe583b2cafac7a847586e06e31918c675b7412928828490f081579c367b06"
+  },
+  {
+    "i": 17,
+    "run": "D",
+    "label": "gaussin",
+    "key": ")",
+    "expr": "INT(EXP(-A*X^2):-INF:INF)",
+    "result": [],
+    "sha256": "5c81bb23388ad766dfb023fcb726ef28bece3de27eefddafedf9737962e474a3"
+  },
+  {
+    "i": 18,
+    "run": "D",
+    "label": "gaussview1",
+    "key": "apps",
+    "expr": "INT(EXP(-A*X^2):-INF:INF)",
+    "result": [],
+    "sha256": "89b4dbb398da14606522d1555e15a8547754fdf16121377f6764f4b7c7763cf2"
+  },
+  {
+    "i": 19,
+    "run": "D",
+    "label": "gaussview",
+    "key": "enter",
+    "expr": "INT(EXP(-A*X^2):-INF:INF)",
+    "result": [],
+    "sha256": "88992568185406fb34c1c0ce1e69c3896de256b245131bbdcd42fa5ddd00b7c4"
+  },
+  {
+    "i": 20,
+    "run": "D",
+    "label": "gauss1",
+    "key": "0",
+    "expr": "INT(EXP(-A*X^2):-INF:INF)",
+    "result": [],
+    "sha256": "5c81bb23388ad766dfb023fcb726ef28bece3de27eefddafedf9737962e474a3"
+  },
+  {
+    "i": 21,
+    "run": "D",
+    "label": "gauss",
+    "key": "enter",
+    "expr": "INT(EXP(-A*X^2):-INF:INF)",
+    "result": [
+      "INT=SQRT(PI)/SQRT(A)",
+      "F=SQRT(PI)*ERF(X*SQRT(A)",
+      ")/(2*SQRT(A))",
+      "WHERE A>0"
+    ],
+    "sha256": "fab58df43ebc9ef0d6b4901d6516bf8b699353d869fe1712996d7daa2b14fe3f"
+  },
+  {
+    "i": 22,
+    "run": "D",
+    "label": "gaussfrac",
+    "key": "apps",
+    "expr": "INT(EXP(-A*X^2):-INF:INF)",
+    "result": [],
+    "sha256": "2b36f4713f0a6a52d272180f07605bbd4b48ba3bf3070b96f7e26e55fe285ddd"
+  },
+  {
+    "i": 23,
+    "run": "D",
+    "label": "antiview",
+    "key": "down",
+    "expr": "INT(EXP(-A*X^2):-INF:INF)",
+    "result": [],
+    "sha256": "504d55e1e7b5282bc94b0c19ef77959a2a5b704ad8187a5e8ddbac9b8357e264"
+  },
+  {
+    "i": 24,
+    "run": "D",
+    "label": "guard",
+    "key": "down",
+    "expr": "INT(EXP(-A*X^2):-INF:INF)",
+    "result": [],
+    "sha256": "05c020ab2282bd7122a5ac45ad6deb81466207fac41db2ed16a9976bc4fd1875"
+  },
+  {
+    "i": 25,
+    "run": "D",
+    "label": "siin1",
+    "key": "0",
+    "expr": "INT(EXP(-A*X^2):-INF:INF)",
+    "result": [
+      "INT=SQRT(PI)/SQRT(A)",
+      "F=SQRT(PI)*ERF(X*SQRT(A)",
+      ")/(2*SQRT(A))",
+      "WHERE A>0"
+    ],
+    "sha256": "fab58df43ebc9ef0d6b4901d6516bf8b699353d869fe1712996d7daa2b14fe3f"
+  },
+  {
+    "i": 26,
+    "run": "D",
+    "label": "siin2",
+    "key": "clear",
+    "expr": "",
+    "result": [],
+    "sha256": "1b203a3eed61f9ea50852491748351b70874823f5b92f50fb8bf9b1cc4ff1e6c"
+  },
+  {
+    "i": 27,
+    "run": "D",
+    "label": "siin3",
+    "key": "apps",
+    "expr": "",
+    "result": [],
+    "sha256": "8afe56848bce2235f32c5376ba46a725882ce2dd8f3b1cca9e7b5c654a4dc9ef"
+  },
+  {
+    "i": 28,
+    "run": "D",
+    "label": "siin4",
+    "key": "2",
+    "expr": "INT(",
+    "result": [],
+    "sha256": "9901a258000d227ba5069d7e106049a00245066418af9b700ddf6b92387795f8"
+  },
+  {
+    "i": 29,
+    "run": "D",
+    "label": "siin5",
+    "key": "sin",
+    "expr": "INT(SIN(",
+    "result": [],
+    "sha256": "92270f5b1161fb6df507103df118180f41924ca0c776201a36e6a69fc3336df3"
+  },
+  {
+    "i": 30,
+    "run": "D",
+    "label": "siin6",
+    "key": "X",
+    "expr": "INT(SIN(X",
+    "result": [],
+    "sha256": "f57edf4164b770ef22fa70236b6d6bdc57ee35196535ff7d6c918d4bfbe59ae0"
+  },
+  {
+    "i": 31,
+    "run": "D",
+    "label": "siin7",
+    "key": "^",
+    "expr": "INT(SIN(X^",
+    "result": [],
+    "sha256": "c4e53797769d5e58a9d7a121930eccf047e999e581fc27a9c7b66c83086a5f12"
+  },
+  {
+    "i": 32,
+    "run": "D",
+    "label": "siin8",
+    "key": "3",
+    "expr": "INT(SIN(X^3",
+    "result": [],
+    "sha256": "c88603df9017668f4cf1388665e6f2297b8d6c4d09dfdc4f1bcebbacff11b4b7"
+  },
+  {
+    "i": 33,
+    "run": "D",
+    "label": "siin9",
+    "key": ")",
+    "expr": "INT(SIN(X^3)",
+    "result": [],
+    "sha256": "d4169b32a131f344a77c804fe69ee5394d0a7c5a2488eea978006505371ce39c"
+  },
+  {
+    "i": 34,
+    "run": "D",
+    "label": "siin10",
+    "key": "/",
+    "expr": "INT(SIN(X^3)/",
+    "result": [],
+    "sha256": "65148e43ca049b90c4f0bd3ed83ce7528c772ee3e0504aa0f8b7291fd581c0da"
+  },
+  {
+    "i": 35,
+    "run": "D",
+    "label": "siin11",
+    "key": "X",
+    "expr": "INT(SIN(X^3)/X",
+    "result": [],
+    "sha256": "62f39472327ea2a4cf2456b1ee0dc3f4af027616bce0e858b8501a893b772af0"
+  },
+  {
+    "i": 36,
+    "run": "D",
+    "label": "siin12",
+    "key": ":",
+    "expr": "INT(SIN(X^3)/X:",
+    "result": [],
+    "sha256": "254f10359ce4e88003a6f1cb2fa2a396a86f5a9903b0237b34babb55eca6e22a"
+  },
+  {
+    "i": 37,
+    "run": "D",
+    "label": "siin13",
+    "key": "0",
+    "expr": "INT(SIN(X^3)/X:0",
+    "result": [],
+    "sha256": "2e2e43b554b154b7262041564bad03f78351614b3ff0950d4dc359dc5bc918fc"
+  },
+  {
+    "i": 38,
+    "run": "D",
+    "label": "siin14",
+    "key": ":",
+    "expr": "INT(SIN(X^3)/X:0:",
+    "result": [],
+    "sha256": "850de1408a2e39ee21961911d304d51ebc63ee63cab328642dcdc1cb88fd18c4"
+  },
+  {
+    "i": 39,
+    "run": "D",
+    "label": "siin15",
+    "key": "inf",
+    "expr": "INT(SIN(X^3)/X:0:INF",
+    "result": [],
+    "sha256": "79671b66e282cc1ab9c6d3ab1c69805253ca7d4f19cf74d65a5b040e8d4f7c64"
+  },
+  {
+    "i": 40,
+    "run": "D",
+    "label": "siin",
+    "key": ")",
+    "expr": "INT(SIN(X^3)/X:0:INF)",
+    "result": [],
+    "sha256": "507d5263616e71b8aed6d86f3fbbb4a56c27336712eeeb9d07e3a6e13fc90f9c"
+  },
+  {
+    "i": 41,
+    "run": "D",
+    "label": "siview1",
+    "key": "apps",
+    "expr": "INT(SIN(X^3)/X:0:INF)",
+    "result": [],
+    "sha256": "89b4dbb398da14606522d1555e15a8547754fdf16121377f6764f4b7c7763cf2"
+  },
+  {
+    "i": 42,
+    "run": "D",
+    "label": "siview",
+    "key": "enter",
+    "expr": "INT(SIN(X^3)/X:0:INF)",
+    "result": [],
+    "sha256": "c49f7fbcf3baade14d9fdcc773805a27d5c8af3de1037f8813b704157498318c"
+  },
+  {
+    "i": 43,
+    "run": "D",
+    "label": "si1",
+    "key": "0",
+    "expr": "INT(SIN(X^3)/X:0:INF)",
+    "result": [],
+    "sha256": "507d5263616e71b8aed6d86f3fbbb4a56c27336712eeeb9d07e3a6e13fc90f9c"
+  },
+  {
+    "i": 44,
+    "run": "D",
+    "label": "si",
+    "key": "enter",
+    "expr": "INT(SIN(X^3)/X:0:INF)",
+    "result": [
+      "INT=PI/6",
+      "F=SI(X^3)/3"
+    ],
+    "sha256": "b843aab736dbcb22456d2b5be0ac20bf9283cc072843eeafd8fa36ce76089314"
+  },
+  {
+    "i": 45,
+    "run": "D",
+    "label": "sifrac",
+    "key": "apps",
+    "expr": "INT(SIN(X^3)/X:0:INF)",
+    "result": [],
+    "sha256": "5057347ace6524bfb231aea735bb161dd7fed68a8c340478b242d72f0a77e9ff"
+  },
+  {
+    "i": 46,
+    "run": "D",
+    "label": "winput1",
+    "key": "0",
+    "expr": "INT(SIN(X^3)/X:0:INF)",
+    "result": [
+      "INT=PI/6",
+      "F=SI(X^3)/3"
+    ],
+    "sha256": "b843aab736dbcb22456d2b5be0ac20bf9283cc072843eeafd8fa36ce76089314"
+  },
+  {
+    "i": 47,
+    "run": "D",
+    "label": "winput2",
+    "key": "clear",
+    "expr": "",
+    "result": [],
+    "sha256": "1b203a3eed61f9ea50852491748351b70874823f5b92f50fb8bf9b1cc4ff1e6c"
+  },
+  {
+    "i": 48,
+    "run": "D",
+    "label": "winput3",
+    "key": "apps",
+    "expr": "",
+    "result": [],
+    "sha256": "8afe56848bce2235f32c5376ba46a725882ce2dd8f3b1cca9e7b5c654a4dc9ef"
+  },
+  {
+    "i": 49,
+    "run": "D",
+    "label": "winput4",
+    "key": "4",
+    "expr": "SOLVE(",
+    "result": [],
+    "sha256": "62497851c9f32060c0dce4947dd778d0ff27a586a5c0159546612403a0201fe9"
+  },
+  {
+    "i": 50,
+    "run": "D",
+    "label": "winput5",
+    "key": "2",
+    "expr": "SOLVE(2",
+    "result": [],
+    "sha256": "5e3f42c0c2608e890347d975e61465525fdab7f07faf2cdd0709f7deb1b90549"
+  },
+  {
+    "i": 51,
+    "run": "D",
+    "label": "winput6",
+    "key": "^",
+    "expr": "SOLVE(2^",
+    "result": [],
+    "sha256": "8603acd2db7b19aad4ce834ba9abc679697fec33264d9a96eef959857e6cb721"
+  },
+  {
+    "i": 52,
+    "run": "D",
+    "label": "winput7",
+    "key": "(",
+    "expr": "SOLVE(2^(",
+    "result": [],
+    "sha256": "e7fd11e08b202f5afc806c89899df34fa5904d5353d8b24b8820cc83af96fc26"
+  },
+  {
+    "i": 53,
+    "run": "D",
+    "label": "winput8",
+    "key": "-",
+    "expr": "SOLVE(2^(-",
+    "result": [],
+    "sha256": "2f84ae380cc3074352c00c757651cf2cac26ab15d28a6d203f53b71f1b1563f9"
+  },
+  {
+    "i": 54,
+    "run": "D",
+    "label": "winput9",
+    "key": "X",
+    "expr": "SOLVE(2^(-X",
+    "result": [],
+    "sha256": "803c57e4432c8e9828237826fc790180b9a9e1eb541bce8706d46c9c0b8a7ba4"
+  },
+  {
+    "i": 55,
+    "run": "D",
+    "label": "winput10",
+    "key": ")",
+    "expr": "SOLVE(2^(-X)",
+    "result": [],
+    "sha256": "ded256e32fec4b8888e5bea39c2544376f6d4e8a6e382a47751d062a9fd713dc"
+  },
+  {
+    "i": 56,
+    "run": "D",
+    "label": "winput11",
+    "key": ":",
+    "expr": "SOLVE(2^(-X):",
+    "result": [],
+    "sha256": "b49d033f2ceb77ab0ba5495f9e9643765709f5219e698ae4912f36714418aa64"
+  },
+  {
+    "i": 57,
+    "run": "D",
+    "label": "winput12",
+    "key": "X",
+    "expr": "SOLVE(2^(-X):X",
+    "result": [],
+    "sha256": "109c632e80121c562e2a3d276fbba0a8b6a5557466cef1e036bc9353cbb9c9fc"
+  },
+  {
+    "i": 58,
+    "run": "D",
+    "label": "winput",
+    "key": ")",
+    "expr": "SOLVE(2^(-X):X)",
+    "result": [],
+    "sha256": "e3cf67d347313edd7096ecd6785d53a1d410fe2b9a9cdb8c07c1f4f159f062f3"
+  },
+  {
+    "i": 59,
+    "run": "D",
+    "label": "lambert",
+    "key": "enter",
+    "expr": "SOLVE(2^(-X):X)",
+    "result": [
+      "Y=2^(-X)-X",
+      "X=W(LN(2))/LN(2)",
+      "D=2^(-X)*((-1)*LN(2))-1",
+      "I=-2^(-X)/LN(2)-X^2/2+C"
+    ],
+    "sha256": "25c2b54359202c412d43ac7f9c45c687a96a23b73497974855efd76c9baefeb8"
+  },
+  {
+    "i": 60,
+    "run": "D",
+    "label": "polein1",
+    "key": "clear",
+    "expr": "",
+    "result": [],
+    "sha256": "1b203a3eed61f9ea50852491748351b70874823f5b92f50fb8bf9b1cc4ff1e6c"
+  },
+  {
+    "i": 61,
+    "run": "D",
+    "label": "polein2",
+    "key": "apps",
+    "expr": "",
+    "result": [],
+    "sha256": "8afe56848bce2235f32c5376ba46a725882ce2dd8f3b1cca9e7b5c654a4dc9ef"
+  },
+  {
+    "i": 62,
+    "run": "D",
+    "label": "polein3",
+    "key": "8",
+    "expr": "LIM(",
+    "result": [],
+    "sha256": "31a2b431a8d1153690f65cfc2c0a7a733fa0e7babb437fdec7b90f833ebc4440"
+  },
+  {
+    "i": 63,
+    "run": "D",
+    "label": "polein4",
+    "key": "1",
+    "expr": "LIM(1",
+    "result": [],
+    "sha256": "a9916e773aaee940dd4044e982aea5b4e23a0f30191f9c5f38a39dcd6196d5c8"
+  },
+  {
+    "i": 64,
+    "run": "D",
+    "label": "polein5",
+    "key": "/",
+    "expr": "LIM(1/",
+    "result": [],
+    "sha256": "a5393e6e750240c50c24d75aab57e037cfcf20d599482d8cf31a984918f1bc02"
+  },
+  {
+    "i": 65,
+    "run": "D",
+    "label": "polein6",
+    "key": "X",
+    "expr": "LIM(1/X",
+    "result": [],
+    "sha256": "375d411347024242bec366f5882fd6fd3ca51e432417bfcbd47b9fb4b56dfd3b"
+  },
+  {
+    "i": 66,
+    "run": "D",
+    "label": "polein7",
+    "key": ":",
+    "expr": "LIM(1/X:",
+    "result": [],
+    "sha256": "b103551cd092a8a5b2af67ce24496f081902a1c7f53baa7eafefc8384c64d9f5"
+  },
+  {
+    "i": 67,
+    "run": "D",
+    "label": "polein8",
+    "key": "0",
+    "expr": "LIM(1/X:0",
+    "result": [],
+    "sha256": "2ff8d0b7ed2c42585ece856e87709c2e3e5167d08362defb6b2a42deb403cd66"
+  },
+  {
+    "i": 68,
+    "run": "D",
+    "label": "polein",
+    "key": ")",
+    "expr": "LIM(1/X:0)",
+    "result": [],
+    "sha256": "97b3d2fb61863e3ccf724cf4c8733488fc0e0a7fe9c6bd18a590f8b061ccb0f3"
+  },
+  {
+    "i": 69,
+    "run": "D",
+    "label": "pole",
+    "key": "enter",
+    "expr": "LIM(1/X:0)",
+    "result": [
+      "AT=0",
+      "LIM=DNE",
+      "LEFT=-INF",
+      "RIGHT=+INF"
+    ],
+    "sha256": "02fde1f7db0d7d4ec6e694e20f09aaa249be34b200349a9dc3f21442176b838f"
+  },
+  {
+    "i": 70,
+    "run": "D",
+    "label": "rootin1",
+    "key": "clear",
+    "expr": "",
+    "result": [],
+    "sha256": "1b203a3eed61f9ea50852491748351b70874823f5b92f50fb8bf9b1cc4ff1e6c"
+  },
+  {
+    "i": 71,
+    "run": "D",
+    "label": "rootin2",
+    "key": "apps",
+    "expr": "",
+    "result": [],
+    "sha256": "8afe56848bce2235f32c5376ba46a725882ce2dd8f3b1cca9e7b5c654a4dc9ef"
+  },
+  {
+    "i": 72,
+    "run": "D",
+    "label": "rootin3",
+    "key": "2",
+    "expr": "INT(",
+    "result": [],
+    "sha256": "9901a258000d227ba5069d7e106049a00245066418af9b700ddf6b92387795f8"
+  },
+  {
+    "i": 73,
+    "run": "D",
+    "label": "rootin4",
+    "key": "sin",
+    "expr": "INT(SIN(",
+    "result": [],
+    "sha256": "92270f5b1161fb6df507103df118180f41924ca0c776201a36e6a69fc3336df3"
+  },
+  {
+    "i": 74,
+    "run": "D",
+    "label": "rootin5",
+    "key": "sqrt",
+    "expr": "INT(SIN(SQRT(",
+    "result": [],
+    "sha256": "5197fbb5ccdeacf8bd9fe53154b4337599535002372d2358124b52e011fecb24"
+  },
+  {
+    "i": 75,
+    "run": "D",
+    "label": "rootin6",
+    "key": "X",
+    "expr": "INT(SIN(SQRT(X",
+    "result": [],
+    "sha256": "584de9f40ce558d73fcb6bb7ef21a16d5b6c1345b704a2d4ebed16b29b1104fb"
+  },
+  {
+    "i": 76,
+    "run": "D",
+    "label": "rootin7",
+    "key": ")",
+    "expr": "INT(SIN(SQRT(X)",
+    "result": [],
+    "sha256": "f4455e245189c4fc48c0a4d772907b3046cce9238c2f0bd9b4936fb739e6409b"
+  },
+  {
+    "i": 77,
+    "run": "D",
+    "label": "rootin8",
+    "key": ")",
+    "expr": "INT(SIN(SQRT(X))",
+    "result": [],
+    "sha256": "a09a8669f65ab62937f861b4a5bc5c46d9f6e894ca7f9e2ba044a92d33768d20"
+  },
+  {
+    "i": 78,
+    "run": "D",
+    "label": "rootin9",
+    "key": ":",
+    "expr": "INT(SIN(SQRT(X)):",
+    "result": [],
+    "sha256": "44d065976cd89d836ea63e2aee2e6f0d0472ce11c7ed0527aae280bbe977eb70"
+  },
+  {
+    "i": 79,
+    "run": "D",
+    "label": "rootin10",
+    "key": "0",
+    "expr": "INT(SIN(SQRT(X)):0",
+    "result": [],
+    "sha256": "606bef546b135b5f83a2df0305422b9f17bc1d9e2b663b1e6b7495dcb7b1ada8"
+  },
+  {
+    "i": 80,
+    "run": "D",
+    "label": "rootin11",
+    "key": ":",
+    "expr": "INT(SIN(SQRT(X)):0:",
+    "result": [],
+    "sha256": "eb5e8be52addd7f0500fc58c58fc4c3bc7f8a3bafa11a54d65415be41586b8d0"
+  },
+  {
+    "i": 81,
+    "run": "D",
+    "label": "rootin12",
+    "key": "1",
+    "expr": "INT(SIN(SQRT(X)):0:1",
+    "result": [],
+    "sha256": "d921684c0468d5dd628ed5191644a681056b7fc988ca47730a8f7042e38b3d10"
+  },
+  {
+    "i": 82,
+    "run": "D",
+    "label": "rootin",
+    "key": ")",
+    "expr": "INT(SIN(SQRT(X)):0:1)",
+    "result": [],
+    "sha256": "7c8c0465054c0e834df7420e18677d3ab03e0907779a2df472c7f4531b954742"
+  },
+  {
+    "i": 83,
+    "run": "D",
+    "label": "root",
+    "key": "enter",
+    "expr": "INT(SIN(SQRT(X)):0:1)",
+    "result": [
+      "F=2*(SIN(SQRT(X))-SQRT(X",
+      ")*COS(SQRT(X)))",
+      "FROM,TO=0,1",
+      "INT=2*(SIN(1)-COS(1))"
+    ],
+    "sha256": "4125df1f8d24241fafd04301fcd05f50099c4d44ea088cafb615a4d87070ec79"
+  },
+  {
+    "i": 84,
+    "run": "D",
+    "label": "quarticin1",
+    "key": "clear",
+    "expr": "",
+    "result": [],
+    "sha256": "1b203a3eed61f9ea50852491748351b70874823f5b92f50fb8bf9b1cc4ff1e6c"
+  },
+  {
+    "i": 85,
+    "run": "D",
+    "label": "quarticin2",
+    "key": "apps",
+    "expr": "",
+    "result": [],
+    "sha256": "8afe56848bce2235f32c5376ba46a725882ce2dd8f3b1cca9e7b5c654a4dc9ef"
+  },
+  {
+    "i": 86,
+    "run": "D",
+    "label": "quarticin3",
+    "key": "2",
+    "expr": "INT(",
+    "result": [],
+    "sha256": "9901a258000d227ba5069d7e106049a00245066418af9b700ddf6b92387795f8"
+  },
+  {
+    "i": 87,
+    "run": "D",
+    "label": "quarticin4",
+    "key": "X",
+    "expr": "INT(X",
+    "result": [],
+    "sha256": "0721b5b0ae8daf8709e9b397cdbc2223913bf8b68f7a652511b04276a751673f"
+  },
+  {
+    "i": 88,
+    "run": "D",
+    "label": "quarticin5",
+    "key": "^",
+    "expr": "INT(X^",
+    "result": [],
+    "sha256": "a89ca15d0c354ef128c8887cc4ccfd2329b1c4078dd3588ac80f5c0d3f65f425"
+  },
+  {
+    "i": 89,
+    "run": "D",
+    "label": "quarticin6",
+    "key": "4",
+    "expr": "INT(X^4",
+    "result": [],
+    "sha256": "fb7cca27da98d9e11b907ac58216d2a918f127aa8929b3641b370aa21cc143ba"
+  },
+  {
+    "i": 90,
+    "run": "D",
+    "label": "quarticin7",
+    "key": "*",
+    "expr": "INT(X^4*",
+    "result": [],
+    "sha256": "bbfd5a1a603b848810eb423234f368f8feab861bf7129fe401cde12f6e63c4e4"
+  },
+  {
+    "i": 91,
+    "run": "D",
+    "label": "quarticin8",
+    "key": "exp",
+    "expr": "INT(X^4*EXP(",
+    "result": [],
+    "sha256": "f8a4ebbd1f67750e25f4d98426a5aa7843d6e7c1ceadfe590230d0f0308f522d"
+  },
+  {
+    "i": 92,
+    "run": "D",
+    "label": "quarticin9",
+    "key": "A",
+    "expr": "INT(X^4*EXP(A",
+    "result": [],
+    "sha256": "20fe041b091eafe61e6ba1ab99cc58c09dab3f55530fc154a7fa3bf848d899f9"
+  },
+  {
+    "i": 93,
+    "run": "D",
+    "label": "quarticin10",
+    "key": "*",
+    "expr": "INT(X^4*EXP(A*",
+    "result": [],
+    "sha256": "7d9191e07cef7ed54d5ce76cdc3989ccee52dbd0e40fc10609e2650498c9dd03"
+  },
+  {
+    "i": 94,
+    "run": "D",
+    "label": "quarticin11",
+    "key": "X",
+    "expr": "INT(X^4*EXP(A*X",
+    "result": [],
+    "sha256": "321692363d7668bbac36dffcf71d24a9817470a756fe8c504b81000ba461f576"
+  },
+  {
+    "i": 95,
+    "run": "D",
+    "label": "quarticin12",
+    "key": "sq",
+    "expr": "INT(X^4*EXP(A*X^2",
+    "result": [],
+    "sha256": "ae291e757379e4cb542c92884d068c20049d0c3f7e67f91dde12f6d5084f6b98"
+  },
+  {
+    "i": 96,
+    "run": "D",
+    "label": "quarticin13",
+    "key": "+",
+    "expr": "INT(X^4*EXP(A*X^2+",
+    "result": [],
+    "sha256": "41dfae7606f47b92680432fab82fdcf18dbe0b60ee32ccfd3135a940b2de0909"
+  },
+  {
+    "i": 97,
+    "run": "D",
+    "label": "quarticin14",
+    "key": "apps",
+    "expr": "INT(X^4*EXP(A*X^2+",
+    "result": [],
+    "sha256": "89b4dbb398da14606522d1555e15a8547754fdf16121377f6764f4b7c7763cf2"
+  },
+  {
+    "i": 98,
+    "run": "D",
+    "label": "quarticin15",
+    "key": "left",
+    "expr": "INT(X^4*EXP(A*X^2+",
+    "result": [],
+    "sha256": "43b0db874532f99b1c407f61452328d19b26bbd4792f6d64a8c861ccd6dfe21f"
+  },
+  {
+    "i": 99,
+    "run": "D",
+    "label": "quarticin16",
+    "key": "left",
+    "expr": "INT(X^4*EXP(A*X^2+",
+    "result": [],
+    "sha256": "352c3b43ff7417ab62babb8e166cb96eb642d085585d1add1ffbec7935d3010f"
+  },
+  {
+    "i": 100,
+    "run": "D",
+    "label": "quarticin17",
+    "key": "1",
+    "expr": "INT(X^4*EXP(A*X^2+B",
+    "result": [],
+    "sha256": "b53070b82ec12811ba4b972d765b823650fd044f2a4397743a5c4277a97e5680"
+  },
+  {
+    "i": 101,
+    "run": "D",
+    "label": "quarticin18",
+    "key": "*",
+    "expr": "INT(X^4*EXP(A*X^2+B*",
+    "result": [],
+    "sha256": "3391966a974e7de08c6354f9e97f43d744b0ffcc81e5edc55bdb8287c742ac79"
+  },
+  {
+    "i": 102,
+    "run": "D",
+    "label": "quarticin19",
+    "key": "X",
+    "expr": "INT(X^4*EXP(A*X^2+B*X",
+    "result": [],
+    "sha256": "aa30922c44f0c42b1e105ebe773866077d715315b4723054b4893d1c49c373d0"
+  },
+  {
+    "i": 103,
+    "run": "D",
+    "label": "quarticin20",
+    "key": ")",
+    "expr": "INT(X^4*EXP(A*X^2+B*X)",
+    "result": [],
+    "sha256": "d3ee9b3e437d3e22955615fe33844fa619b2a026fdd1b0e76a86ebe9ad19ac68"
+  },
+  {
+    "i": 104,
+    "run": "D",
+    "label": "quarticin",
+    "key": ")",
+    "expr": "INT(X^4*EXP(A*X^2+B*X))",
+    "result": [],
+    "sha256": "27b66aa644ca95b6a9f47388ed865808da021d691c7e44da1e6b7bc66df46587"
+  },
+  {
+    "i": 105,
+    "run": "D",
+    "label": "quarticview1",
+    "key": "apps",
+    "expr": "INT(X^4*EXP(A*X^2+B*X))",
+    "result": [],
+    "sha256": "89b4dbb398da14606522d1555e15a8547754fdf16121377f6764f4b7c7763cf2"
+  },
+  {
+    "i": 106,
+    "run": "D",
+    "label": "quarticview",
+    "key": "enter",
+    "expr": "INT(X^4*EXP(A*X^2+B*X))",
+    "result": [],
+    "sha256": "d5be4cb5d051946841b33461b6cf348baf4d6f3ede651b20d8e657847cdb34c4"
+  },
+  {
+    "i": 107,
+    "run": "D",
+    "label": "quartic1",
+    "key": "0",
+    "expr": "INT(X^4*EXP(A*X^2+B*X))",
+    "result": [],
+    "sha256": "27b66aa644ca95b6a9f47388ed865808da021d691c7e44da1e6b7bc66df46587"
+  },
+  {
+    "i": 108,
+    "run": "D",
+    "label": "quartic",
+    "key": "enter",
+    "expr": "INT(X^4*EXP(A*X^2+B*X))",
+    "result": [
+      "I=SQRT(PI)*(B^4/(16*A^4)",
+      "-3*B^2/(4*A^3)+3/(4*A^2)",
+      ")*ERFI(SQRT(A)*(X+B/(2*A",
+      ")))*EXP(-B^2/(4*A))/(2*S",
+      "QRT(A))+EXP(X*B+X^2*A)*(",
+      "X*(B^2/(8*A^3)-3/(4*A^2)",
+      ")-X^2*B/(4*A^2)+X^3/(2*A",
+      ")+5*B/(8*A^3)-B^3/(16*A^",
+      "4))+C",
+      "WHERE A>0"
+    ],
+    "sha256": "b33b213866b24228866806af591ec1c8cc678bfa547151269bb3ed1d10c3dce9"
+  },
+  {
+    "i": 109,
+    "run": "D",
+    "label": "quarticend",
+    "key": "end",
+    "expr": "INT(X^4*EXP(A*X^2+B*X))",
+    "result": [
+      "I=SQRT(PI)*(B^4/(16*A^4)",
+      "-3*B^2/(4*A^3)+3/(4*A^2)",
+      ")*ERFI(SQRT(A)*(X+B/(2*A",
+      ")))*EXP(-B^2/(4*A))/(2*S",
+      "QRT(A))+EXP(X*B+X^2*A)*(",
+      "X*(B^2/(8*A^3)-3/(4*A^2)",
+      ")-X^2*B/(4*A^2)+X^3/(2*A",
+      ")+5*B/(8*A^3)-B^3/(16*A^",
+      "4))+C",
+      "WHERE A>0"
+    ],
+    "sha256": "e7fccd47ee189d5659d7610f29811224ab127dc081ac52ee5cde0327a4944a34"
+  },
+  {
+    "i": 110,
+    "run": "D",
+    "label": "end",
+    "key": "clear",
+    "expr": "",
+    "result": [],
+    "sha256": "1b203a3eed61f9ea50852491748351b70874823f5b92f50fb8bf9b1cc4ff1e6c"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "timezone": "America/Chicago",
+  "date": "2026-12-16",
+  "phase": "D",
+  "screen": "NovaCAS 7.0",
+  "transport": "NovaView 3.0 native IOKit",
+  "sampleIntervalTargetSeconds": 15,
+  "observation": {
+    "launched": "2026-12-16 08:50:24.819",
+    "paused": true,
+    "lastRecord": "2026-12-16 09:51:29.039",
+    "elapsed": 3664.22,
+    "completedBatches": 49,
+    "attempts": 245,
+    "valid": 245,
+    "timeout": 0,
+    "nova": 245,
+    "done": 0,
+    "other": 0,
+    "packets": 4410,
+    "firstCompleted": "2026-12-16 08:50:25.157",
+    "lastBatch": "2026-12-16 09:51:25.609",
+    "throughLastBatch": 3660.79,
+    "ms": {
+      "min": 329.0,
+      "median": 338.0,
+      "p95": 346.0,
+      "max": 349.0
+    }
+  },
+  "scope": "UI classification by the NOVA header, no full-frame comparison in the viewer. Timing CSV includes successful reads only.",
+  "port": {
+    "firstRelevantSample": "2026-12-16 08:50:42",
+    "lastRelevantSample": "2026-12-16 09:51:12",
+    "recorded": 122,
+    "portSampleIndexSpan": 3631,
+    "events": [],
+    "portStatus": [
+      4357
+    ],
+    "portPower": [
+      3
+    ],
+    "devicePower": [
+      2
+    ],
+    "sameIdentity": true,
+    "gapAbove3s": 0,
+    "connectCount": [
+      20
+    ],
+    "over": [
+      0
+    ],
+    "enumerationFailures": [
+      0
+    ],
+    "currentEOF2": [
+      0
+    ]
+  }
+}

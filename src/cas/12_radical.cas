@@ -1,0 +1,64 @@
+# Cover rational powers of an affine form with the local variable
+# z=(a*x+b)^(1/n), including offsets, symbolic coefficients and
+# other variables in the surrounding expression.
+def radicalbase(u):
+    if not uses(u) or kind(u)<4:
+        return 0
+    if kind(u)=='^' and kind(right(u))==RAT and val(right(right(u)))<=12 and degree(left(u))==1:
+        return u
+    t=radicalbase(left(u))
+    if t:
+        return t
+    return radicalbase(right(u))
+
+def radwrite(u,g,n,h):
+    if not uses(u):
+        return u
+    x=M[M_VAR]
+    if u==g:
+        return power(x,n)
+    if u==x:
+        return h
+    k=kind(u)
+    if k=='^' and left(u)==g and numeric(right(u)):
+        e=qmul(n,right(u))
+        if kind(e)!=NUM:
+            return NIL
+        return power(x,e)
+    a=radwrite(left(u),g,n,h)
+    if a==NIL:
+        return NIL
+    b=radwrite(right(u),g,n,h)
+    if b==NIL or k<KSIN:
+        return NIL
+    return rebuild(k,a,b)
+
+def radicalsub(u,t):
+    g=left(t)
+    n=right(right(t))
+    x=M[M_VAR]
+    a=diff(g)
+    if not a:
+        return NIL
+    h=divi(sub(power(x,n),replace(g,x,0)),a)
+    mask=M[M_MASK]
+    M[M_MASK]=mask|bits(x)
+    start=M[M_DOMAIN]
+    prev=M[M_CASES]
+    M[M_CASES]=start
+    v=radwrite(u,g,n,h)
+    if v!=NIL:
+        v=mul(v,power(x,qadd(n,NEG)))
+        z=anti(v,0)
+        if z==NIL and degree(v)<=10:
+            z=anti(expand(v),0)
+        v=z
+    M[M_MASK]=mask
+    M[M_CASES]=prev
+    if v==NIL:
+        M[M_DOMAIN]=start
+        return NIL
+    restrict(a,SNZ)
+    root=power(g,qdiv(1,n))
+    condsubst(start,x,root)
+    return mul(divi(n,a),replace(v,x,root))

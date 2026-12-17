@@ -1,0 +1,395 @@
+[
+  {
+    "id": "H01",
+    "local": "2026-12-16 23:09:24",
+    "page": "Empty editor",
+    "keys": [
+      {
+        "file": "H01-0.bin",
+        "key": "clear",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H01-1.bin",
+        "key": "mode",
+        "sha256": "3ae556d5e61a85b5b7f0097c5a02753b28e27f7e31cc260f4ca30299a30a8b43"
+      }
+    ],
+    "ack_ms": 424,
+    "host_pause_ms": 400,
+    "first_lcd_ms": 670,
+    "after": "H01-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": null
+  },
+  {
+    "id": "H02",
+    "local": "2026-12-16 23:10:01",
+    "page": "APPS menu",
+    "keys": [
+      {
+        "file": "H02-0.bin",
+        "key": "apps",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H02-1.bin",
+        "key": "mode",
+        "sha256": "e4bdf34eaf0aa42ccc4bd857fd06138dfce97c8db3447d498db6b115397af286"
+      }
+    ],
+    "ack_ms": 420,
+    "host_pause_ms": 400,
+    "first_lcd_ms": 671,
+    "after": "H02-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": 810
+  },
+  {
+    "id": "H03",
+    "local": "2026-12-16 23:10:35",
+    "page": "Typeset result",
+    "keys": [
+      {
+        "file": "H03-0.bin",
+        "key": "enter",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H03-1.bin",
+        "key": "apps",
+        "sha256": "126b429cbf0aad0b7e3e2ee4e6d30b9ef66fffbc29e69e8b74abd7256c06afff"
+      },
+      {
+        "file": "H03-2.bin",
+        "key": "down",
+        "sha256": "51115f1b8c094fff5a3c656c7d3f654c59a4c9c7d8364f033fc3ff56ed7685c1"
+      },
+      {
+        "file": "H03-3.bin",
+        "key": "mode",
+        "sha256": "54eaa584fb18f58327f569d933f266ff29a39e2ab0e401c3bed33de5c6ce0d4d"
+      }
+    ],
+    "ack_ms": 421,
+    "host_pause_ms": 400,
+    "first_lcd_ms": 660,
+    "after": "H03-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": 805
+  },
+  {
+    "id": "H04",
+    "local": "2026-12-16 23:10:49",
+    "page": "ZOOM help",
+    "keys": [
+      {
+        "file": "H04-0.bin",
+        "key": "zoom",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H04-1.bin",
+        "key": "mode",
+        "sha256": "65718f3a2a664c34b2235e929bb64bd17fcca398f5d36f799744929551266b38"
+      }
+    ],
+    "ack_ms": 421,
+    "host_pause_ms": 400,
+    "first_lcd_ms": 659,
+    "after": "H04-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": 791
+  },
+  {
+    "id": "H05",
+    "local": "2026-12-16 23:11:07",
+    "page": "Typeset preview",
+    "keys": [
+      {
+        "file": "H05-0.bin",
+        "key": "apps",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H05-1.bin",
+        "key": "enter",
+        "sha256": "e4bdf34eaf0aa42ccc4bd857fd06138dfce97c8db3447d498db6b115397af286"
+      },
+      {
+        "file": "H05-2.bin",
+        "key": "mode",
+        "sha256": "7dff36a570ae99a0df45a758e695cf465068cf5f6b3ffc2720221ca39fafc45d"
+      }
+    ],
+    "ack_ms": 428,
+    "host_pause_ms": 400,
+    "first_lcd_ms": 670,
+    "after": "H05-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": 811
+  },
+  {
+    "id": "H06",
+    "local": "2026-12-16 23:11:24",
+    "page": "Recall Ans",
+    "keys": [
+      {
+        "file": "H06-0.bin",
+        "key": "enter",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H06-1.bin",
+        "key": "ans",
+        "sha256": "126b429cbf0aad0b7e3e2ee4e6d30b9ef66fffbc29e69e8b74abd7256c06afff"
+      },
+      {
+        "file": "H06-2.bin",
+        "key": "mode",
+        "sha256": "1175865a03f55241ce9cf22b9ae92de43493100d85b70a01f49a39205c968a43"
+      }
+    ],
+    "ack_ms": 424,
+    "host_pause_ms": 400,
+    "first_lcd_ms": 663,
+    "after": "H06-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": 804
+  },
+  {
+    "id": "H07",
+    "local": "2026-12-16 23:11:43",
+    "page": "APPS menu",
+    "keys": [
+      {
+        "file": "H07-0.bin",
+        "key": "apps",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H07-1.bin",
+        "key": "mode",
+        "sha256": "e4bdf34eaf0aa42ccc4bd857fd06138dfce97c8db3447d498db6b115397af286"
+      }
+    ],
+    "ack_ms": 284,
+    "host_pause_ms": 0,
+    "first_lcd_ms": 528,
+    "after": "H07-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": 668
+  },
+  {
+    "id": "H08",
+    "local": "2026-12-16 23:12:04",
+    "page": "Function catalog",
+    "keys": [
+      {
+        "file": "H08-0.bin",
+        "key": "catalog",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H08-1.bin",
+        "key": "right",
+        "sha256": "12565db1190ae6d16bfbf6085b715353e5cc90df2099974f307cb280ae48ac57"
+      },
+      {
+        "file": "H08-2.bin",
+        "key": "mode",
+        "sha256": "396785b9db29a717e9b5a69b3602624d85a884881d7abb8f278b6d7bdfe02e0c"
+      }
+    ],
+    "ack_ms": 284,
+    "host_pause_ms": 0,
+    "first_lcd_ms": 528,
+    "after": "H08-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": 670
+  },
+  {
+    "id": "H09",
+    "local": "2026-12-16 23:12:21",
+    "page": "Editing",
+    "keys": [
+      {
+        "file": "H09-0.bin",
+        "key": "clear",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H09-1.bin",
+        "key": "X",
+        "sha256": "3ae556d5e61a85b5b7f0097c5a02753b28e27f7e31cc260f4ca30299a30a8b43"
+      },
+      {
+        "file": "H09-2.bin",
+        "key": "mode",
+        "sha256": "9f2327850aeaab26d92e64c9e662579a4ff05a64ef90c4046f797d3c3a4a4e28"
+      }
+    ],
+    "ack_ms": 283,
+    "host_pause_ms": 0,
+    "first_lcd_ms": 524,
+    "after": "H09-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": 668
+  },
+  {
+    "id": "H10",
+    "local": "2026-12-16 23:12:35",
+    "page": "Text result",
+    "keys": [
+      {
+        "file": "H10-0.bin",
+        "key": "enter",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H10-1.bin",
+        "key": "mode",
+        "sha256": "126b429cbf0aad0b7e3e2ee4e6d30b9ef66fffbc29e69e8b74abd7256c06afff"
+      }
+    ],
+    "ack_ms": 278,
+    "host_pause_ms": 0,
+    "first_lcd_ms": 521,
+    "after": "H10-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": 660
+  },
+  {
+    "id": "H11",
+    "local": "2026-12-16 23:12:52",
+    "page": "Examples",
+    "keys": [
+      {
+        "file": "H11-0.bin",
+        "key": "zoom",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H11-1.bin",
+        "key": "right",
+        "sha256": "65718f3a2a664c34b2235e929bb64bd17fcca398f5d36f799744929551266b38"
+      },
+      {
+        "file": "H11-2.bin",
+        "key": "mode",
+        "sha256": "c7e4aa337a75091dae96e1bb2268829bc954f26c60c9654a7608a2ff505bd894"
+      }
+    ],
+    "ack_ms": 280,
+    "host_pause_ms": 0,
+    "first_lcd_ms": 527,
+    "after": "H11-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": 665
+  },
+  {
+    "id": "H12",
+    "local": "2026-12-16 23:13:12",
+    "page": "Typeset result",
+    "keys": [
+      {
+        "file": "H12-0.bin",
+        "key": "enter",
+        "sha256": "8b31244fef82cbeb962f2aac7902c63072d392855186da630dc7ee5e4de985ff"
+      },
+      {
+        "file": "H12-1.bin",
+        "key": "apps",
+        "sha256": "126b429cbf0aad0b7e3e2ee4e6d30b9ef66fffbc29e69e8b74abd7256c06afff"
+      },
+      {
+        "file": "H12-2.bin",
+        "key": "down",
+        "sha256": "51115f1b8c094fff5a3c656c7d3f654c59a4c9c7d8364f033fc3ff56ed7685c1"
+      },
+      {
+        "file": "H12-3.bin",
+        "key": "mode",
+        "sha256": "54eaa584fb18f58327f569d933f266ff29a39e2ab0e401c3bed33de5c6ce0d4d"
+      }
+    ],
+    "ack_ms": 284,
+    "host_pause_ms": 0,
+    "first_lcd_ms": 528,
+    "after": "H12-done.bin",
+    "sha256": "4559e1d0bec098d2b7a536a7f6f401c667634723d02646eb37292c90ba1bfcc6",
+    "status": [
+      8705,
+      1309,
+      1,
+      1
+    ],
+    "status_ms": 668
+  }
+]
