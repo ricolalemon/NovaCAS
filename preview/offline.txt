@@ -1,4 +1,4 @@
-NovaCAS 9.5 Beta | Offline simulator
+NovaCAS 9.5.1 Beta | Offline simulator
 
 Extract the ZIP and open NovaCAS.html in your browser. The simulator runs locally.
 

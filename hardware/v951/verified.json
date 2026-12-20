@@ -1,0 +1,25 @@
+{
+  "model": "TI-84 Plus",
+  "os": "2.53",
+  "ram": 8335,
+  "archive": 1069,
+  "apps": 10,
+  "sha256": {
+    "NVPANEL.8xv": "271f33d45dc7d7f24f28193a8ba9ec60ad74321ffe53ec860589714a79c672b7",
+    "NVPRO.8xv": "b81820d6fb457a9b4c13d624b58329fdd15e899d482233fb9ad9899c5a7592e3",
+    "NOVACAS.8xp": "80eb55bf8df925d14b247ca93404d9ba1b5d245d3b92b467b83a34c99d3c7afb",
+    "NVEXT1.8xv": "8b0a256a873c7d2d494477046c7f1636c9bdf0d4a23a6bff7699c449627f3d93",
+    "NVPLUS.8xv": "3c1759af843422f2a01f432fde3c4be6f40fdcdf0c0b82d633d93e1ef541daa6",
+    "NVOPS.8xv": "ef0c89f01d198fc996b553a5d86657f7e6fcf96b746f6ba5e6eda1cbc3e445c9",
+    "NVREAL.8xv": "30d9ac8741ac5eaf6392b48438b423db5641c4fade7dca010dcb81b8a435bce5",
+    "NVCALC.8xv": "acdd94d65e17b27ec9bc688ee712ee5313fab213668ab03b2d52dbdcd65fadb7",
+    "NVCAS.8xv": "37c835db83c1d1b9d406b743456e21442846b2be26efaf0a697dabedbd207687",
+    "NVROOTS.8xv": "2fc30eb336f86ab27fac262187809b18e334b2c663bf5730d9a5444de785f952",
+    "NVMATH.8xv": "a1c59631d1e4441fec5dd09c2bc5fc34cc7a949be61fd783417fff4a94bc9a22",
+    "NVPOLY.8xv": "c535fa928e7ffd68fbfb1d79e52dabc9f1a855aa652e7a95b77b195e7317b906",
+    "NVINTS.8xv": "84deb6d612332245523c6a692da4f33e295711b3bcfe4d71bdce4b2479e91380",
+    "NVSLOTS.8xv": "50bce47f190b73b6c5a0c11e47d33ca509f32633b77bf3dfd656b4cb2781e04c",
+    "NVTOOLS.8xv": "96b64ae2c4a5cdbdd0b5d19f4ab92a25b720cfb8d5d83f85656d5e442da77189",
+    "NVPOWER.8xp": "bfc085e933cfe47bc0f239dfb577bf94170e2ec35e58d0d011db3b77a9f3feb3"
+  }
+}

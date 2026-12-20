@@ -27,8 +27,12 @@ class Calc:
             m.run()
             if self.watch:self.watch(m)
             if os_call(m):
-                # WAITKEY shares an address with one or more math instructions.
-                m.clear_breakpoint(L['WAITKEY'])
+                # A math bank can alias WAITKEY. Restore its breakpoint
+                # on reload too, including keys that require no redraw.
+                if 'WAITSCRATCH' in L and L['WAITSCRATCH']<=m.pc<L['WAITSCRATCH']+L['WAITBYTES']:
+                    m.set_breakpoint(L['WAITKEY'])
+                else:
+                    m.clear_breakpoint(L['WAITKEY'])
                 continue
             if m.pc==END:
                 assert m.sp==0xff02 and m.iy==0x89f0

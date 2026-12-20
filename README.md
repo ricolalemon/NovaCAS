@@ -1,8 +1,12 @@
-# NovaCAS 9.5 Beta
+# NovaCAS 9.5.1 Beta
 
 NovaCAS adds an offline computer algebra system to the **monochrome TI-84 Plus**. The calculator’s Z80 does the math, so you can unplug the USB cable after installation. Use symbols for the bounds of an integral, solve an equation exactly or explore a function with one press of **ENTER**.
 
-[Try NovaCAS in your browser](https://ricolalemon.github.io/NovaCAS/NovaCAS.html) · [Download the beta](https://github.com/ricolalemon/NovaCAS/releases/tag/v9.5.0-beta.1) · [Installation guide](INSTALL.md) · [Keypad and syntax](MANUAL.md)
+[Try NovaCAS in your browser](https://ricolalemon.github.io/NovaCAS/NovaCAS.html) · [Download the beta](https://github.com/ricolalemon/NovaCAS/releases/tag/v9.5.1-beta.1) · [Installation guide](INSTALL.md) · [Keypad and syntax](MANUAL.md)
+
+**New in 9.5.1** · NovaCAS releases its working memory before it waits for a key. If a USB memory or directory request takes you back to the home screen, you can launch NovaCAS again without manually freeing RAM. [See the hardware tests](hardware/v951/README.md).
+
+**Already on 9.5?** [Download the two-file upgrade](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/NovaCAS-9.5.1-Beta-upgrade.zip). Send `NVMATH` first, then `NOVACAS`, both to RAM. Keep `NVSLOTS` and all 12 archive modules in place.
 
 ## One expression, four results
 
@@ -40,22 +44,22 @@ Canceling a factor can hide a hole in a graph. For example, `SIMP((X^2+5*X+6)/(X
 | `AT(DER(ABS(X)):X:0)` | Undefined | The left and right slopes differ. |
 | `X^0-1` | 0 for x ≠ 0 | The original expression is undefined at zero. |
 
-[Replay six examples recorded on a TI-84 Plus](https://ricolalemon.github.io/NovaCAS/) or see [what changed in 9.5](CHANGELOG.md), including when NovaCAS returns `CHECK POINT`.
+[Replay six examples recorded on a TI-84 Plus](https://ricolalemon.github.io/NovaCAS/) or see [the release history](CHANGELOG.md), including when NovaCAS returns `CHECK POINT`.
 
 ## Calculator specifications
 
-| Item | NovaCAS 9.5 Beta |
+| Item | NovaCAS 9.5.1 Beta |
 | --- | --- |
 | Hardware tested | Monochrome TI-84 Plus running TI-OS 2.53, with a 96 × 64 display |
 | Archive | 122,660 bytes across 12 modules |
-| RAM | 13,186 bytes installed, plus 8,188 bytes at launch. Leave room for the variable table and temporary data. |
+| RAM | 13,354 bytes installed, plus 8,188 bytes at launch. Leave room for the variable table and temporary data. |
 | Input | Up to 69 characters per expression |
 | Saved functions | F, G and H, each with up to 8 arguments |
 | Derivatives at a point and Taylor expansions | Up to order 32 |
 | Numeric square matrices | 2 × 2 through 4 × 4 |
 | Exact integers | Up to 1,000 digits. [Calculate `2^3321`](https://ricolalemon.github.io/NovaCAS/NovaCAS.html#example/big) to see all 1,000 digits. |
 
-Long expressions or large intermediate values can reach the calculator’s memory or coefficient limits sooner. The [hardware session](hardware/v95) covered an upgrade from 9.4.1 on one TI-84 Plus and captured 89 LCD frames.
+Long expressions or large intermediate values can reach the calculator’s memory or coefficient limits sooner. The [9.5.1 hardware run](hardware/v951/README.md) tested a USB memory query, a directory request and a relaunch. Free RAM stayed at 8,335 bytes across all three tests on that calculator.
 
 ## Downloads
 
@@ -63,11 +67,12 @@ Back up the calculator before transferring files. This build targets the monochr
 
 | Package | When to use it |
 | --- | --- |
-| [First install](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.0-beta.1/NovaCAS-9.5-Beta-install.zip) | All 15 files, including an empty `NVSLOTS` for saved functions. |
-| [Upgrade](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.0-beta.1/NovaCAS-9.5-Beta-upgrade.zip) | From 9.4 or 9.4.1, update all 14 program and module files together. **Keep your existing `NVSLOTS` in RAM** to preserve F, G and H. |
-| [Offline simulator](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.0-beta.1/NovaCAS-9.5-Beta-offline.zip) | Extract the ZIP and open `NovaCAS.html` in a browser. |
+| [First install](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/NovaCAS-9.5.1-Beta-install.zip) | All 15 files, including an empty `NVSLOTS` for saved functions. |
+| [Upgrade from 9.5](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/NovaCAS-9.5.1-Beta-upgrade.zip) | Two RAM files. Your saved functions stay in place. |
+| [Upgrade from 9.4 or 9.4.1](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/NovaCAS-9.5.1-Beta-upgrade-from-9.4.zip) | Replace all 12 archive modules and both RAM files. Keep your existing `NVSLOTS` to preserve F, G and H. |
+| [Offline simulator](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/NovaCAS-9.5.1-Beta-offline.zip) | Extract the ZIP and open `NovaCAS.html` in a browser. |
 
-Follow the [transfer order](INSTALL.md) and run `Asm(prgmNOVACAS)` from the home screen. Press **MODE** once to exit.
+[SHA-256 checksums](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/SHA256SUMS) are available for all four ZIPs. Follow the [transfer order](INSTALL.md) and run `Asm(prgmNOVACAS)` from the home screen. Press **MODE** once to exit.
 
 ## Build from source
 
@@ -89,7 +94,8 @@ python3 -m pip install -r requirements-test.txt
 npm ci
 make web
 python3 tests/points95.py
-python3 tests/readback95.py
+python3 tests/idle951.py
+python3 tests/readback951.py
 python3 tests/check_release.py . --gate > build/gate.json
 ```
 

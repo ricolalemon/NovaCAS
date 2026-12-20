@@ -75,7 +75,22 @@ function runSlice(job){
         if(r.pc===0x28){
             const ret=cpu.popWord(),cmd=mem[ret]+256*mem[ret+1];
             r.pc=ret+2;
-            if(cmd===0x4972)r.a=job.key;
+            const span=rom.length-2,top=slotAddress+slotImage.length;
+            if(cmd===0x4357){
+                if(r.hl!==0x9d95||r.de!==span||mem[0x89ec]+mem[0x89ed]*256!==span)throw Error('Unexpected execution buffer');
+                mem.copyWithin(0x9d95,0x9d95+span,top);
+                mem.fill(0,top-span,top);
+            }
+            else if(cmd===0x42fd){
+                if(r.hl!==span)throw Error('Unexpected space check');
+                r.af=0;
+            }
+            else if(cmd===0x42f7){
+                if(r.hl!==span||r.de!==0x9d95)throw Error('Unexpected reload');
+                mem.copyWithin(0x9d95+span,0x9d95,top-span);
+                mem.fill(0,0x9d95,0x9d95+span);
+            }
+            else if(cmd===0x4972)r.a=job.key;
             else if(cmd===0x4018){r.a=mem[0x843f];mem[0x843f]=0}
             else if(cmd===0x486a){
                 displayed=mem.slice(0x9340,0x9640);
@@ -87,6 +102,7 @@ function runSlice(job){
                 const addr=mem[r.ix], name=str(r.ix+1,8);
                 r.de=addr===6 && name==='NOVACAS'?0xbe00:addr===21 && name==='NVMATH'?0xde00:addr===21 && name==='NVSLOTS'?slotAddress:addr===21 && names.includes(name)?0x7e40:0;
                 r.bc=r.de===0x7e40?(7+4*names.indexOf(name))*256:0;r.af=r.de?0:1;
+                if(r.de>=0x9d95&&!mem[0x89ec]&&!mem[0x89ed])r.de-=span;
             }
             else if(cmd===0x5017){
                 const record=flash[(r.a-7)>>2],i=((r.a-7)&3)*0x4000+r.hl-0x7e40;

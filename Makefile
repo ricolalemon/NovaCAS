@@ -105,6 +105,8 @@ verify: test
 	$(PYTHON) tests/readback941.py
 	$(PYTHON) tests/points95.py
 	$(PYTHON) tests/readback95.py
+	$(PYTHON) tests/idle951.py
+	$(PYTHON) tests/readback951.py
 	$(PYTHON) ./tests/check_release.py . --gate > build/release95.json
 	node tests/keyguide.cjs --verify-exercises
 

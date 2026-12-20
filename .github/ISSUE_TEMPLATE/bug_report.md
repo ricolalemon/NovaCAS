@@ -1,7 +1,7 @@
 ---
 name: Bug report
 about: Report a calculation, keypad or installation problem
-title: "[9.5 Beta] "
+title: "[9.5.1 Beta] "
 ---
 
 ## Where did this happen?

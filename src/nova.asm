@@ -14,7 +14,7 @@
 ; and root routines. The loader and output primitives precede this point.
 ; Only the executing RAM copy is mutable. History cannot be read
 ; past its fixed length. The installed source remains byte-for-byte
-; unchanged and the OS releases this slot on normal exit.
+; unchanged. We release this slot for GetKey and TI-OS releases it on MODE.
 entryCache:
     .fill 72
 fullSlot:

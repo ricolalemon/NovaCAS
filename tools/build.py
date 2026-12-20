@@ -155,8 +155,10 @@ for n in (3,4,6):
     assert cards[n-1][1+cards[n-1][0]]<128
 text_data=b''.join(cards)
 params=set()
+idle=b'?'
+idleOffset=0
 def emit(directory=b'?',offset=0,ram=b'?',packed=None,auxBytes=0,actionBytes=0,grammarBytes=0):
-    constants=dict(grammarBytes=grammarBytes,actionBytes=actionBytes,auxBytes=auxBytes,demoBytes=len(body),demoBody=len(body),demoCRC=crc(demo),numExamples=len(demos),
+    constants=dict(waitBytes=len(idle),waitCRC=crc(idle),waitOffset=idleOffset,grammarBytes=grammarBytes,actionBytes=actionBytes,auxBytes=auxBytes,demoBytes=len(body),demoBody=len(body),demoCRC=crc(demo),numExamples=len(demos),
                    numEntries=len(dispatch),routeStart=route_start,bankStart=bank_start,dictStart=dict_start,dirBytes=len(directory),dirCRC=crc(directory),demoOffset=offset,ramBytes=len(ram))
     at=offset
     pointers=[]
@@ -288,7 +290,12 @@ for name,magic,order in groups:
 directory=bytes(records)+mapping+b''.join(entries[k] for k in banks)
 assert len(directory)==dict_start
 directory+=seed
-ram=pad(directory+text_data)
+idle=asm('idle','idle.bin')
+idleOffset=len(directory)+len(text_data)
+assert (lab['PAGETABLE']-6)>>8==(lab['PAGETABLE']+6*(len(cards)-1))>>8
+assert lab['WAITSCRATCH']==lab['ENTRYPARK']+72
+assert 0<len(idle)<=min(255,lab['LCD']+372-lab['WAITSCRATCH']),len(idle)
+ram=pad(directory+text_data+idle)
 emit(directory,len(directory),ram,packed,len(aux),len(archives['NVTOOLS'])-76,len(grammar))
 main=asm('nova','NOVACAS.8xp')
 # Three private, length and CRC delimited source records. Separating
@@ -305,8 +312,9 @@ print('RAM incl. launch:',used,'program',len(main)-74,'NVMATH',len(extra)-74,
 assert lab==syms()
 assert main[74:76]==b'\xbb\x6d' and len(main)-74<8192 and usb_ok(len(main)-74)
 # The measured device has 123729 bytes net for these same 12 names.
-# Leave >=1 KiB of archive and >=512 bytes beyond the Asm copy.
-assert sum(sizes.values())<=122700 and used<=21382 and max(sizes.values())<=12700
+# The first 9.5 build used 21,374 bytes. Only the wait routine
+# (<=168 bytes) and alignment may extend the RAM budget.
+assert sum(sizes.values())<=122700 and used<=21544 and max(sizes.values())<=12700
 Path('NOVACAS.8xp').write_bytes(main)
 Path('NVPOWER.8xp').write_bytes(switch)
 Path('NVMATH.8xv').write_bytes(extra)

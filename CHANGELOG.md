@@ -1,3 +1,15 @@
+# NovaCAS 9.5.1 Beta
+
+## Reopening NovaCAS after a USB transfer
+
+A computer checking free RAM or listing files can take the TI-84 Plus back to the home screen while NovaCAS waits for a key. Earlier versions could leave a copy of the program in RAM, causing `ERR:MEMORY` the next time you tried to run it.
+
+NovaCAS now releases that copy before calling the system keyboard routine and reloads it when a key arrives. A transfer can still interrupt an unsaved expression. Once the transfer ends, run `Asm(prgmNOVACAS)` again. The fix runs entirely on the calculator.
+
+* On a monochrome TI-84 Plus with TI-OS 2.53, free RAM stayed at 8,335 bytes after each of two USB interruptions and a subsequent calculation. [View the measurements and screen captures](hardware/v951/README.md).
+* The new code uses 168 more bytes of installed RAM. The first key after an idle period reloads the program. Rapid typing still uses the fast editor.
+* From 9.5, [replace only two RAM files](INSTALL.md). The 12 archive modules and saved functions stay in place. A calculator that already lacks enough RAM to launch will still need free space before the fix can run.
+
 # NovaCAS 9.5 Beta
 
 ## Real powers

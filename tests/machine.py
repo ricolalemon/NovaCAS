@@ -64,11 +64,34 @@ def check_bank(bank,expr,entry='ANALYZE',x=0):
             assert run(expr,entry,x)==['!CHECK NV MODULES'],(bank,expr,i)
     finally:
         setattr(mod,attr,base)
+# Move all three RAM variables, including the source. Reusing a saved
+# address across the wait would read the wrong bytes in this model.
+USER=0x9d95
+HEAP_TOP=SLOT_BASE+len(SLOT)-74
+ALLOC=len(CODE)+2
 def os_call(m):
     if m.pc!=0x28:return False
     ret=word(m.memory[m.sp:m.sp+2])
     call=word(m.memory[ret:ret+2])
-    if call==0x417a:
+    if call==0x4357:
+        assert m.hl==USER and m.de==ALLOC and not getattr(m,'asleep',False)
+        assert word(m.memory[0x89ec:0x89ee])==ALLOC
+        assert L['WAITSCRATCH']<=ret<L['WAITSCRATCH']+L['WAITBYTES']
+        m.memory[USER:HEAP_TOP-ALLOC]=bytes(m.memory[USER+ALLOC:HEAP_TOP])
+        m.memory[HEAP_TOP-ALLOC:HEAP_TOP]=bytes([0xdb])*ALLOC
+        m.asleep=True
+        m.af=m.de=m.hl=m.bc=m.ix=0xbadc
+    elif call==0x42fd:
+        assert m.asleep and m.hl==ALLOC
+        m.f=int(getattr(m,'no_room',False))
+        m.de=ALLOC
+    elif call==0x42f7:
+        assert m.asleep and not getattr(m,'no_room',False) and (m.hl,m.de)==(ALLOC,USER)
+        m.memory[USER+ALLOC:HEAP_TOP]=bytes(m.memory[USER:HEAP_TOP-ALLOC])
+        m.memory[USER:USER+ALLOC]=bytes([0xdd])*ALLOC
+        m.asleep=False
+        m.af=m.de=m.hl=m.bc=m.ix=0xbadc
+    elif call==0x417a:
         m.ix=m.hl
     elif call==0x42f1:
         k=bytes(m.memory[m.ix:m.ix+9])
@@ -77,6 +100,7 @@ def os_call(m):
         else:
             m.de=FLASH0 if k in pages else {PKG[59:68]:0xbe00,MOD[59:68]:0xde00,SLOT[59:68]:SLOT_BASE}[k]
             m.b=pages.get(k,0)
+            if not m.b and getattr(m,"asleep",False):m.de-=ALLOC
             m.f=0
     elif call==0x5017:
         part,page=divmod(m.a-7,4)

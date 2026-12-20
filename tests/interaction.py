@@ -126,10 +126,10 @@ def corruption():
     from machine import MOD
     missing.add(MOD[59:68])
     try:
-        c=fixture('X+2').press('catalog')
-        assert c.expr=='X+2' and extract(c.m)==['!CHECK NV MODULES']
-        c.press('mode')
-        assert c.done
+        # Without the checked wait routine no blocking call is safe.
+        c=Calc().press('catalog')
+        assert c.done and not getattr(c.m,'asleep',False)
+        assert c.m.memory[0x9d95:0x9d95+len(CODE)]==CODE
     finally:missing.remove(MOD[59:68])
     print(count,'corrupt menu, hint, help and caption reads, missing NVMATH and safe exit checked.')
 

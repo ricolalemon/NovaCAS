@@ -126,16 +126,25 @@ ui.press('clear').type('(X^2-1)/(X-1)').press('stat').press('right')
 assert extract(ui.m)==run(ui.expr,'SERIES',1)
 ui.press('graph').press('stat').press('del')
 assert ui.expr=='(X^2-1)/(X-1'
-for addr,expr in [(0xde03,'1/(X+1)'),(0xde00,'SIN(X)')]:
-    ui=Calc().type('AX+Y') if expr=='AX+Y' else Calc()
+# A corrupt directory still reaches the math loader. A corrupt size
+# also makes the keyboard routine inaccessible, so an idle key must
+# return directly to TI-OS. Check both paths with the same bad length.
+for addr,expr,fast in [(0xde03,'1/(X+1)',False),(0xde00,'SIN(X)',False),
+                       (0xde00,'SIN(X)',True)]:
+    ui=Calc()
     if expr=='SIN(X)':ui.press('sin').type('X)')
-    if expr.startswith('1'):ui.type(expr)
+    else:ui.type(expr)
+    assert ui.expr==expr
     ui.m.memory[addr]^=1
-    ui.press('enter')
-    assert extract(ui.m)==['!CHECK NV MODULES'],(expr,extract(ui.m))
+    ui.press('enter',raw=fast)
+    if addr==0xde00 and not fast:
+        assert ui.done and ui.display==bytes(768) and ui.m.sp==0xff02
+        assert not getattr(ui.m,'asleep',False)
+    else:
+        assert extract(ui.m)==['!CHECK NV MODULES'],(expr,extract(ui.m))
+        ui.press('mode')
+        assert ui.done
     assert bytes(ui.m.memory[0x9d95:0x9d95+len(CODE)])==CODE
-    ui.press('mode')
-    assert ui.done
 from machine import check_bank
 check_bank('S','AX+Y')
 print('raw module checks, UI and recovery verified')

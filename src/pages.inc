@@ -40,15 +40,18 @@ pageAddress:
     call mathAddress
     pop bc
     ret c
-    push hl
     ld a,b
     add a,a
     add a,b
     add a,a
+    ; The first byte of each descriptor is on the same page.
+    add a,(pageTable-6)&255
     ld e,a
-    ld d,0
-    ld hl,pageTable-6
-    add hl,de
+    ld d,pageTable>>8
+checkedRecord:
+    push hl              ; NVMATH body
+    ex de,hl             ; compile-time descriptor
+    nop                  ; preserve table alignment
     ld e,(hl)
     inc hl
     ld d,(hl)

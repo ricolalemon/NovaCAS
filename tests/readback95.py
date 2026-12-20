@@ -60,4 +60,20 @@ def check():
     png('J-home',home)
     assert session['after_mode_ms']>0
     print('9.5 Beta:',len(hashes),'TI variables,',sum(amounts),'bytes,',len(rows),'matching LCDs, 6 answers and a single MODE to Done.')
-if __name__=='__main__':check()
+def archived():
+    # Validate the original 9.5 hardware evidence with its own payloads.
+    import shutil, subprocess, tempfile, sys
+    from pathlib import Path
+    with tempfile.TemporaryDirectory(prefix='nova95-') as tmp:
+        base=Path(tmp)
+        (base/'build').mkdir()
+        for d in ('hardware','src'):(base/d).symlink_to(ROOT/d,target_is_directory=True)
+        shutil.copytree(ROOT/'tests',base/'tests',ignore=shutil.ignore_patterns('__pycache__'))
+        for p in (folder/'original').glob('*.raw'):
+            target=base/'build' if p.stem in ('archives.txt','NOVACAS.lab') else base
+            shutil.copyfile(p,target/p.stem)
+        subprocess.run([sys.executable,'tests/readback95.py','--original'],cwd=base,check=True)
+if __name__=='__main__':
+    import sys
+    if sys.argv[1:]==['--original']:check()
+    else:archived()

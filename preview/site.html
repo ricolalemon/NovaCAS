@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NovaCAS 9.5 Beta · Symbolic math for the TI-84 Plus</title>
+<title>NovaCAS 9.5.1 Beta · Symbolic math for the TI-84 Plus</title>
 <meta name="description" content="An offline computer algebra system for the monochrome TI-84 Plus. Try symbolic integration, equation solving, matrices and more in the browser simulator.">
 <style>
 :root{--bg:#f7f7f1;--ink:#152e2a;--green:#03684f;--muted:#50645e;--line:#ced8cd;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--round:16px}
@@ -57,7 +57,7 @@ input[type=range]{flex:1;min-width:30px;width:100%;margin:0;accent-color:var(--g
 h2{font-size:30px;letter-spacing:-.035em;line-height:1.3}h3{font-size:20px;letter-spacing:-.02em}
 .lineup{margin-bottom:24px;flex-wrap:wrap;align-items:baseline}
 .lineup a{font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#changes{margin:0 0 18px;scroll-margin-top:70px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{background:#fffefa;border:1px solid var(--line);border-radius:var(--round);padding:21px;display:flex;flex-direction:column;align-items:start;gap:10px;min-width:0}
 .card small{color:var(--green);font:600 12px var(--mono);letter-spacing:.9px}
 .card p,.guide p,.guide li,details p,.muted{color:var(--muted);font-size:15px}
@@ -154,14 +154,14 @@ sup{line-height:0}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol></svg>
 <div class="wrap">
-<header id="top"><a class="brand" href="#top" aria-label="NovaCAS home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 1Q14 14 0 17Q13 18 15 32Q17 19 30 16Q17 14 14 1Z"/><circle cx="26" cy="5" r="3.5"/></svg>NovaCAS<span class="version">9.5 Beta</span></a>
+<header id="top"><a class="brand" href="#top" aria-label="NovaCAS home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 1Q14 14 0 17Q13 18 15 32Q17 19 30 16Q17 14 14 1Z"/><circle cx="26" cy="5" r="3.5"/></svg>NovaCAS<span class="version">9.5.1 Beta</span></a>
 <nav aria-label="Main"><a href="#examples">Examples</a><a href="#specs">Specs</a><a href="#downloads">Downloads</a><a href="#guide">Install</a><a href="#help">FAQ</a><a href="https://github.com/ricolalemon/NovaCAS">GitHub ↗</a></nav></header>
 <main><section class="hero">
 <div><div class="kicker">OFFLINE CAS &nbsp; / &nbsp; Z80</div>
 <h1>Symbolic math<br>for the <span>TI-84 Plus</span></h1>
 <p class="sub">Turn your monochrome TI-84 Plus into an offline computer algebra system. Type an expression and press <strong>ENTER</strong> once to see its simplified form, real roots, derivative and antiderivative.</p>
-<div class="actions"><a class="button" href="#downloads"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get the beta</a><a class="action" href="NovaCAS.html">Try in browser ↗</a></div>
-<p class="mini"><a href="#examples">Explore examples ↓</a> &nbsp; · &nbsp; <a href="#specs">System requirements</a></p></div>
+<div class="actions"><a class="button" href="#downloads"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get 9.5.1 Beta</a><a class="action" href="NovaCAS.html">Try in browser ↗</a></div>
+<p class="mini"><a href="#examples">Explore examples ↓</a> &nbsp; · &nbsp; <a href="#changes">What’s new in 9.5.1</a></p></div>
 <figure class="replay" aria-label="TI-84 Plus screen recordings">
 <div class="stage"><div class="stage-top"><span><b class="dot"></b>TI-84 PLUS · 96 × 64</span><span id="idx">06 / 06</span></div>
 <div class="case"><canvas width="96" height="64" id="lcd" role="img" aria-label="Calculator display">Enable JavaScript to replay the keystrokes.</canvas></div>
@@ -235,7 +235,7 @@ sup{line-height:0}
     <dl class="numbers">
       <div><dt>Tested hardware</dt><dd>Monochrome TI-84 Plus · TI-OS 2.53</dd></div>
       <div><dt>Archive</dt><dd>122,660 bytes across 12 modules</dd></div>
-      <div><dt>RAM</dt><dd>13,186 bytes installed, plus 8,188 bytes at launch and space for temporary data</dd></div>
+      <div><dt>RAM</dt><dd>13,354 bytes installed, plus 8,188 bytes at launch and space for temporary data</dd></div>
       <div><dt>Input</dt><dd>Up to 69 characters per expression</dd></div>
       <div><dt>Saved functions</dt><dd>3 functions with up to 8 arguments each</dd></div>
       <div><dt>Point derivatives and Taylor series</dt><dd>Up to order 32</dd></div>
@@ -245,33 +245,35 @@ sup{line-height:0}
     <p class="capacity">Long expressions and large intermediate values can hit memory or coefficient limits sooner.</p>
   </div>
 </section>
-<section class="band" id="downloads"><div class="lineup"><h2>Downloads</h2><a href="https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.0-beta.1/SHA256SUMS">SHA-256 checksums ↓</a></div>
+<section class="band" id="downloads"><div class="lineup"><h2>Downloads</h2><a href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/SHA256SUMS">SHA-256 checksums ↓</a></div>
+<p class="note" id="changes"><strong>New in 9.5.1</strong> &nbsp; Checking memory or listing files over USB no longer leaves a copy of NovaCAS in RAM. <a href="https://github.com/ricolalemon/NovaCAS/blob/@TAG@/hardware/v951/README.md">See the hardware tests ↗</a></p>
 <div class="cards">
-<article class="card"><small>01 &nbsp;/&nbsp; CALCULATOR</small><h3>First install</h3><p>All 15 files, including empty storage for the functions F, G and H.</p><a class="get" aria-label="Download first install ZIP" href="https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.0-beta.1/@install_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@install_size@</span></article>
-<article class="card"><small>02 &nbsp;/&nbsp; CALCULATOR</small><h3>Upgrade</h3><p>For 9.4 and 9.4.1. Updates 14 files and keeps your saved functions in NVSLOTS.</p><a class="get" aria-label="Download upgrade ZIP" href="https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.0-beta.1/@upgrade_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@upgrade_size@</span></article>
-<article class="card"><small>03 &nbsp;/&nbsp; DESKTOP</small><h3>Offline simulator</h3><p>Unzip the file and open NovaCAS.html to run the calculator in a browser.</p><a class="get" aria-label="Download offline simulator ZIP" href="https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.0-beta.1/@offline_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@offline_size@</span></article>
-<article class="card"><small>04 &nbsp;/&nbsp; DEVELOPMENT</small><h3>Source code</h3><p>Explore the Z80 code, symbolic engine, build tools and tests for this release.</p><a class="get" href="https://github.com/ricolalemon/NovaCAS/tree/v9.5.0-beta.1">Browse source ↗</a><span class="size">MIT license</span></article>
+<article class="card"><small>01 &nbsp;/&nbsp; CALCULATOR</small><h3>First install</h3><p>All 15 files, including empty storage for the functions F, G and H.</p><a class="get" aria-label="Download first install ZIP" href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/@install_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@install_size@</span></article>
+<article class="card"><small>02 &nbsp;/&nbsp; CALCULATOR</small><h3>From 9.5</h3><p>Replace just NVMATH and NOVACAS in RAM. Keep your saved functions and all 12 archive modules.</p><a class="get" aria-label="Download upgrade from 9.5" href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/@upgrade_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@upgrade_size@</span></article>
+<article class="card"><small>03 &nbsp;/&nbsp; CALCULATOR</small><h3>From 9.4 or 9.4.1</h3><p>Update 14 files together. Keep NVSLOTS in RAM to preserve F, G and H.</p><a class="get" aria-label="Download upgrade from 9.4 or 9.4.1" href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/@legacy_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@legacy_size@</span></article>
+<article class="card"><small>04 &nbsp;/&nbsp; DESKTOP</small><h3>Offline simulator</h3><p>Unzip the file and open NovaCAS.html in your browser. No calculator required.</p><a class="get" aria-label="Download offline simulator ZIP" href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/@offline_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@offline_size@</span></article>
 </div>
-<details id="verify"><summary>Verify a download</summary><p>Choose one of the three ZIP files. Your browser checks its SHA-256 locally.</p><input id="upload" aria-label="Verify ZIP file" type="file" accept=".zip"><output id="verdict" role="status"></output><dl id="hashes"></dl></details>
+<details id="verify"><summary>Verify a download</summary><p>Choose a release ZIP. Your browser checks its SHA-256 locally.</p><input id="upload" aria-label="Verify ZIP file" type="file" accept=".zip"><output id="verdict" role="status"></output><dl id="hashes"></dl></details>
 </section>
 <div class="band split"><section id="guide" class="guide"><h2>Install and run</h2>
 <ol><li><strong>Back up the calculator.</strong> Exit NOVA with MODE, then back up your files. Unzip the install or upgrade package on your computer.</li>
-<li><strong>Transfer the files.</strong> Send the 12 AppVars in <code>01-Archive</code> to Archive, followed by the files in <code>02-RAM</code> to RAM. Send NOVACAS last. The exact order is in START-HERE.txt.</li>
+<li><strong>Transfer the files.</strong> If your ZIP has an <code>01-Archive</code> folder, send those files to Archive first. Send <code>02-RAM</code> to RAM in the order listed in START-HERE.txt, with NOVACAS last.</li>
 <li><strong>Run <code>Asm(prgmNOVACAS)</code>.</strong> Press 2nd then 0, select Asm( and press ENTER. Press PRGM, choose NOVACAS under EXEC, press ENTER, add the closing parenthesis and press ENTER again.</li>
 <li><strong>Try <code>X^0-1</code>.</strong> At NOVA 9, press CLEAR, enter the expression and press ENTER. Look for <code>WHERE X&lt;&gt;0</code>. Press MODE to exit.</li></ol>
-<div class="note">Upgrading from 9.4 or 9.4.1? Keep your NVSLOTS in RAM. The module format changed in 9.5, so finish all 14 transfers before starting NOVA.</div>
-<p><a href="https://github.com/ricolalemon/NovaCAS/blob/main/INSTALL.md">Full installation and recovery guide ↗</a></p>
+<div class="note">Already on 9.5? Send NVMATH first, then NOVACAS. Both go in RAM. Keep NVSLOTS and the archive modules in place.</div>
+<p><a href="https://github.com/ricolalemon/NovaCAS/blob/@TAG@/INSTALL.md">Full installation and recovery guide ↗</a></p>
 </section>
 <section id="help" class="faq"><h2>Common questions</h2>
 <details open><summary>Will this run on my calculator?</summary><p>Use the monochrome TI-84 Plus. The color TI-84 Plus CE uses a different processor and cannot run this build. You can also <a href="NovaCAS.html">try the simulator</a> on a computer or phone.</p></details>
-<details><summary>How much space do I need?</summary><p>Plan for 122,660 bytes in Archive and 21,374 bytes in RAM while NovaCAS is running. Leave extra RAM for the variable table and temporary data. See the <a href="#specs">memory breakdown</a> before transferring files.</p></details>
+<details><summary>How much space do I need?</summary><p>Plan for 122,660 bytes in Archive and 21,542 bytes in RAM while NovaCAS is running. Leave extra RAM for the variable table and temporary data. See the <a href="#specs">memory breakdown</a> before transferring files.</p></details>
+<details><summary>Why did I see Done during a USB transfer?</summary><p>TI-OS can take control while NovaCAS waits for a key. Version 9.5.1 releases its working copy before that wait. Once the transfer finishes, press ENTER if the last command was <code>Asm(prgmNOVACAS)</code> and the input line is empty. Unsaved input may be lost.</p></details>
 <details><summary>What changed in 9.5?</summary><p>NovaCAS now substitutes known exponents before testing real powers, checks derivatives at corners and keeps domain restrictions when simplifying zero powers. Replay the six examples above to see the actual calculator screens.</p></details>
 <details><summary>What does CHECK POINT mean?</summary><p>NovaCAS could not establish what happens on both sides of the point. Check the one-sided limits before drawing a conclusion. A sharp corner and a smooth point can look similar after simplification.</p></details>
 <details><summary>How do I enter a command?</summary><p>Press APPS on the calculator. In the <a href="NovaCAS.html">simulator</a>, choose Commands for examples with editable arguments. Key guide shows the corresponding calculator buttons.</p></details>
 <details><summary>How do I report a problem?</summary><p><a href="https://github.com/ricolalemon/NovaCAS/issues/new?template=bug_report.md">Open a GitHub issue</a> with your expression, key sequence, expected result and the result you saw. Include the calculator model and OS or your browser version.</p></details>
 </section></div>
 </main>
-<footer><div>NovaCAS 9.5 Beta</div><div class="footlinks"><a href="https://github.com/ricolalemon/NovaCAS/releases/tag/v9.5.0-beta.1">Release notes</a><a href="LICENSE.txt">MIT license</a><a href="THIRD-PARTY-NOTICES.txt">Credits</a><a href="https://github.com/ricolalemon/NovaCAS/issues">Issues</a></div></footer>
+<footer><div>NovaCAS 9.5.1 Beta</div><div class="footlinks"><a href="https://github.com/ricolalemon/NovaCAS/releases/tag/@TAG@">Release notes</a><a href="https://github.com/ricolalemon/NovaCAS/tree/@TAG@">Source code</a><a href="LICENSE.txt">MIT license</a><a href="THIRD-PARTY-NOTICES.txt">Credits</a><a href="https://github.com/ricolalemon/NovaCAS/issues">Issues</a></div></footer>
 </div>
 <script>
 'use strict';

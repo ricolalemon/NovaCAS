@@ -1,4 +1,4 @@
-"""Offline NovaCAS 9.5 Beta release audit. Run against a fresh, built, trusted copy.
+"""Offline NovaCAS 9.5.1 Beta release audit. Run against a fresh, built, trusted copy.
 Usage: python3 check_release.py /path/to/built/copy [--gate] > report.json
 No device access. With --gate, a failed check also exits with status 1.
 """

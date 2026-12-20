@@ -1,6 +1,6 @@
 ; Wait with TI-OS GetKey: allows screen capture and handles power management.
 ; TI-OS Asm( allocates the compiled image plus the marker word.
-; Remember the allocation length for the normal OS return path.
+; Check the original allocation before each release and normal OS return.
 asmSize = $89EC
 entrySize = base+86
 ; Two free bytes separate the input terminator and the first result.
@@ -45,7 +45,7 @@ exitNova:
     rst $28
     .dw $456D           ; _RunIndicOn
     ; Only restore a length originally supplied by Asm( for this
-    ; exact build. This program never resizes its own allocation.
+    ; exact build. The wait routine restores it before resuming.
     ld hl,(entrySize)
     ld de,imageEnd-$9D93
     or a
@@ -81,25 +81,24 @@ keyBurst:
     jr nz,rawKey
     halt
     djnz keyBurst
+; TI-OS can abandon GetKey without returning here. Load a checked
+; wait routine into the off-screen rows invalidated by the next edit.
+; BC = 0 after a successful checksum. The descriptor is part of the
+; resident program, never taken from a pointer in NVMATH.
+waitScratch = lcd+204
 osWait:
-    call apdProtect
-    rst $28
-    .dw $4972           ; _GetKey (also services USB and APD)
-    push af
-    call apdProtect
-    pop af
-    ld hl,cooked
-    ld b,keysCount
-keyLookup:
-    cp (hl)
-    inc hl
-    jr z,keyFound
-    inc hl
-    djnz keyLookup
-    jr waitKey
-keyFound:
-    ld a,(hl)
-    jr dispatch
+    call mathAddress
+    jr c,exitNova
+    ld de,waitRecord
+    call checkedRecord
+    jr c,exitNova
+    ld de,waitScratch
+    push de
+    ld c,waitBytes
+    ldir
+    ret                 ; jump to waitScratch, no return into movable RAM
+waitRecord:
+    .dw waitOffset,waitBytes,waitCRC
 rawKey:
     cp $36              ; leave modifiers to the cooked input handler
     jr z,osWait

@@ -2,7 +2,7 @@
 ; variable. The only mutable area in the executing image is cleared
 ; before every idle wait as well as on exit. During GetKey the data
 ; live in pixels already sent to the physical LCD. The fast redraw
-; invalidates these rows unconditionally.
+; invalidates these rows and the adjacent idle routine unconditionally.
 entryPark = lcd+132
 beforeWait:
     ld hl,entryCache

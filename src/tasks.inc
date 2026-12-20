@@ -17,8 +17,7 @@ selectTask:
     ld de,result
     ldir                         ; two hints, a footer, then a terminated sample
 reloadTask:
-    call resetInput
-    ld (editCache),a
+    call resetInput       ; also invalidates editCache
     ld hl,result+68
     call copyExample
     ld a,255

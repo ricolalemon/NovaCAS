@@ -34,7 +34,7 @@ def one(c,route='os',allocation=True):
     # A repurposed display must return to text and force a graph redraw.
     m.memory[0x89f2]=0xad
     m.memory[0x89f3]=0x12
-    m.memory[0x89ec:0x89ee]=b'\xaa\x55'
+    if route!='os' or not allocation:m.memory[0x89ec:0x89ee]=b'\xaa\x55'
     trace=[]
     def watch(z):
         k=bcall(z)
@@ -50,8 +50,10 @@ def one(c,route='os',allocation=True):
         assert val(c,'editcache')
         c.press('mode',raw=True)
     else:c.press('mode')
-    assert trace.count(0x4972)==int(route=='os') and trace.count(0x4018)==int(route!='os'),trace
-    assert [k for k in trace if k!=0x4c84]==[0x4972 if route=='os' else 0x4018,0x486a,0x4558,0x456d],trace
+    routine=[0x417a,0x42f1] if route=='os' else [0x4018]
+    if route=='os' and allocation:
+        routine+=[0x4357,0x4972,0x417a,0x42f1,0x42fd,0x42f7]
+    assert [k for k in trace if k!=0x4c84]==routine+[0x486a,0x4558,0x456d],trace
     assert word(m.memory[0x89ec:0x89ee])==(len(CODE)+2 if allocation else 0x55aa)
     assert m.memory[0x89f2]==0xa9 and m.memory[0x89f3]==0x13
     finished(c,ram,apd)
