@@ -7,6 +7,10 @@ def diff(u):
     k=kind(u)
     a=left(u)
     b=right(u)
+    if k>=KBMIN and k<KBEND:
+        return waveprime(k,a,b)
+    if k==KBSTREAM or k==KBSTREAM+1:
+        return streamprime(k,a,b)
     if k==KKUM and uses(b):
         error("FIX KUM PARAMETERS")
     # Detect smooth products before imposing the domain of individual
@@ -215,9 +219,11 @@ def replace(u,v,r):
     if kind(u)<4 or (kind(v)==VAR and not (bits(u)&bits(v))):
         return u
     k=kind(u)
+    if k==KBSTREAM or k==KBSTREAM+1:
+        error("USE INT")
     a=replace(left(u),v,r)
     b=replace(right(u),v,r)
-    if k>=DF and k<=DH:
+    if (k>=DF and k<=DH) or (k>=KBMIN and k<KBEND):
         return node(k,a,b)
     if k=='^':
         if not b or signed(b):

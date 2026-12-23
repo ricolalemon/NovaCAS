@@ -1,0 +1,183 @@
+# J_l(t) is the normalized primitive of w_l^(i*t) in the
+# innermost angle. Every outer positive sine/cosine can be peeled
+# using (1-cos^2 u)^(it/2) or (1-sin^2 u)^(it/2). Expand each
+# even power as a finite trigonometric polynomial before integrating.
+# This is locally uniform on every compact subinterval of the
+# original real domain. Keep the sums nested in the order shown.
+KBSTREAM=120
+
+def waveseries(u,top):
+    t=u
+    while t!=1:
+        f=head(t,'*')
+        t=rest(t,'*',1)
+        if kind(f)!=KSIN and kind(f)!=KCOS:
+            continue
+        p=phaseparts(f)
+        if p==NIL or right(right(right(p))):
+            continue
+        a=wavepeel(left(p),without(u,f))
+        if a==NIL:
+            continue
+        r=right(p)
+        s=right(a)
+        v=node(KBSTREAM+kind(f)-KSIN,left(s),node(ARG,left(right(s)),node(ARG,left(r),node(ARG,left(right(r)),right(right(s))))))
+        if top:
+            M[M_ANTI]=v
+            M[M_STYLE]=5
+        return mul(left(a),v)
+    return NIL
+
+def wavepeel(w,s):
+    stack=0
+    while kind(w)==KSIN or kind(w)==KCOS:
+        y=phaseparts(w)
+        if y==NIL:
+            break
+        r=right(y)
+        if right(right(r)):
+            return NIL
+        stack=node(ARG,kind(w)-KSIN,node(ARG,left(r),node(ARG,left(right(r)),stack)))
+        w=left(y)
+    if kind(w)!=KSIN and kind(w)!=KCOS:
+        return NIL
+    if not stack:
+        m=weight(s,w)
+        if uses(m) or signs(add(m,1))!=SPOS:
+            return NIL
+        s=divi(s,power(w,m))
+        r=s
+        while r!=1:
+            e=head(r,'*')
+            if kind(e)==KEXP:
+                break
+            r=rest(r,'*',1)
+        if r==1:
+            return NIL
+        a=left(e)
+        c=independent(a)
+        t=divi(a,c)
+        q=exponent(t)
+        if baseof(t)!=w or uses(q) or signs(q)!=SPOS:
+            return NIL
+        s=without(s,e)
+        stack=node(ARG,2,node(ARG,c,node(ARG,q,m)))
+    g=left(w)
+    h=chainratio(s,g)
+    if h==NIL:
+        return NIL
+    return node(ARG,h,node(ARG,g,node(ARG,kind(w)-KSIN,stack)))
+
+# Differentiate the moment basis, recombining the exponential or
+# each finite harmonic polynomial before rebuilding the next layer.
+def streamprime(k,g,r):
+    if uses(r):
+        error("FIX PARAMS")
+    w=unary(KSIN+left(r),g)
+    b=left(right(r))
+    d=left(right(right(r)))
+    s=right(right(right(r)))
+    h=diff(g)
+    if left(s)==2:
+        y=right(s)
+        e=unary(KEXP,mul(left(y),power(w,left(right(y)))))
+        h=mul(h,mul(e,power(w,right(right(y)))))
+    else:
+        while s:
+            y=right(s)
+            a=add(left(right(y)),mul(left(y),unary(KLN,w)))
+            w=unary(KSIN+left(s),a)
+            s=right(right(y))
+    return mul(h,unary(KSIN+k-KBSTREAM,add(d,mul(b,unary(KLN,w)))))
+
+def streammain(k,r):
+    projection(k-KBSTREAM)
+    b=left(right(r))
+    d=left(right(right(r)))
+    s=right(right(right(r)))
+    if left(s)==2:
+        y=right(s)
+        m=right(right(y))
+        if m:
+            say("2^")
+            pretty(m,4,0)
+            putc('*')
+        phaseprint(add(d,mul(b,unary(KLN,2))))
+        say("SUM(N=0..INF,")
+        if left(y)==1 and left(right(y))==1:
+            putc('2')
+        else:
+            putc('(')
+            pretty(left(y),3,0)
+            say("*2^")
+            pretty(left(right(y)),4,0)
+            putc(')')
+        say("^N*BINC(Z:PN:PN)/N!)")
+    else:
+        phaseprint(d)
+        n=0
+        while s:
+            n=n+1
+            s=right(right(right(s)))
+        putc('J')
+        number(small(n))
+        putc('(')
+        pretty(b,0,0)
+        putc(')')
+    putc(')')
+    return 1
+
+def streamdefs(v):
+    g=left(v)
+    r=right(v)
+    s=right(right(right(r)))
+    say("Z=(1")
+    if left(r):
+        say("+SIN(")
+    else:
+        say("-COS(")
+    pretty(g,0,0)
+    say("))/2")
+    nl()
+    if left(s)==2:
+        y=right(s)
+        say("PN=")
+        complexpart(add(1,right(right(y))),left(right(r)),2)
+        say("+N")
+        if left(right(y))!=1:
+            putc('*')
+            pretty(left(right(y)),3,0)
+        say("/2")
+        nl()
+        return 1
+    say("P=(1+&*T)/2")
+    nl()
+    say("J0(T)=2^(&*T)*(BINC(Z:P:P)-BINC(Z0:P:P))")
+    nl()
+    say("Z0=Z AT BASE IN DOMAIN")
+    nl()
+    n=0
+    while s:
+        y=right(s)
+        putc('J')
+        number(small(n+1))
+        say("(T)=SUM(N=0..INF,BIN(&*T/2:N)*(-1/4)^N*SUM(K=-N..N,BIN(2*N:N+K)*")
+        if left(s):
+            say("(-1)^K*")
+        if left(right(y)):
+            say("EXP(&*2*K*")
+            pretty(left(right(y)),3,0)
+            say(")*")
+        putc('J')
+        number(small(n))
+        say("(2*K")
+        if left(y)!=1:
+            putc('*')
+            pretty(left(y),3,0)
+        say(")))")
+        nl()
+        n=n+1
+        s=right(right(y))
+    say("BIN=BINOMIAL")
+    nl()
+    return 1

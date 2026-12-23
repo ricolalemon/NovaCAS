@@ -1,0 +1,104 @@
+[
+  {
+    "id": "doubleExp",
+    "title": "An exponential inside an exponential",
+    "description": "Two exponentials survive the substitution u = x². The derivative of exp(exp(u) − u) supplies the missing factor.",
+    "input": "INT(2*X*(1-EXP(-X^2))*EXP(EXP(X^2)))"
+  },
+  {
+    "id": "expIntegral",
+    "title": "When a coefficient changes the answer",
+    "description": "Change the coefficient of exp(−x²) from 1 to 2. An extra term survives, and the answer now needs the exponential integral Ei.",
+    "input": "INT(2*X*(1-2*EXP(-X^2))*EXP(EXP(X^2)))"
+  },
+  {
+    "id": "expQuotient",
+    "title": "A hidden quotient rule",
+    "description": "Differentiating exp(exp(x)) / (x + exp(x)) recovers the whole integrand. The denominator must stay nonzero.",
+    "input": "INT(EXP(EXP(X))*(EXP(2*X)+(X-1)*EXP(X)-1)/(X+EXP(X))^2)"
+  },
+  {
+    "id": "logQuotient",
+    "title": "Two restrictions on one logarithm",
+    "description": "The original logarithm requires x > 0. Putting it in the denominator rules out x = 1 as well.",
+    "input": "INT(((2*X^2+1)*LN(X)-1)*EXP(X^2)/LN(X)^2)"
+  },
+  {
+    "id": "cosBoundary",
+    "title": "A jump at the boundary",
+    "description": "The integral is π for |A| < 1, π/2 at A = ±1 and zero for |A| > 1. One sign function covers all three cases.",
+    "input": "INT((1-A*COS(X))/(1-2*A*COS(X)+A^2):0:PI)"
+  },
+  {
+    "id": "logCosine",
+    "title": "A logarithm with a parameter",
+    "description": "The absolute value in the answer matters. It makes the result zero for |A| ≤ 1 and 2π ln|A| outside that interval.",
+    "input": "INT(LN(1-2*A*COS(X)+A^2):0:PI)"
+  },
+  {
+    "id": "logTan",
+    "title": "A squared sine over a squared log",
+    "description": "Substituting t = ln(tan x) turns the interval into the entire real line. The sign of A drops out, leaving π|A|/2.",
+    "input": "INT(SIN(A*LN(TAN(X)))^2/LN(TAN(X))^2/SIN(2*X):0:PI/2)"
+  },
+  {
+    "id": "quadraticPhase",
+    "title": "A quadratic phase",
+    "description": "The integral converges conditionally. Completing the square in ln(tan x) explains the A²/4 in the cosine.",
+    "input": "INT(COS(LN(TAN(X))^2+A*LN(TAN(X)))/SIN(2*X):0:PI/2)"
+  },
+  {
+    "id": "cubicPhase",
+    "title": "When does zero make sense?",
+    "description": "The two halves cancel only when each converges. B < 1 gives absolute convergence, B = 1 gives conditional convergence and B > 1 gives divergence.",
+    "input": "INT(SIN(LN(TAN(X))^3+A*LN(TAN(X)))/SIN(2*X)^B:0:PI/2)"
+  },
+  {
+    "id": "gammaBoundary",
+    "title": "A removable singularity in the answer",
+    "description": "Scroll down for Z = (1 − A)/2. At A = 1 the quotient would divide by zero. The integral itself is π/4.",
+    "input": "INT(SIN(LN(TAN(X))^2)/ABS(LN(TAN(X)))^A/SIN(2*X):0:PI/2)"
+  },
+  {
+    "id": "betaSymmetry",
+    "title": "A parameter that disappears",
+    "description": "Reflect x about π/2. The two weights add to one, so the answer is independent of A.",
+    "input": "INT(SIN(LN(SIN(X)))/(1+TAN(X/2)^A):0:PI)"
+  },
+  {
+    "id": "digammaWeight",
+    "title": "A logarithmic weight",
+    "description": "Reflection replaces the weight by ln(sin x). Differentiating a beta integral introduces the digamma function ψ.",
+    "input": "INT(SIN(LN(SIN(X)))*LN(1+COS(X)):0:PI)"
+  },
+  {
+    "id": "logPeriod",
+    "title": "Infinitely many sign changes",
+    "description": "The substitution t = −ln x turns the oscillations into a periodic function with an exponential weight. The integral converges for A > 0.",
+    "input": "INT(X^(A-1)*ABS(SIN(LN(X))):0:1)"
+  },
+  {
+    "id": "nestedLog",
+    "title": "An infinite sequence of zeros",
+    "description": "The zeros of sin(ln x) pile up at zero. NovaCAS integrates one period after substitution, then sums the rest as a geometric series.",
+    "input": "INT(SIN(LN(ABS(SIN(LN(X))))):0:1)"
+  },
+  {
+    "id": "weightedPeriod",
+    "title": "The same oscillations with a weight",
+    "description": "Multiplying by x^(A−1) changes the answer to a gamma quotient. The condition A > 0 determines whether the periods add up.",
+    "input": "INT(X^(A-1)*SIN(LN(ABS(SIN(LN(X))))):0:1)"
+  },
+  {
+    "id": "sinLogSin",
+    "title": "A sine inside a logarithm",
+    "description": "The antiderivative uses the imaginary part of an incomplete beta function. It applies on each interval where sin x is positive.",
+    "input": "INT(SIN(LN(SIN(X))))"
+  },
+  {
+    "id": "cubicSub",
+    "title": "Change the inner power",
+    "description": "Replace x² by x³ and 2x by 3x². The same substitution works with the new derivative factor.",
+    "input": "INT(3*X^2*(1-EXP(-X^3))*EXP(EXP(X^3)))"
+  }
+]

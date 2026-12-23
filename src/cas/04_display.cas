@@ -52,6 +52,20 @@ def present(v):
         else:
             caseint(q,SNZ,v)
             caseint(q,SZERO,M[M_ALT])
+    elif k==KINT and M[M_STYLE]==6:
+        say("INT=")
+        transprint(v)
+        nl()
+    elif k==KINT and M[M_STYLE]==5:
+        say("I=")
+        pretty(v,0,0)
+        say("+C")
+        nl()
+        streamdefs(M[M_ANTI])
+    elif k==KINT and M[M_STYLE]==4:
+        oscprint(v)
+    elif k==KINT and M[M_STYLE]==3:
+        obstruction(v)
     elif k==KINT and M[M_STYLE]==2:
         say("INT=DIVERGES")
         nl()
@@ -124,8 +138,14 @@ def pretty(u,p,mag):
     k=kind(u)
     a=left(u)
     b=right(u)
+    if k>=KBMIN and k<KBEND:
+        return waveprint(k,a,b)
+    if k==KBSTREAM or k==KBSTREAM+1:
+        if M[M_STYLE]!=5:
+            error("USE INT")
+        return streammain(k,b)
     if k==INTEGERK:
-        putc('K')
+        putc('K'-b)
         return 1
     if k==VAR:
         putc(a)

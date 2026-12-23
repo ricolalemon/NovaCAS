@@ -159,7 +159,7 @@ vmWrite:
     ld l,c
     jr vmLoop
 vmProc:
-    cp 224
+    cp vmFarBase
     jr nc,vmFar
     sub 160
     ld c,a
@@ -178,7 +178,7 @@ vmProc:
     pop hl
     jr vmCall
 vmFar:
-    sub 224
+    sub vmFarBase
     push af
     ld a,(de)
     inc de

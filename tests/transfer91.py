@@ -2,7 +2,7 @@
 A matched command must preserve its input buffer, including optional X,
 and must not discard the endpoints, skip the OS restore, or run twice.
 """
-from machine import run,check_bank,L,extract
+from machine import cas_bank,run,check_bank,L,extract
 from nova9_math import numeric,parse,check_numeric,mp,field
 from cancel import exercise
 from collections import Counter
@@ -94,7 +94,7 @@ def transfers():
         count['preserved context']+=1
 
 def stress():
-    for k,s in [('OPERATORS','SOLVE(2^(-X):X)'),('LIMPARSE','LIM(1/X:0)'),('C','INT(LN(1+X^2):X:0:1)'),('CAS27','INT(X^X)'),('CAS18','INT(EXP(-A*X^2):-INF:INF)'),('CAS22','INT(EXP(-A*X^2):-INF:INF)')]:
+    for k,s in [('OPERATORS','SOLVE(2^(-X):X)'),('LIMPARSE','LIM(1/X:0)'),('C','INT(LN(1+X^2):X:0:1)'),(cas_bank('anti'),'INT(X^X)'),(cas_bank('tail'),'INT(EXP(-A*X^2):-INF:INF)'),(cas_bank('gaussian'),'INT(EXP(-A*X^2):-INF:INF)')]:
         check_bank(k,s)
         count['corrupted payloads']+=3
     for s in ['INT(1/(X^3+X+1))','INT(SIN(SQRT(X)):X:0:1)','SOLVE(2^(-X):X)','LIM(1/X:0)','INT(X^4*EXP(A*X^2+B*X))','INT(EXP(-A*X^2):-INF:INF)','INT(SIN(A*X^2)/X:0:INF)']:

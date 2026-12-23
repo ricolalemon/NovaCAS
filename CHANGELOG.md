@@ -1,3 +1,21 @@
+# NovaCAS 9.6 Beta
+
+## Symbolic integration
+
+* The integrator now handles more double exponentials, repeated rational factors and logarithmic derivatives. It can match the derivative of an inner function up to a constant and recover a hidden product or quotient.
+* A restricted Risch step solves a rational differential equation for one exponential extension. Some cases now have a proof of non-elementarity and an exact series. [See the degree limits and two worked inputs](MANUAL.md#exponential-extensions-and-improper-integrals).
+* New interval methods use symmetry, log-tangent substitutions and sums over repeating periods. Results can distinguish absolute convergence, conditional convergence and divergence, including exceptional parameter values.
+* Logarithmic oscillations can yield incomplete beta, gamma, digamma and hypergeometric expressions. Real and imaginary parts are kept symbolic when needed.
+* Equations with absolute values and logarithms retain the restrictions on each branch. Series calculations can rescale the expansion variable to reduce coefficient growth.
+
+## Calculator and browser
+
+[Explore 17 integrals](https://ricolalemon.github.io/NovaCAS/#lab) with real input and answer screens. Each opens as an editable calculation. [Hardware checks](hardware/v96/README.md) include the extra scroll needed for a parameter definition and two relaunches after the initial run.
+
+## Upgrading
+
+Use the [14-file upgrade](INSTALL.md) for 9.4 through 9.5.1. Keep NVSLOTS in RAM. Archive usage rises by 10,110 bytes from 9.5.1 to 132,770 bytes. Installed RAM stays at 13,354 bytes. The release builder checks all 15 files against the calculator readback.
+
 # NovaCAS 9.5.1 Beta
 
 ## Reopening NovaCAS after a USB transfer

@@ -1,0 +1,117 @@
+# Multiply complex powers before taking their real/imaginary parts.
+# The two original logs imply sin(g)>0 and cos(g)>0 separately.
+def pairnode(k,g,b,c,d):
+    return node(KBP+k-KSIN,g,node(ARG,b,node(ARG,c,d)))
+
+def pairwave(k,w,b,d,r):
+    if kind(w)!=KSIN and kind(w)!=KCOS:
+        return NIL
+    g=left(w)
+    t=r
+    while t!=1:
+        f=head(t,'*')
+        t=rest(t,'*',1)
+        j=kind(f)
+        if j!=KSIN and j!=KCOS:
+            continue
+        y=phaseparts(f)
+        if y==NIL:
+            continue
+        v=left(y)
+        p=right(y)
+        c=left(p)
+        e=left(right(p))
+        if right(right(p)) or kind(v)==kind(w) or (kind(v)!=KSIN and kind(v)!=KCOS) or left(v)!=g:
+            continue
+        h=chainratio(without(r,f),g)
+        if h==NIL:
+            continue
+        if kind(w)==KCOS:
+            a=b
+            b=c
+            c=a
+            a=d
+            d=e
+            e=a
+            a=k
+            k=j
+            j=a
+        f=KCOS if j==k else KSIN
+        a=pairnode(f,g,b,c,add(d,e))
+        p=pairnode(f,g,b,neg(c),sub(d,e))
+        if j==KSIN:
+            if k==KSIN:
+                a=neg(a)
+            else:
+                p=neg(p)
+        return mul(mul(HALF,h),add(a,p))
+    return NIL
+
+def pairprime(k,g,r):
+    if uses(r):
+        error("FIX PARAMS")
+    t=add(right(right(r)),mul(left(r),unary(KLN,unary(KSIN,g))))
+    t=add(t,mul(left(right(r)),unary(KLN,unary(KCOS,g))))
+    return mul(diff(g),unary(KSIN+(k&1),t))
+
+def pairprint(k,g,r):
+    projection(k&1)
+    phaseprint(right(right(r)))
+    say("BINC(SIN(")
+    pretty(g,0,0)
+    say(")^2:")
+    complexpart(1,left(r),2)
+    putc(':')
+    complexpart(1,left(right(r)),2)
+    say(")/2)")
+    return 1
+
+# Integer sidebands of a logarithmic phase. The recurrence for
+# exp(i*n*g) follows from exp(i*g) +/- exp(-i*g). The base n=1
+# splits into one shifted beta moment and one elementary substitution.
+def sideband(k,w,b,d,m,s,t):
+    if kind(w)!=KSIN and kind(w)!=KCOS:
+        return NIL
+    g=left(w)
+    # A second logarithm can also arrive directly inside one phase.
+    # Match it before trying a harmonic multiple of the inner angle.
+    if not m:
+        c=independent(t)
+        v=divi(t,c)
+        if kind(v)==KLN:
+            y=left(v)
+            if left(y)!=g or kind(y)!=(KCOS if kind(w)==KSIN else KSIN):
+                return NIL
+            h=chainratio(s,g)
+            if h==NIL:
+                return NIL
+            if kind(w)==KSIN:
+                return mul(h,pairnode(k,g,b,c,d))
+            return mul(h,pairnode(k,g,c,b,d))
+    a=divi(t,g)
+    if kind(a)!=NUM or not a:
+        return NIL
+    sign=NEG if signed(a) else 1
+    j=mul(a,sign)
+    if j>3 or (signs(add(1,m))!=SPOS and (signs(b)&SZERO)):
+        return NIL
+    h=chainratio(s,g)
+    if h==NIL:
+        return NIL
+    return mul(h,bandstep(k,w,b,d,m,j,sign))
+
+def bandstep(k,w,b,d,m,j,sign):
+    if not j:
+        return wbnode(KBW+((k-KSIN)<<1)+(kind(w)-KSIN),left(w),b,d,m,0)
+    z=KCOS if k==KSIN else KSIN
+    h=sign if k==KSIN else neg(sign)
+    p=add(m,1)
+    if kind(w)==KSIN:
+        a=mul(h,bandstep(z,w,b,d,p,j-1,sign))
+        if j==1:
+            return add(a,rotor(k,w,b,d,m))
+        return add(mul(2,a),bandstep(k,w,b,d,m,j-2,sign))
+    a=bandstep(k,w,b,d,p,j-1,sign)
+    if j==1:
+        return sub(a,mul(h,rotor(z,w,b,d,m)))
+    return sub(mul(2,a),bandstep(k,w,b,d,m,j-2,sign))

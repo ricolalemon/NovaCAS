@@ -32,6 +32,10 @@ def compose(k,b,o):
         return maclaurin(k,o)
     else:
         error("USE ZERO CENTER")
+    # In a scaled log series distribute the division by i over the
+    # terms. Storing i times the final coefficient can overflow even
+    # when every reduced coefficient is representable.
+    early=k==KLN and M[M_STEP]!=1
     i=1
     while i<=n:
         r=0
@@ -43,13 +47,15 @@ def compose(k,b,o):
                 elif k==KEXP:
                     c=small(j)
                 elif j==i:
-                    r=add(r,mul(small(i),W[p+i]))
+                    r=add(r,W[p+i] if early else mul(small(i),W[p+i]))
                     break
                 else:
                     c=qneg(small(i-j))
+                    if early:
+                        c=divi(c,small(i))
                 r=add(r,mul(c,mul(W[p+j],W[o+i-j])))
             j=j+1
-        d=small(i)
+        d=1 if early else small(i)
         if k!=KEXP:
             d=mul(d,a)
         W[o+i]=divi(r,d)

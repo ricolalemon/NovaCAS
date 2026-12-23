@@ -5,7 +5,7 @@ No desktop code is linked into the handheld.
 """
 from nova9_math import *
 from nova9_ui import Calc,command,path,slotlist,slots,ORIGINAL,settext,extract,invariant
-from machine import check_bank
+from machine import cas_bank,check_bank
 from cancel import exercise
 mp.mp.dps=54
 count=Counter()
@@ -131,7 +131,7 @@ def keypad():
     assert command(c,'DEF(F:X:PSI(X:6))')=='F(X)=PSI(X:6)'
     assert command(c,'DER(F(X))')=='D=PSI(X:7)WHERE X>0'
     print('Verified TRACE on page 4, example, two insertions, undo, length and stored functions.')
-    for key,s in [('CAS18','INT(EXP(X^3):A:B)'),('CAS17','DER(INT(EXP(X^3)))'),('CAS3','DER(KUM(A:B:X))')]:
+    for key,s in [(cas_bank('monexp'),'INT(EXP(X^3):A:B)'),(cas_bank('present'),'DER(INT(EXP(X^3)))'),(cas_bank('diff'),'DER(KUM(A:B:X))')]:
         check_bank(key,s)
         count['damaged banks']+=3
         for t in [0,1500000,6500000]:

@@ -1,29 +1,36 @@
 # CAS bytecode by bank. Bank 0 stays resident.
 0 numeric signed uses neg sub divi sq baseof exponent head rest lead body key add mul power binary rebuild without degree independent requirepath endpoint infsign
 1 main expect expression product prefix numberin primary moreargs
-2 asangle trigshort shorten mergefunctions conjugate productint chainover raycheck expremainder
-3 diff slope derivcmd derivative parts chainratio
-4 conditions pretty prpow denomcount prmul showroots scanfield section scancards printset
-5 flip signmul signs infer restrict record hypothesis kummer rootpower
-6 integral intgoal oscillates dointegral
-7 rootq polydiv reducepoly quadinv qnegint perfectroot factor ratfactor oddfactor evenquartic
-8 unary bridge directtree
-9 arguments applymany multipoint apply substitute bind boundexpr condsubst withargs variable
-10 command solve
-11 fnbit dependencies validate mellin momentvalue factorial droppath eulerratio euler logmoment hasperiod periodic betavalue
-12 parameters angle realpower quotseries emptyvec series trigseries wscan radicalsign
-13 logpolynomial entries determinant logweighted principal peel shiftsin moments2 expstep exprational expsub
-14 harmonic oscillation harmonics caseint splitbound entirefamily branchsign wlinear
-15 advancedprim guarded quadpower definitecases bernoulli exactroot maclaurin softgrow moderate logmoments einchain
-16 readdef scoped reciprocaltrig radwrite exptrig sumpoly linearpart compoundpowers dilog wavemix wavereduce
-17 present
-18 monexp infinity eventually tail dolimit finitefar
-19 absolute common factorout logabs quadpath overlinear factorint loginteger generator phaseform matching trigpowers
-20 numerator discrete prodform rationalint residue peelquad powerratio betaallows betapath
-21 solveeq valid validfor roots invert choices takecase appendcase
-22 expand expandedpower distribute coeff dividepoly separate cancel expmoment gaussian gaussform quadrature preimages decay direction farvalue
-23 replace radicalsub boundvalue bounded interval endcalc finiteend atbound
-24 calculate evalnode specialize atderivative corners localsign localbranch samepoint pointderiv smoothprod
-25 trigexpand splitangle seriescommand seriesconds continuous convolution compose polysolve fresnel logseries
-26 hastrig cost better simplify transform kumjoin scan usesextra
-27 anti direct primitive extras radicalbase
+2 conditions pretty prpow denomcount prmul showroots periods
+3 flip signmul signs infer restrict record hypothesis kummer
+4 rootq polydiv reducepoly quadinv qnegint perfectroot factor ratfactor oddfactor evenquartic
+5 logpolynomial entries determinant logweighted principal peel shiftsin moments2 expstep exprational expsub jacbasis
+6 monexp infinity eventually tail dolimit finitefar complexpart weight trigwave
+7 absolute common factorout logabs quadpath overlinear factorint loginteger generator phaseform matching trigpowers
+8 replace radicalsub boundvalue bounded interval endcalc finiteend atbound phaseparts completeprint
+9 rischtower rischode rvec ratpoly rationalseries obstruction globalprint shiftedwave
+10 specialize atderivative corners localsign localbranch samepoint pointderiv smoothprod slope pairprime
+11 diff derivcmd derivative parts chainratio
+12 unary bridge directtree
+13 jetretry jetpoly arguments applymany multipoint apply substitute bind boundexpr condsubst withargs variable bandstep powerkernel
+14 parameters angle realpower quotseries emptyvec series trigseries wscan radicalsign
+15 harmonic oscillation harmonics caseint splitbound entirefamily branchsign wlinear raywave pairprint phaseprint logwave
+16 advancedprim guarded quadpower definitecases bernoulli exactroot maclaurin softgrow moderate logmoments einchain
+17 readdef scoped reciprocaltrig radwrite exptrig sumpoly linearpart compoundpowers dilog wavemix wavereduce
+18 numerator discrete prodform rationalint residue peelquad powerratio betaallows betapath
+19 solveeq valid validfor roots invert choices takecase appendcase kernelprime
+20 calculate evalnode command
+21 trigexpand splitangle seriescommand seriesconds continuous compose polysolve convolution
+22 wavepeel waveseries streammain streamdefs streamprime projection wavefactor wbnode
+23 balance arcwave oscprint linewave phasevalue polyphase waveprime sideband
+24 asangle trigshort shorten mergefunctions conjugate productint chainover raycheck expremainder pairnode
+25 integral intgoal oscillates dointegral
+26 solve eliminate logreduce kernelprint tanwave kernel waveprint pairwave rootpower
+27 fnbit dependencies validate mellin momentvalue factorial droppath eulerratio euler logmoment hasperiod periodic betavalue rotor
+28 present scanfield section scancards printset
+29 expand expandedpower distribute coeff dividepoly separate cancel expmoment gaussian gaussform quadrature preimages decay direction farvalue completewave
+30 logseries hastrig cost better simplify transform kumjoin scan usesextra wavebound arcweights arcproject
+31 anti direct primitive extras radicalbase tryprimitive
+32 liftbasis laurentexp extension expnormal expmomentz polelift pivotcoef printaxis polynomialarc
+33 logstrip printstrip transprint reflectwave powerarc pathbasis
+34 logaxis affinewave circle sincprod oddarc arcmoment printreflection transformbound fresnel

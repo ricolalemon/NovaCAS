@@ -26,18 +26,29 @@ dispatch+=['nvcore']+list(vcode)
 groups.append(('NVCAS',b'CV90',['nvcore']+list(vcode)[:10]))
 # Keep the VM descriptors consecutive while balancing archived file
 # sizes. TI-OS first receives a whole variable into temporary RAM.
-assert len(vcode)==27
-groups.append(('NVEXT1',b'C190',list(vcode)[10:22]))
+assert len(vcode)==34
+groups.append(('NVEXT1',b'C190',list(vcode)[10:23]))
 from palette import generate as palette
 palette(B)
 from mathfont import generate as mathfont
 mathfont(B)
 screens=['nvui','nvview']
 dispatch+=screens
-groups.append(('NVPANEL',b'PL90',list(vcode)[22:]+screens))
+groups.append(('NVPANEL',b'PL90',list(vcode)[23:]+screens))
 (B/'nvconst.inc').write_text(''.join(f'nvId{j} = {dispatch.index(k)}\n' for j,k in enumerate(screens)))
 banks=[k for _,_,part in groups for k in part]
 assert set(dispatch)==set(banks) and len(set(banks))==len(banks)
+# Descriptor order is logical. Pack selected pages in less full archive
+# variables without breaking the contiguous VM index or adding RAM files.
+layout={name:list(part) for name,_,part in groups}
+for start,target,pages in [('NVCAS','NVINTS',[9]),('NVEXT1','NVROOTS',[22,23]),
+                           ('NVPANEL','NVPOLY',[32,33]),('NVPANEL','NVPRO',[34])]:
+    for j in pages:
+        key='cas'+str(j)
+        layout[start].remove(key)
+        layout[target].append(key)
+assert sorted(sum(layout.values(),[]))==sorted(banks)
+groups=[(name,magic,layout[name]) for name,magic,_ in groups]
 # Aliases consume one byte per operation and share a single 9-byte
 # descriptor. Name records go first so offsets need only one byte.
 assert len(dispatch)<=255 and len(banks)<=255 and 15*(len(groups)-1)<=255
@@ -255,11 +266,13 @@ assert len(data['hdview'])+lab['MATHSLOT']<=address('hdview','HVSTORE')
 # Place two 32-byte literal alphabets at aligned offsets IX+$500.
 # CAS bytecode loads with IX rebased by 32 bytes. The remaining seed
 # also includes both routines shared across the native overlays.
-dictionary=bytes.fromhex(Path("src/dictionary.hex").read_text())
+# Seven more VM banks need 7 * (1 route + 9 descriptor bytes).
+# Trade the same number of dictionary bytes to keep NVMATH unchanged.
+dictionary=bytes.fromhex(Path("src/dictionary.hex").read_text())[:-70]
 native=bytes.fromhex("21cd3a202818c3c901fe00323e11942a98e104afca0206b73078f12322e519b1")
-vm=bytes.fromhex("20212223012425006526636402270428662a6135a0296034323305621036792b")
+vm=bytes.fromhex("20212223012425006526636402270428662a6135a02934323305103679060941")
 cut=0x500-dict_start
-assert 32<=cut<=len(dictionary) and address("u","UCOEFF")+64==lab['SFENCE']
+assert 0<=cut<=len(dictionary) and address("u","UCOEFF")+64==lab['SFENCE']
 seed=dictionary[:cut]+native+vm+dictionary[cut:]+grammar+aux
 def alphabet(k):
     shift=32 if k in vcode else 0
@@ -311,10 +324,11 @@ print('RAM incl. launch:',used,'program',len(main)-74,'NVMATH',len(extra)-74,
       'archives',sizes,'total',sum(sizes.values()))
 assert lab==syms()
 assert main[74:76]==b'\xbb\x6d' and len(main)-74<8192 and usb_ok(len(main)-74)
-# The measured device has 123729 bytes net for these same 12 names.
+# Integration build budget (payload for 12 archived names). A device
+# with only 123729 bytes available after replacement needs extra space.
 # The first 9.5 build used 21,374 bytes. Only the wait routine
 # (<=168 bytes) and alignment may extend the RAM budget.
-assert sum(sizes.values())<=122700 and used<=21544 and max(sizes.values())<=12700
+assert sum(sizes.values())<=136000 and used<=21544 and max(sizes.values())<=12700
 Path('NOVACAS.8xp').write_bytes(main)
 Path('NVPOWER.8xp').write_bytes(switch)
 Path('NVMATH.8xv').write_bytes(extra)

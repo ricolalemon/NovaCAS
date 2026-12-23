@@ -1,0 +1,122 @@
+[
+  {
+    "name": "NOVACAS",
+    "type": 6,
+    "archive": 0,
+    "bytes": 8188,
+    "sha256": "cea94d4505048faed5e7364f51d43e20e25d2d58a5419b39b66a76c6c61e5129",
+    "status": "installed"
+  },
+  {
+    "name": "NVCALC",
+    "type": 21,
+    "archive": 1,
+    "bytes": 12350,
+    "sha256": "20b22d1ff41b5aab0df8565910b46b3d7c7585e37e3de036e561ebaaa5f39204",
+    "status": "installed"
+  },
+  {
+    "name": "NVCAS",
+    "type": 21,
+    "archive": 1,
+    "bytes": 11266,
+    "sha256": "a8804b5b9df8271e08b408462cba6f4b2659f7000d34268a112f1bd8b2f04d91",
+    "status": "installed"
+  },
+  {
+    "name": "NVEXT1",
+    "type": 21,
+    "archive": 1,
+    "bytes": 10066,
+    "sha256": "2cb4f03f4862857a290bcd59236f2f8feec22d17df70373f9ccb8e29b454227f",
+    "status": "installed"
+  },
+  {
+    "name": "NVINTS",
+    "type": 21,
+    "archive": 1,
+    "bytes": 10186,
+    "sha256": "674a7f13a8b427655376ece193d597d34f809e5cfbae62b69eeb1b9405d996db",
+    "status": "installed"
+  },
+  {
+    "name": "NVMATH",
+    "type": 21,
+    "archive": 0,
+    "bytes": 4944,
+    "sha256": "7201758d398a32a2c0f284cd7867fdfba7a5ce99b86113377ee69838b55ec51b",
+    "status": "installed"
+  },
+  {
+    "name": "NVOPS",
+    "type": 21,
+    "archive": 1,
+    "bytes": 11110,
+    "sha256": "ab7e0a1035ef64b37b77556646cc2c892ec5998c133a28644d060fd4e2ce8147",
+    "status": "installed"
+  },
+  {
+    "name": "NVPANEL",
+    "type": 21,
+    "archive": 1,
+    "bytes": 12364,
+    "sha256": "f3ce2db38ac83da1b5fa3410a43e6062926bb3379a0a947f0eeb97ecf6723d11",
+    "status": "installed"
+  },
+  {
+    "name": "NVPLUS",
+    "type": 21,
+    "archive": 1,
+    "bytes": 11940,
+    "sha256": "f9915827b0469b631913ece250f5bd953dfd4dcd77ec39d71e069dca7dcc0109",
+    "status": "installed"
+  },
+  {
+    "name": "NVPOLY",
+    "type": 21,
+    "archive": 1,
+    "bytes": 10688,
+    "sha256": "abe7767854de4b2abc3075d0add6e2e80246f1ed0d765823f523da79ad64744d",
+    "status": "installed"
+  },
+  {
+    "name": "NVPRO",
+    "type": 21,
+    "archive": 1,
+    "bytes": 10716,
+    "sha256": "905b56e45e24133f5ac40a1473bfe0497d582a014e463fe54b55a029e6037858",
+    "status": "installed"
+  },
+  {
+    "name": "NVREAL",
+    "type": 21,
+    "archive": 1,
+    "bytes": 10680,
+    "sha256": "c0f299113b0352d3d5f48f23d0fb121aaddc791385784962e28117192e171398",
+    "status": "installed"
+  },
+  {
+    "name": "NVROOTS",
+    "type": 21,
+    "archive": 1,
+    "bytes": 10574,
+    "sha256": "0aef106ceb09ea93c10e1491b379b14925586093bb4662703b25bd9b536caa46",
+    "status": "installed"
+  },
+  {
+    "name": "NVTOOLS",
+    "type": 21,
+    "archive": 1,
+    "bytes": 10830,
+    "sha256": "566f6f15aeb60a183923090f02f6f29bc7e47ee86af8f3ca3c88d05451b13842",
+    "status": "installed"
+  },
+  {
+    "name": "NVSLOTS",
+    "type": 21,
+    "archive": 0,
+    "bytes": 222,
+    "sha256": "c3f85b775d8aa1f2b79824e42d4d00f912f687b2d5d885e7f821df0c039fe677",
+    "status": "preserved"
+  }
+]

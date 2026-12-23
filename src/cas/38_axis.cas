@@ -1,0 +1,199 @@
+# With theta=g and t=ln(tan(theta/2)), dtheta=sech(t)dt.
+# sin(theta)=sech(t)=2sin(theta/2)cos(theta/2). Keep the exponent
+# of this even weight separate from the power of |t| at the origin.
+def logaxis(u,g,h,mark):
+    y=mul(HALF,g)
+    s=node(KSIN,g,0)
+    w=node(KLN,node(KTAN,y,0),0)
+    p=node(KSIN,y,0)
+    c=node(KCOS,y,0)
+    d=mul(p,c)
+    if not pathbasis(mark,s,p,c,left(w),d,w):
+        return NIL
+    if not u:
+        return 0
+    m=weight(u,s)
+    j=weight(u,p)
+    if j!=weight(u,c):
+        return NIL
+    v=weight(u,d)
+    if uses(m) or uses(j) or uses(v):
+        return NIL
+    u=divi(u,mul(power(s,m),mul(power(p,j),power(c,j))))
+    u=divi(u,power(d,v))
+    j=add(j,v)
+    h=mul(h,power(2,neg(j)))
+    m=add(m,j)
+    if m==NEG and weight(u,w)==neg(2):
+        v=sincprod(mul(u,sq(w)),w,h)
+        if v!=NIL:
+            return v
+    y=node(KABS,w,0)
+    r=weight(u,y)
+    if not r:
+        r=weight(u,w)
+        if kind(r)!=NUM or right(r)&1:
+            return NIL
+        y=w
+    if uses(r):
+        return NIL
+    u=divi(u,power(y,r))
+    if kind(u)!=KSIN and kind(u)!=KCOS:
+        return NIL
+    return polynomialarc(u,w,m,h,r)
+
+# Polarization of the whole-line sinc norm.
+def sincprod(v,w,h):
+    if kind(v)=='^' and right(v)==2:
+        a=left(v)
+        b=a
+    elif kind(v)=='*':
+        a=left(v)
+        b=right(v)
+    else:
+        return NIL
+    if kind(a)!=KSIN or kind(b)!=KSIN:
+        return NIL
+    a=divi(left(a),w)
+    b=divi(left(b),w)
+    if uses(a) or uses(b):
+        return NIL
+    h=mul(PI,h)
+    if a==b:
+        return mul(h,absolute(a))
+    return mul(mul(HALF,h),sub(absolute(add(a,b)),absolute(sub(a,b))))
+
+# Extract coefficients by powers of the generator, not of x.
+# Require a nonvanishing leading coefficient before classifying tails.
+def polynomialarc(f,w,m,h,r):
+    p=expand(left(f))
+    i=0
+    while i<=16:
+        W[i]=0
+        i=i+1
+    while p:
+        t=head(p,'+')
+        p=rest(p,'+',0)
+        a=independent(t)
+        t=divi(t,a)
+        if t==1:
+            i=0
+        else:
+            i=val(exponent(t))
+            if not i or i>16 or baseof(t)!=w:
+                return NIL
+        W[i]=add(W[i],a)
+    i=0
+    n=0
+    count=0
+    odd=1
+    while i<=16:
+        if W[i]:
+            n=i
+            count=count+1
+            odd=odd&(i&1)
+        i=i+1
+    k=kind(f)
+    if not n:
+        return NIL
+    b=W[n]
+    if not r and odd and k==KSIN:
+        if signs(add(1,m))==SPOS:
+            return 0
+        if not (signs(b)&SZERO) and not (signs(h)&SZERO):
+            return oddarc(m,n)
+    if m!=NEG or signs(b)&SZERO:
+        return NIL
+    if not r and n==2:
+        t=sub(W[0],divi(sq(W[1]),mul(small(4),b)))
+        t=add(t,mul(divi(PI,small(4)),unary(KSIGN,b)))
+        a=mul(h,mul(power(divi(PI,absolute(b)),HALF),unary(k,t)))
+        return a if signs(h)&SZERO else node(KOSC,1,a)
+    if count==1 and (not (n&1) or k==KCOS):
+        return powerarc(k,small(n),b,h,r)
+    return NIL
+
+def oddarc(m,n):
+    z=signs(add(1,m))
+    if z==SNEG or (z==SZERO and n==1):
+        return node(KOSC,2,0)
+    if z==SZERO:
+        return node(KOSC,1,0)
+    if n==1:
+        return node(KOSC,3,node(ARG,1,neg(m)))
+    return node(KTRANS,4,neg(m))
+
+# On a half-line set u=|b| t^n, z=(1+r)/n. The sine transform
+# extends to -1<z<1 by integration by parts. Evaluate z=0 separately.
+def powerarc(k,n,b,h,r):
+    if signs(h)&SZERO:
+        return NIL
+    z=divi(add(1,r),n)
+    h=divi(mul(2,h),n)
+    if k==KSIN:
+        h=mul(h,unary(KSIGN,b))
+    b=absolute(b)
+    t=signs(z)
+    lo=signs(add(z,1)) if k==KSIN else t
+    hi=signs(sub(1,z))
+    if not (lo&SPOS) or not (hi&SPOS):
+        return node(KOSC,2,0)
+    if t==SZERO:
+        return node(KOSC,1,mul(h,mul(HALF,PI)))
+    if lo==SPOS and hi==SPOS and not (t&SZERO):
+        v=arcmoment(k,b,h,z)
+        return v if t==SNEG else node(KOSC,1,v)
+    if bits(z)&bits(Z) or bits(b)&bits(Z) or bits(h)&bits(Z):
+        return NIL
+    v=arcmoment(k,b,h,Z)
+    return node(KTRANS,5,node(ARG,z,node(ARG,v,mul(PI,mul(HALF,h)) if k==KSIN else 0)))
+
+def arcmoment(k,b,h,z):
+    q=mul(h,unary(k,mul(HALF,mul(PI,z))))
+    q=divi(q,power(b,z))
+    if k==KSIN:
+        return mul(q,divi(euler(add(1,z)),z))
+    return mul(q,euler(z))
+
+def printaxis(mode,r):
+    if mode==4:
+        say("0 IF ")
+        pretty(r,0,0)
+        say("<=1")
+        nl()
+        say("ABSOLUTE IF ")
+        pretty(r,0,0)
+        say("<1")
+        nl()
+        say("CONDITIONAL IF ")
+        pretty(r,0,0)
+        say("=1")
+        nl()
+        say("DIVERGES IF ")
+        pretty(r,0,0)
+        say(">1")
+        return 1
+    z=left(r)
+    r=right(r)
+    pretty(left(r),0,0)
+    nl()
+    if right(r):
+        say("IF -1<Z<1 AND Z<>0")
+        nl()
+        say("INT=")
+        pretty(right(r),0,0)
+        say(" IF Z=0")
+        nl()
+        say("ABSOLUTE IF -1<Z<0")
+        nl()
+        say("CONDITIONAL IF 0<=Z<1")
+        nl()
+        say("DIVERGES IF Z<=-1 OR Z>=1")
+    else:
+        say("CONDITIONAL IF 0<Z<1")
+        nl()
+        say("DIVERGES OTHERWISE")
+    nl()
+    say("Z=")
+    pretty(z,0,0)
+    return 1

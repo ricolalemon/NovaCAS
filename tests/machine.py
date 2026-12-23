@@ -45,6 +45,14 @@ def route(index):
     p=L['BANKSTART']+9*MOD[74+L['ROUTESTART']+index]
     assert p+9<=L['DICTSTART']
     return p
+def cas_bank(routine):
+    """Resolve the current bytecode bank for a targeted corruption test."""
+    for line in (ROOT/'src/banks.txt').read_text().splitlines():
+        fields=line.partition('#')[0].split()
+        if routine in fields[1:]:
+            return 'NVCORE' if fields[0]=='0' else 'CAS'+fields[0]
+    raise AssertionError('Unmapped CAS routine '+routine)
+
 def check_bank(bank,expr,entry='ANALYZE',x=0):
     import sys
     mod=sys.modules[__name__]

@@ -37,4 +37,5 @@ def logmoment(c,p,g,m,above,lo,mark):
     a=add(m,1)
     requirepath(a,SPOS)
     requirepath(d,SPOS)
-    return divi(mul(c,euler(a)),power(d,a))
+    # Keep the same grouped parameter in the gamma and power factors.
+    return mul(mul(c,euler(a)),power(d,mul(NEG,a)))

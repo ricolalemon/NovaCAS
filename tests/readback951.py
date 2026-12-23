@@ -21,4 +21,25 @@ def check():
     assert 'WHERE X<>0' in extract(c.m)
     assert c.press('mode').done
     print('9.5.1 device receipt checked. Both 9-frame calculator runs matched.')
-if __name__=='__main__':check()
+
+def archived():
+    # The receipt records 9.5.1, not the current development binaries.
+    # Reuse unchanged files from v95 and overlay only the 9.5.1 delta.
+    import shutil, subprocess, tempfile, sys
+    from pathlib import Path
+    with tempfile.TemporaryDirectory(prefix='nova951-') as tmp:
+        base=Path(tmp)
+        (base/'build').mkdir()
+        for d in ('hardware','src'):
+            (base/d).symlink_to(ROOT/d,target_is_directory=True)
+        shutil.copytree(ROOT/'tests',base/'tests',ignore=shutil.ignore_patterns('__pycache__'))
+        for version in ('v95','v951'):
+            for p in (ROOT/'hardware'/version/'original').glob('*.raw'):
+                target=base/'build' if p.stem in ('archives.txt','NOVACAS.lab') else base
+                shutil.copyfile(p,target/p.stem)
+        subprocess.run([sys.executable,'tests/readback951.py','--original'],cwd=base,check=True)
+
+if __name__=='__main__':
+    import sys
+    if sys.argv[1:]==['--original']:check()
+    else:archived()

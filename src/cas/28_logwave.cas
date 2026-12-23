@@ -1,0 +1,305 @@
+# A wave is the imaginary (SIN) or real (COS) projection of a
+# complex power. Its phase is b*ln(w)+d+t, with w>0. Keep all
+# positivity constraints from evalnode. Never infer ln(uv)=ln u+ln v
+# from positivity of the product alone.
+KBMIN=102
+KBW=110
+KBABS=114
+KBEND=118
+
+def phaseparts(f):
+    t=left(f)
+    d=0
+    b=0
+    phase=0
+    while t:
+        a=head(t,'+')
+        t=rest(t,'+',0)
+        if not uses(a):
+            d=add(d,a)
+        else:
+            h=independent(a)
+            r=divi(a,h)
+            if kind(r)==KLN and not b:
+                b=h
+                w=left(r)
+            else:
+                phase=add(phase,a)
+    if not b:
+        return NIL
+    c=independent(w)
+    if c!=1 and signs(c)==SPOS:
+        w=divi(w,c)
+        d=add(d,mul(b,unary(KLN,c)))
+    return node(ARG,w,node(ARG,b,node(ARG,d,phase)))
+
+# Return the exponent of x in a canonical product; absence means 0.
+def weight(r,x):
+    while r!=1:
+        a=head(r,'*')
+        if baseof(a)==x:
+            return exponent(a)
+        r=rest(r,'*',1)
+    return 0
+
+# Rewrite only integer powers. This is a Jacobian comparison on the
+# original domain, not an enlargement of the domain by cancellation.
+def jacbasis(t):
+    y=1
+    while t!=1:
+        a=head(t,'*')
+        t=rest(t,'*',1)
+        w=baseof(a)
+        if kind(exponent(a))==NUM:
+            g=left(w)
+            if kind(w)==KTAN:
+                a=power(divi(unary(KSIN,g),unary(KCOS,g)),exponent(a))
+            elif kind(w)==KSIN and lead(g)==2:
+                z=body(g)
+                a=power(mul(2,mul(unary(KSIN,z),unary(KCOS,z))),exponent(a))
+        y=mul(y,a)
+    return y
+
+# Integrate h*w'*w^m * S(b ln(w)+d) as a rotated power. This step
+# works for arbitrary differentiable positive w, including compositions.
+def rotor(k,w,b,d,m):
+    p=add(m,1)
+    f=add(mul(b,unary(KLN,w)),d)
+    if not p:
+        restrict(b,SNZ)
+        return divi(neg(unary(KCOS,f)) if k==KSIN else unary(KSIN,f),b)
+    a=mul(p,unary(k,f))
+    c=mul(b,unary(KCOS if k==KSIN else KSIN,f))
+    den=add(sq(p),sq(b))
+    restrict(den,SNZ)
+    return divi(mul(power(w,p),sub(a,c) if k==KSIN else add(a,c)),den)
+
+def wavefactor(k,w,b,d,r):
+    M[M_GUARD]=1
+    v=diff(w)
+    M[M_GUARD]=0
+    if not v:
+        return NIL
+    q=divi(r,v)
+    m=weight(q,w)
+    if uses(m):
+        return NIL
+    q=divi(q,power(w,m))
+    c=independent(q)
+    z=divi(q,c)
+    if z!=1 and hastrig(z):
+        t=jacbasis(z)
+        if kind(w)==KTAN:
+            j=weight(t,unary(KSIN,left(w)))
+            if kind(j)==NUM:
+                t=divi(t,jacbasis(power(w,j)))
+                if not uses(t):
+                    m=add(m,j)
+                    z=t
+        elif not uses(t):
+            z=t
+        elif kind(w)==KSIN or kind(w)==KCOS:
+            j=weight(t,w)
+            if kind(j)==NUM and j:
+                t=divi(t,power(w,j))
+                if not uses(t):
+                    m=add(m,j)
+                    z=t
+    if not uses(z):
+        y=mul(c,z)
+        restrict(separate(y,1),SNZ)
+        return mul(y,rotor(k,w,b,d,m))
+    y=powerkernel(k,w,b,d,m,z)
+    if y==NIL:
+        return NIL
+    restrict(separate(c,1),SNZ)
+    return mul(c,y)
+
+def logwave(u,f):
+    a=phaseparts(f)
+    if a==NIL:
+        return NIL
+    w=left(a)
+    b=left(right(a))
+    d=left(right(right(a)))
+    t=right(right(right(a)))
+    r=without(u,f)
+    k=kind(f)
+    m=weight(r,w)
+    if uses(m):
+        return NIL
+    s=divi(r,power(w,m))
+    if t:
+        return sideband(k,w,b,d,m,s,t)
+    if not m and s!=1:
+        z=pairwave(k,w,b,d,s)
+        if z!=NIL:
+            return z
+    if kind(w)==KTAN:
+        z=tanwave(k,w,b,d,m,s)
+    elif kind(w)=='+':
+        z=shiftedwave(k,w,b,d,m,s)
+    else:
+        z=trigwave(k,w,b,d,m,s)
+    if z!=NIL:
+        return z
+    return wavefactor(k,w,b,d,r)
+
+# w=sin(g) or cos(g). If w is inside an absolute value, dz/dg
+# changes sign at its zeros. The sign prefactor keeps one expression
+# valid on every open component. The zeros stay excluded.
+def trigwave(k,w,b,d,m,s):
+    l=node(KLN,w,0)
+    n=weight(s,l)
+    if n>3:
+        return NIL
+    s=divi(s,power(l,n))
+    tag=KBW
+    if kind(w)==KABS:
+        tag=KBABS
+        w=left(w)
+    if kind(w)!=KSIN and kind(w)!=KCOS:
+        return NIL
+    g=left(w)
+    h=chainratio(s,g)
+    if h==NIL or (signs(add(1,m))!=SPOS and (signs(b)&SZERO)):
+        return NIL
+    tag=tag+((k-KSIN)<<1)+(kind(w)-KSIN)
+    return mul(h,wbnode(tag,g,b,d,m,n))
+
+def wbnode(tag,g,b,d,m,n):
+    return node(tag,g,node(ARG,b,node(ARG,d,node(ARG,m,n))))
+
+# Differentiation of the beta family. Differentiating m brings down
+# ln(w), differentiating b does the same with a quarter turn, and
+# differentiating d rotates the projection without a log factor.
+def waveprime(k,g,r):
+    if k==KBC or k==KBC+1:
+        error("FIX PARAMS")
+    if k==KBP or k==KBP+1:
+        return pairprime(k,g,r)
+    if k<KBW:
+        return kernelprime(k,g,r)
+    b=left(r)
+    d=left(right(r))
+    m=left(right(right(r)))
+    n=right(right(right(r)))
+    w=unary(KSIN+(k&1),g)
+    if k>=KBABS:
+        w=absolute(w)
+    h=0
+    if uses(g):
+        l=unary(KLN,w)
+        a=add(d,mul(b,l))
+        y=unary(KSIN+(((k-KBW)>>1)&1),a)
+        h=mul(diff(g),mul(power(w,m),y))
+        if n:
+            h=mul(h,power(l,n))
+    if uses(r):
+        if n==3 and (uses(m) or uses(b)):
+            error("MOMENT LIMIT")
+        rot=k+2
+        t=1
+        if (k-KBW)&2:
+            rot=k-2
+            t=NEG
+        if uses(m):
+            h=add(h,mul(diff(m),wbnode(k,g,b,d,m,n+1)))
+        if uses(b):
+            h=add(h,mul(mul(t,diff(b)),wbnode(rot,g,b,d,m,n+1)))
+        if uses(d):
+            h=add(h,mul(mul(t,diff(d)),wbnode(rot,g,b,d,m,n)))
+    return h
+
+def waveprint(k,g,r):
+    if k==KBC or k==KBC+1:
+        return completeprint(k,g,r)
+    if k==KBP or k==KBP+1:
+        return pairprint(k,g,r)
+    if k<KBW:
+        return kernelprint(k,g,r)
+    b=left(r)
+    d=left(right(r))
+    m=left(right(right(r)))
+    n=right(right(right(r)))
+    projection(((k-KBW)>>1)&1)
+    if k>=KBABS:
+        pretty(unary(KSIGN,unary(KSIN+(k&1),g)),3,0)
+        putc('*')
+    if m:
+        say("2^")
+        pretty(m,4,0)
+        putc('*')
+    l=unary(KLN,2)
+    phaseprint(add(d,mul(b,l)))
+    if n:
+        putc('(')
+    j=0
+    c=1
+    while j<=n:
+        if j:
+            putc('+')
+        if n!=j:
+            pretty(power(l,n-j),3,0)
+            putc('*')
+        if c!=1:
+            pretty(c,2,0)
+            putc('*')
+        if j:
+            putc('D')
+        say("BINC((1")
+        if k&1:
+            say("+SIN(")
+        else:
+            say("-COS(")
+        pretty(g,0,0)
+        say("))/2")
+        z=2
+        while z:
+            putc(':')
+            complexpart(add(1,m),b,2)
+            z=z-1
+        if j:
+            putc(':')
+            number(j)
+        putc(')')
+        if j<n:
+            c=divi(mul(c,n-j),mul(2,j+1))
+        j=j+1
+    if n:
+        putc(')')
+    putc(')')
+    return 1
+
+def projection(real):
+    if real:
+        say("RE(")
+    else:
+        say("IM(")
+    return 1
+
+def phaseprint(d):
+    if d:
+        say("EXP(&*")
+        pretty(d,3,0)
+        say(")*")
+    return 1
+
+def complexpart(a,b,n):
+    if not b:
+        return pretty(divi(a,n),0,0)
+    putc('(')
+    pretty(a,0,0)
+    if signed(lead(b)):
+        say("-&")
+        b=neg(b)
+    else:
+        say("+&")
+    if b!=1:
+        putc('*')
+        pretty(b,3,0)
+    putc(')')
+    if n!=1:
+        putc('/')
+        pretty(n,3,0)
+    return 1

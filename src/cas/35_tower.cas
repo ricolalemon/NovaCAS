@@ -1,0 +1,153 @@
+# Hyperexponential extensions. Try the existing elementary and special
+# primitives first. An unsuccessful ansatz here proves nothing.
+def extension(f):
+    t=f
+    while t!=1:
+        e=head(t,'*')
+        t=rest(t,'*',1)
+        if kind(e)!=KEXP or not uses(e):
+            continue
+        g=left(e)
+        r=without(f,e)
+        if kind(baseof(separate(r,1)))!=NUM and degree(separate(r,1))==NIL:
+            z=polelift(r,g)
+            if z!=NIL:
+                return mul(z,e)
+        c=independent(g)
+        w=divi(g,c)
+        if not (signs(c)&SZERO):
+            z=laurentexp(r,w,c,e)
+            if z!=NIL:
+                return z
+    return NIL
+
+# z=exp(H), dz=z*H' dx. A Laurent polynomial in z times H'
+# becomes a finite sum of moments of exp(c*z). The simple pole
+# contributes Ei(c*z). Its coefficient can cancel between moments.
+def laurentexp(r,z,c,e):
+    # In the ordinary generator z, take moments of z*r/z'.
+    # Keep the exponential generator intact when exp(H) has survived
+    # normalization. Otherwise recover powers written as exp(j ln z).
+    h=left(z) if kind(z)==KEXP else 0
+    d=diff(h) if h else diff(z)
+    if not d:
+        return NIL
+    u=expand(divi(r if h else mul(z,r),d))
+    v=0
+    while u:
+        a=head(u,'+')
+        u=rest(u,'+',0)
+        n=0
+        b=1
+        while a!=1:
+            t=head(a,'*')
+            a=rest(a,'*',1)
+            if not uses(t):
+                b=mul(b,t)
+                continue
+            w=baseof(t)
+            if w==z:
+                n=add(n,exponent(t))
+                continue
+            if kind(w)!=KEXP:
+                return NIL
+            y=divi(left(w),h if h else node(KLN,z,0))
+            if uses(y):
+                return NIL
+            n=add(n,mul(y,exponent(t)))
+        if kind(n)!=NUM or val(absolute(n))>8:
+            return NIL
+        v=add(v,distribute(b,expmomentz(z,c,e,n)))
+    return v
+
+def expmomentz(z,c,e,n):
+    if not n:
+        return node(KEI,left(e),0)
+    if signed(n):
+        r=expmomentz(z,c,e,add(n,1))
+        return distribute(divi(1,n),sub(mul(e,power(z,n)),distribute(c,r)))
+    k=sub(n,1)
+    v=mul(e,power(z,k))
+    if k:
+        v=sub(v,distribute(k,expmomentz(z,c,e,k)))
+    return distribute(divi(1,c),v)
+
+# Normalize products such as exp(g)^j exp(h) into exp(j*g+h).
+# Only integer powers are folded here. The other factors are kept
+# as independent formal monomials. Equality suffices for a certificate.
+def expnormal(p):
+    p=expand(p)
+    v=0
+    while p:
+        a=head(p,'+')
+        p=rest(p,'+',0)
+        g=0
+        b=1
+        while a!=1:
+            t=head(a,'*')
+            a=rest(a,'*',1)
+            if kind(baseof(t))==KEXP and kind(exponent(t))==NUM:
+                g=add(g,distribute(left(baseof(t)),exponent(t)))
+            else:
+                b=mul(b,t)
+        v=add(v,mul(b,unary(KEXP,g)))
+    return v
+
+def pivotcoef(p,w):
+    while p:
+        t=head(p,'+')
+        if body(t)==w:
+            return lead(t)
+        p=rest(p,'+',0)
+    return 0
+
+# For exp(G)*P/D^s seek exp(G)*U/D^(s-1), where D can
+# contain other generators. Work with exact rational pivots on
+# L(U)=D*U'+(D*G'-(s-1)*D')*U. Columns L(x^j) are reduced
+# alongside their preimages. Only a zero residual returns an answer.
+def polelift(r,g):
+    # A residual factor such as 1/x from (ln x)' belongs to P.
+    v=separate(r,1)
+    while v!=1:
+        q=head(v,'*')
+        v=rest(v,'*',1)
+        d=baseof(q)
+        s=val(exponent(q))
+        if s>=2 and s<=8 and uses(d) and degree(d)==NIL:
+            return liftbasis(mul(r,q),g,d,small(s-1))
+    return NIL
+
+def liftbasis(r,g,d,s):
+    old=M[M_GUARD]
+    M[M_GUARD]=1
+    h=sub(mul(d,diff(g)),mul(s,diff(d)))
+    M[M_GUARD]=old
+    p=expnormal(r)
+    u=0
+    j=0
+    while j<=6:
+        t=power(M[M_VAR],small(j))
+        v=expnormal(add(mul(t,h),mul(d,diff(t))))
+        i=0
+        while i<j and v:
+            a=W[i]
+            if a:
+                b=pivotcoef(v,body(head(a,'+')))
+                if b:
+                    v=sub(v,distribute(b,a))
+                    t=sub(t,distribute(b,W[i+8]))
+            i=i+1
+        if v:
+            b=divi(1,lead(head(v,'+')))
+            v=distribute(b,v)
+            t=distribute(b,t)
+            b=pivotcoef(p,body(head(v,'+')))
+            if b:
+                p=sub(p,distribute(b,v))
+                u=add(u,distribute(b,t))
+                if not p:
+                    return divi(u,power(d,s))
+        W[j]=v
+        W[j+8]=t
+        j=j+1
+    return NIL

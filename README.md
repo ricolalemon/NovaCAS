@@ -1,12 +1,39 @@
-# NovaCAS 9.5.1 Beta
+# NovaCAS 9.6 Beta
 
 NovaCAS adds an offline computer algebra system to the **monochrome TI-84 Plus**. The calculator’s Z80 does the math, so you can unplug the USB cable after installation. Use symbols for the bounds of an integral, solve an equation exactly or explore a function with one press of **ENTER**.
 
-[Try NovaCAS in your browser](https://ricolalemon.github.io/NovaCAS/NovaCAS.html) · [Download the beta](https://github.com/ricolalemon/NovaCAS/releases/tag/v9.5.1-beta.1) · [Installation guide](INSTALL.md) · [Keypad and syntax](MANUAL.md)
+[Try NovaCAS in your browser](https://ricolalemon.github.io/NovaCAS/NovaCAS.html) · [Download the beta](https://github.com/ricolalemon/NovaCAS/releases/tag/v9.6.0-beta.1) · [Installation guide](INSTALL.md) · [Keypad and syntax](MANUAL.md)
 
-**New in 9.5.1** · NovaCAS releases its working memory before it waits for a key. If a USB memory or directory request takes you back to the home screen, you can launch NovaCAS again without manually freeing RAM. [See the hardware tests](hardware/v951/README.md).
+## What can a TI-84 Plus do with this integral?
 
-**Already on 9.5?** [Download the two-file upgrade](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/NovaCAS-9.5.1-Beta-upgrade.zip). Send `NVMATH` first, then `NOVACAS`, both to RAM. Keep `NVSLOTS` and all 12 archive modules in place.
+$$
+\int_0^1 \sin\!\big(\ln |\sin(\ln x)|\big)\,dx
+= -\frac{\pi\sin(\ln 2)}{2\sinh(\pi/2)}
+$$
+
+The zeros of $\sin(\ln x)$ accumulate at zero. The outer sine oscillates infinitely often near each one. Substituting $t=-\ln x$ turns the problem into a repeating pattern with a decaying weight. Each successive period contributes $e^{-\pi}$ times as much as the last, so NovaCAS can sum the entire integral.
+
+[**Run this on the Z80 simulator**](https://ricolalemon.github.io/NovaCAS/NovaCAS.html#example/nestedLog) · [Add a weight and find the convergence condition](https://ricolalemon.github.io/NovaCAS/NovaCAS.html#example/weightedPeriod)
+
+<img src="hardware/v96/case-14-0.png" alt="TI-84 Plus returning minus pi times sine of log two divided by twice the hyperbolic sine of pi over two" width="336">
+
+That answer came from a monochrome TI-84 Plus. [Browse all 17 calculator examples](https://ricolalemon.github.io/NovaCAS/#lab) to see the inputs and results. Choose **Edit & run** to change the math. Each link sends the expression to the simulator, which computes the result from scratch.
+
+**Upgrading from 9.5.1?** [Download the 14-file upgrade](https://github.com/ricolalemon/NovaCAS/releases/download/v9.6.0-beta.1/NovaCAS-9.6-Beta-upgrade.zip). Replace all 12 archive modules plus NVMATH and NOVACAS in RAM. Keep NVSLOTS to preserve F, G and H. Allow 10,110 additional archive bytes and room for transfers.
+
+## New in 9.6
+
+| Try it | What to watch for |
+| --- | --- |
+| [Integrate sin(ln(sin x))](https://ricolalemon.github.io/NovaCAS/NovaCAS.html#example/sinLogSin) | NovaCAS expresses the answer using the imaginary part of an incomplete beta function. The screen keeps the condition sin x > 0. |
+| [Start with a double exponential](https://ricolalemon.github.io/NovaCAS/NovaCAS.html#example/doubleExp) and [change one coefficient](https://ricolalemon.github.io/NovaCAS/NovaCAS.html#example/expIntegral) | The first antiderivative is elementary. The second needs the exponential integral Ei. [Switch the inner power to a cube](https://ricolalemon.github.io/NovaCAS/NovaCAS.html#example/cubicSub) to see how the substitution changes. |
+| [Test cancellation at two singular endpoints](https://ricolalemon.github.io/NovaCAS/NovaCAS.html#example/cubicPhase) | For a cubic phase in ln(tan x), the result is zero with absolute convergence for B < 1 and conditional convergence for B = 1. For B > 1 the integral diverges. |
+| [Find the special value hidden in a gamma quotient](https://ricolalemon.github.io/NovaCAS/NovaCAS.html#example/gammaBoundary) | Substituting A = 1 directly into the general formula would divide by zero. NovaCAS gives π/4 for that case. Scroll down for the definition of Z. |
+| [Integrate a logarithm with a parameter](https://ricolalemon.github.io/NovaCAS/NovaCAS.html#example/logCosine) | A single formula gives zero when the absolute value of A is at most 1 and 2π ln(abs(A)) otherwise. |
+
+For exponential functions multiplied by rational expressions, 9.6 solves a [restricted Risch differential equation](MANUAL.md#exponential-extensions-and-improper-integrals). In supported cases it can prove that there is no elementary antiderivative and return an exact series. The manual explains the difference between that proof and a search that runs out of room.
+
+The [equation solver and series engine](MANUAL.md#new-in-96) also handle more cases. Try `SOLVE(LN(X)+LN(X-2):LN(3))`. Both 3 and −1 solve the resulting quadratic, but only 3 satisfies the two original logarithms. For series, rescaling the expansion variable can keep intermediate coefficients small enough to fit in the calculator’s exact arithmetic.
 
 ## One expression, four results
 
@@ -35,7 +62,7 @@ Each example opens in the simulator with the input and result ready to explore.
 
 ## Where the domain matters
 
-Canceling a factor can hide a hole in a graph. For example, `SIMP((X^2+5*X+6)/(X+2))` gives **x + 3** and keeps **x ≠ −2**. NovaCAS 9.5 also checks what happens at a point before reporting a derivative.
+Canceling a factor can hide a hole in a graph. For example, `SIMP((X^2+5*X+6)/(X+2))` gives **x + 3** and keeps **x ≠ −2**. NovaCAS also checks what happens at a point before reporting a derivative.
 
 | Input | Result | Why |
 | --- | --- | --- |
@@ -44,14 +71,14 @@ Canceling a factor can hide a hole in a graph. For example, `SIMP((X^2+5*X+6)/(X
 | `AT(DER(ABS(X)):X:0)` | Undefined | The left and right slopes differ. |
 | `X^0-1` | 0 for x ≠ 0 | The original expression is undefined at zero. |
 
-[Replay six examples recorded on a TI-84 Plus](https://ricolalemon.github.io/NovaCAS/) or see [the release history](CHANGELOG.md), including when NovaCAS returns `CHECK POINT`.
+[Replay six examples recorded on a TI-84 Plus](https://ricolalemon.github.io/NovaCAS/#past) or see [the release history](CHANGELOG.md), including when NovaCAS returns `CHECK POINT`.
 
 ## Calculator specifications
 
-| Item | NovaCAS 9.5.1 Beta |
+| Item | NovaCAS 9.6 Beta |
 | --- | --- |
 | Hardware tested | Monochrome TI-84 Plus running TI-OS 2.53, with a 96 × 64 display |
-| Archive | 122,660 bytes across 12 modules |
+| Archive | 132,770 bytes across 12 modules |
 | RAM | 13,354 bytes installed, plus 8,188 bytes at launch. Leave room for the variable table and temporary data. |
 | Input | Up to 69 characters per expression |
 | Saved functions | F, G and H, each with up to 8 arguments |
@@ -59,7 +86,7 @@ Canceling a factor can hide a hole in a graph. For example, `SIMP((X^2+5*X+6)/(X
 | Numeric square matrices | 2 × 2 through 4 × 4 |
 | Exact integers | Up to 1,000 digits. [Calculate `2^3321`](https://ricolalemon.github.io/NovaCAS/NovaCAS.html#example/big) to see all 1,000 digits. |
 
-Long expressions or large intermediate values can reach the calculator’s memory or coefficient limits sooner. The [9.5.1 hardware run](hardware/v951/README.md) tested a USB memory query, a directory request and a relaunch. Free RAM stayed at 8,335 bytes across all three tests on that calculator.
+Long expressions or large intermediate values can reach the calculator’s memory or coefficient limits sooner. The [9.6 hardware run](hardware/v96/README.md) covered 17 integrals, 18 result screens and three launches on one TI-84 Plus. Two consecutive relaunches from the home screen left free RAM unchanged at 8,292 bytes.
 
 ## Downloads
 
@@ -67,12 +94,11 @@ Back up the calculator before transferring files. This build targets the monochr
 
 | Package | When to use it |
 | --- | --- |
-| [First install](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/NovaCAS-9.5.1-Beta-install.zip) | All 15 files, including an empty `NVSLOTS` for saved functions. |
-| [Upgrade from 9.5](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/NovaCAS-9.5.1-Beta-upgrade.zip) | Two RAM files. Your saved functions stay in place. |
-| [Upgrade from 9.4 or 9.4.1](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/NovaCAS-9.5.1-Beta-upgrade-from-9.4.zip) | Replace all 12 archive modules and both RAM files. Keep your existing `NVSLOTS` to preserve F, G and H. |
-| [Offline simulator](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/NovaCAS-9.5.1-Beta-offline.zip) | Extract the ZIP and open `NovaCAS.html` in a browser. |
+| [First install](https://github.com/ricolalemon/NovaCAS/releases/download/v9.6.0-beta.1/NovaCAS-9.6-Beta-install.zip) | All 15 files, including a blank `NVSLOTS` for saved functions. |
+| [Upgrade from 9.4, 9.4.1, 9.5 or 9.5.1](https://github.com/ricolalemon/NovaCAS/releases/download/v9.6.0-beta.1/NovaCAS-9.6-Beta-upgrade.zip) | Update all 14 program and math files. Keep the copy of `NVSLOTS` already in RAM. |
+| [Offline simulator](https://github.com/ricolalemon/NovaCAS/releases/download/v9.6.0-beta.1/NovaCAS-9.6-Beta-offline.zip) | Unzip the file and open `NovaCAS.html` in a browser. Search **More examples** for the new integrals. |
 
-[SHA-256 checksums](https://github.com/ricolalemon/NovaCAS/releases/download/v9.5.1-beta.1/SHA256SUMS) are available for all four ZIPs. Follow the [transfer order](INSTALL.md) and run `Asm(prgmNOVACAS)` from the home screen. Press **MODE** once to exit.
+[Verify the three ZIPs](https://github.com/ricolalemon/NovaCAS/releases/download/v9.6.0-beta.1/SHA256SUMS) and follow the [transfer order](INSTALL.md). Run `Asm(prgmNOVACAS)` from the home screen. Press **MODE** once to exit.
 
 ## Build from source
 
@@ -96,10 +122,12 @@ make web
 python3 tests/points95.py
 python3 tests/idle951.py
 python3 tests/readback951.py
+python3 tests/readback96.py
+python3 tests/transform99.py
 python3 tests/check_release.py . --gate > build/gate.json
 ```
 
-Open `NovaCAS.html` to try the local build. Run `make verify` for the full math, keypad, display and packaging tests. Run `make browser` with Chrome installed for browser tests. After a verified build, `python3 tools/distribute.py` writes the ZIPs to `build/release/` and the Pages site to `docs/`.
+Open `NovaCAS.html` to try the local build. Run `make verify` for the full math, keypad, display and packaging tests. Run `make browser` with Chrome installed for browser tests. Run `make release` to verify the build, generate the ZIPs in `build/release/v9.6.0-beta.1/`, test each upgrade path and refresh the Pages site in `docs/`.
 
 ## Project layout
 

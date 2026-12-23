@@ -1,0 +1,181 @@
+# Complete an absolutely convergent oscillatory integral without
+# sampling the frequency at a singular endpoint. The original log
+# argument must be positive on the whole open arc, and both real
+# exponents of sin and cos must be > -1. Reversals keep orientation.
+KBC=108
+
+def wavebound(u,lo,hi,mark,main):
+    if not u:
+        x=M[M_VAR]
+        if (not lo and hi==mul(HALF,PI)) or (not hi and lo==mul(HALF,PI)):
+            if arcweights(1,x,unary(KTAN,x),mul(HALF,PI),mark)!=NIL:
+                droppath(mark)
+                return 0
+        return NIL
+    if lo!=hi and (infsign(lo) or infsign(hi)):
+        z=linewave(u,lo,hi,mark,main)
+        if z!=NIL:
+            return z
+    ray=(not lo and infsign(hi)==SPOS) or (not hi and infsign(lo)==SPOS)
+    if lo==hi or (not ray and (infsign(lo) or infsign(hi))):
+        return NIL
+    t=u
+    while t!=1:
+        f=head(t,'*')
+        t=rest(t,'*',1)
+        if kind(f)!=KSIN and kind(f)!=KCOS:
+            continue
+        a=phaseparts(f)
+        n=1
+        if a==NIL and not ray:
+            a=polyphase(f)
+            if a==NIL or kind(left(a))!=KLN:
+                continue
+            w=left(left(a))
+            n=right(right(right(a)))
+            if kind(w)!=KTAN:
+                continue
+        else:
+            if a==NIL or right(right(right(a))):
+                continue
+            w=left(a)
+        if ray:
+            if w==M[M_VAR]:
+                z=raywave(kind(f),without(u,f),right(a),mark)
+                if z!=NIL:
+                    return neg(z) if lo else z
+            continue
+        if kind(w)<KSIN or kind(w)>KTAN:
+            continue
+        z=arcwave(u,f,w,a,n,lo,hi,mark,main)
+        if z!=NIL:
+            return z
+    return NIL
+
+def arcwave(u,f,w,a,n,lo,hi,mark,main):
+    g=left(w)
+    if degree(g)!=1:
+        return NIL
+    l=replace(g,M[M_VAR],lo)
+    v=replace(g,M[M_VAR],hi)
+    if l and v:
+        return NIL
+    top=l if l else v
+    if top!=mul(HALF,PI) and not (top==PI and kind(w)==KSIN):
+        return NIL
+    y=arcweights(without(u,f),g,w,top,mark)
+    if y==NIL:
+        return NIL
+    h=neg(left(y)) if l else left(y)
+    if kind(w)==KTAN and left(right(y))==right(right(y)):
+        z=balance(kind(f),node(ARG,left(right(a)),node(ARG,left(right(right(a))),n)),left(right(y)),h,main)
+        if z==NIL:
+            return NIL
+    else:
+        if n!=1 or signs(add(1,left(right(y))))!=SPOS or signs(add(1,right(right(y))))!=SPOS:
+            return NIL
+        z=mul(h,arcproject(kind(f),kind(w),right(a),right(y)))
+    droppath(mark)
+    return z
+
+def arcproject(k,w,r,t):
+    b=left(r)
+    d=left(right(r))
+    m=left(t)
+    n=right(t)
+    return completewave(k,d,add(1,m),0 if w==KCOS else b,add(1,n),neg(b) if w==KTAN else (b if w==KCOS else 0))
+
+def arcweights(r,g,w,top,mark):
+    a=unary(KSIN,g)
+    c=unary(KCOS,g)
+    m=weight(r,a)
+    n=weight(r,c)
+    r=divi(r,mul(power(a,m),power(c,n)))
+    if kind(w)==KTAN:
+        j=weight(r,w)
+        r=divi(r,power(w,j))
+        m=add(m,j)
+        n=sub(n,j)
+        j=weight(r,mul(a,c))
+        if j:
+            r=divi(r,power(mul(a,c),j))
+            m=add(m,j)
+            n=add(n,j)
+    if uses(m) or uses(n):
+        return NIL
+    h=chainratio(r,g)
+    if h==NIL:
+        return NIL
+    if top==PI:
+        if n:
+            return NIL
+        h=mul(2,h)
+    # Do not silently drop unrelated holes or sign conditions.
+    i=mark
+    while i<M[M_DOMAIN]:
+        j=M_SIGNS+(i<<1)
+        u=M[j]
+        if uses(u):
+            if not (M[j+1]&SPOS):
+                return NIL
+            p=independent(u)
+            if signs(p)!=SPOS:
+                return NIL
+            u=divi(u,p)
+            if u!=a and u!=w and (top==PI or (u!=c and u!=mul(a,c))):
+                return NIL
+        i=i+1
+    return node(ARG,h,node(ARG,m,n))
+
+# Both exponents here have been shifted by one. Conjugate half
+# arguments give pi/cosh(pi*b/2) by Euler reflection.
+def completewave(k,d,m,b,n,c):
+    if m==1 and n==1 and b==neg(c):
+        h=mul(HALF,PI)
+        return divi(mul(h,unary(k,d)),unary(KCOSH,mul(h,b)))
+    return node(KBC+k-KSIN,d,node(ARG,node(ARG,m,b),node(ARG,n,c)))
+
+def completeprint(k,d,r):
+    projection(k&1)
+    phaseprint(d)
+    say("BETA(")
+    complexpart(left(left(r)),right(left(r)),2)
+    putc(':')
+    complexpart(left(right(r)),right(right(r)),2)
+    say(")/2)")
+    return 1
+
+# Mellin transform on the positive half-line. Both strips have to
+# converge. In particular m=-1 is not assigned a principal value.
+def raywave(k,r,p,mark):
+    x=M[M_VAR]
+    m=weight(r,x)
+    if uses(m) or signs(add(m,1))!=SPOS:
+        return NIL
+    h=independent(r)
+    z=divi(r,mul(h,power(x,m)))
+    y=powerkernel(k,x,left(p),0,m,z)
+    if y==NIL or kind(y)>=KBK:
+        return NIL
+    y=right(right(right(right(y))))
+    c=left(y)
+    n=left(right(y))
+    a=divi(add(1,m),n)
+    b=sub(right(right(y)),a)
+    if signs(b)!=SPOS:
+        return NIL
+    j=mark
+    while j<M[M_DOMAIN]:
+        i=M_SIGNS+(j<<1)
+        u=M[i]
+        if uses(u):
+            if not (M[i+1]&SPOS):
+                return NIL
+            if u!=x and u!=baseof(z):
+                return NIL
+        j=j+1
+    j=divi(left(p),n)
+    i=sub(left(right(p)),mul(j,unary(KLN,c)))
+    droppath(mark)
+    y=completewave(k,i,mul(2,a),mul(2,j),mul(2,b),neg(mul(2,j)))
+    return mul(y,divi(mul(mul(2,h),power(c,neg(a))),n))

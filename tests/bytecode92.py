@@ -6,15 +6,15 @@ from pathlib import Path
 from collections import Counter
 from machine import ROOT
 sys.path.insert(0,str(ROOT/'tools'))
-from casl import Compiler,NATIVE,HEADER,COMMON,POOL
+from casl import Compiler,NATIVE,HEADER,COMMON,POOL,FAR_BASE
 def verify(c):
     counts=Counter()
     byaddr={(f.page,c.pos[k]):k for k,f in c.func.items()}
     def word(b,i):return struct.unpack_from('<H',b,i)[0]
     def checkcall(b,i):
         op=b[i]
-        if op>=224:
-            return 3,(op-224,word(b,i+1))
+        if op>=FAR_BASE:
+            return 3,(op-FAR_BASE,word(b,i+1))
         i=3*(op-160)
         u=c.bins[0]
         return 1,(u[i+2],word(u,i))
@@ -99,6 +99,7 @@ if __name__=='__main__':
     import re
     p=ROOT/'build'
     symbols={n:int(v,16) for n,v in re.findall(r'^(\w+) = \$([0-9A-F]+)',(p/'nvcore.lab').read_text(),re.M)}
+    assert symbols['VMFARBASE']==FAR_BASE
     addr=symbols['VMPOOL']
     assert addr==symbols['MATHSLOT']+32 and addr+len(POOL)==symbols['VMLIB']==COMMON
     assert addr//256==(COMMON-1)//256

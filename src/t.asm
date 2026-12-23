@@ -106,6 +106,40 @@ tFoundX:
 tHasX:
     ld a,(special)
     cp 87
+    jr nz,tCheckLogs
+    ; Only retry EQ, never SOLVE or INT handed off from the VM.
+    ld a,(input+1)
+    cp 'Q'
+    jr nz,tLegacy
+tCheckLogs:
+    ; Seek an additive pair of real logs with nonliteral arguments.
+    ; Keep elementary one-log inversions on their original path.
+    ld a,(tCount)
+tLogNext:
+    dec a
+    cp 5
+    jr c,tLegacy
+    push af
+    call tGet
+    cp '+'
+    jr z,tLogPair
+    cp '-'
+    jr nz,tLogSkip
+tLogPair:
+    push bc
+    ld a,b
+    call tNonliteralLog
+    pop bc
+    jr nz,tLogSkip
+    ld a,c
+    call tNonliteralLog
+    jp z,tDomain
+tLogSkip:
+    pop af
+    jr tLogNext
+tLegacy:
+    ld a,(special)
+    cp 87
     call nz,tHarmonic
     ld a,(special)
     cp 87
@@ -135,7 +169,7 @@ tFoldPower:
     jr nz,tFoldNext
     ld a,c
     or a
-    jr z,tDomain
+    jp z,tDomain
 tFoldNext:
     pop af
     jr tFoldPower
@@ -147,6 +181,16 @@ tFoldDone:
     jp eachCard
 treeTags: .db "YXD",0
 
+tNonliteralLog:
+    call tGet
+    cp 4
+    ret nz
+    ld a,b
+    call tGet
+    sub 1
+    sbc a,a
+    ret
+
 ; Prefer the canonical harmonic form for c+d*sin(g)^2,
 ; c+d*cos(g)^2 and the affine trigonometric reciprocals.
 ; Leave polynomials in sin(g) that have a linear term to the
@@ -154,6 +198,23 @@ treeTags: .db "YXD",0
 tHarmonic:
     ld a,(tRoot)
     call tGet
+    ; A trigonometric function of a log of a trigonometric wave
+    ; needs both independent periods and the beta primitive. Dispatch
+    ; on tree tags before the legacy power-series fallback. An INT
+    ; retry (special=87) never re-enters this path.
+    cp 1
+    jr z,thLog
+    cp 2
+    jr nz,thCheck
+thLog:
+    ld a,b
+    call tGet
+    cp 4
+    ret nz
+    ld a,b
+    call tGet
+    jr thTrig
+thCheck:
     cp '/'
     jr z,thRatio
     cp 7

@@ -2,7 +2,7 @@
 assembled Z80 for all symbolic computations. No TI-89 machine is involved.
 """
 from nova9_math import *
-from machine import check_bank
+from machine import cas_bank,check_bank
 from cancel import exercise
 mp.mp.dps=50
 count=Counter()
@@ -88,8 +88,8 @@ def products():
         assert actual==w,(s,actual,w)
         count['guards and duplicate roots']+=1
 def stability():
-    for p,s in [(13,'INT(INT(LN(X+Y):Y:0:X):X:0:A)'),(23,'SOLVE((X-A)*EXP(X):-X*(X-A))')]:
-        check_bank('CAS'+str(p),s)
+    for p,s in [('logpolynomial','INT(INT(LN(X+Y):Y:0:X):X:0:A)'),('replace','SOLVE((X-A)*EXP(X):-X*(X-A))')]:
+        check_bank(cas_bank(p),s)
         count['corrupted payloads']+=3
         for t in (0,1200000,3400000,8100000):
             assert exercise(s,'enter',t)[0]<3600000

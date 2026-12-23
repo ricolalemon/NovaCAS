@@ -1,0 +1,63 @@
+# A signed sum can contain several moduli. Remove one per recursion,
+# keep the necessary nonnegative RHS, and solve BOTH zero equations
+# with the same restrictions. A vanishing branch covers the full
+# restricted domain. choices() rejects incomplete unions.
+def eliminate(u,v,depth):
+    t=u
+    logs=1
+    scale=0
+    while t:
+        a=head(t,'+')
+        t=rest(t,'+',0)
+        f=body(a)
+        if kind(f)==KABS and uses(f):
+            r=divi(sub(v,sub(u,a)),lead(a))
+            if signs(r)==SNEG:
+                return roots(0,0,0)
+            restrict(r,SGE)
+            p=sub(left(f),r)
+            q=add(left(f),r)
+            if not p or not q:
+                return roots(0,0,3)
+            return choices(p,0,q,0,depth)
+        if kind(f)!=KLN:
+            logs=0
+        elif not scale:
+            scale=lead(a)
+        elif kind(divi(lead(a),scale))!=NUM:
+            scale=1
+    if logs:
+        # Reduce proportional coefficients together, including any
+        # constant on the other side of the equation.
+        return logreduce(sub(u,v),depth,scale)
+    return NIL
+
+# evalnode has already recorded every positive argument. Retain those
+# tests after exponentiating and cancelling. Separate positive and
+# negative exponents before expansion, so a ratio never creates poles.
+def logreduce(u,depth,scale):
+    p=1
+    q=1
+    h=0
+    while u:
+        a=divi(head(u,'+'),scale)
+        u=rest(u,'+',0)
+        f=body(a)
+        if kind(f)!=KLN:
+            if uses(a):
+                return NIL
+            h=sub(h,a)
+        else:
+            c=lead(a)
+            if kind(c)!=NUM:
+                return NIL
+            if signed(c):
+                q=mul(q,power(left(f),neg(c)))
+            else:
+                p=mul(p,power(left(f),c))
+    if h:
+        q=mul(q,unary(KEXP,h))
+    y=expand(sub(p,q))
+    if degree(y)<=2:
+        return polysolve(y)
+    return invert(y,0,depth+1)

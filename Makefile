@@ -105,9 +105,15 @@ verify: test
 	$(PYTHON) tests/readback941.py
 	$(PYTHON) tests/points95.py
 	$(PYTHON) tests/readback95.py
+	$(PYTHON) tests/symbolic96.py
+	$(PYTHON) tests/wave97.py
+	$(PYTHON) tests/risch98.py
+	$(PYTHON) tests/transform99.py
 	$(PYTHON) tests/idle951.py
 	$(PYTHON) tests/readback951.py
-	$(PYTHON) ./tests/check_release.py . --gate > build/release95.json
+	$(PYTHON) tests/readback96.py
+	$(PYTHON) tests/samples96.py
+	$(PYTHON) ./tests/check_release.py . --gate > build/release96.json
 	node tests/keyguide.cjs --verify-exercises
 
 guides:
@@ -128,3 +134,8 @@ pages:
 	$(MAKE) guides
 
 .PHONY: web pages
+
+.PHONY: release
+release: verify
+	$(PYTHON) tools/distribute.py
+	$(PYTHON) tests/packages96.py

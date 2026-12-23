@@ -24,9 +24,55 @@ eiStart:
     ld a,(tCount)
     ld (tMark),a
 eiEnd:
+    ; A failed single-chain inversion can still be a sum of moduli.
+    ; Keep the old path when this is a retry from SOLVE.
+    ld hl,varFlags
+    ld a,(eiStatus)
+    or (hl)
+    jr nz,eiLegacy
+    ld hl,(input)
+    ld de,$4f53             ; first two letters of SOLVE
+    sbc hl,de
+    jr z,eiLegacy
+    ld a,(tRoot)
+    call tGet
+    cp '+'
+    jr z,eiMod
+    cp '-'
+    jr nz,eiLegacy
+eiMod:
+    call eiOperands
+    jr nz,eiLegacy
+    ld a,115
+    jr eiDone
+eiLegacy:
     ld a,42
+eiDone:
     ld (nextBank),a
     jp doneEngine
+; Look through arithmetic, never through another function such as
+; LN(ABS(u)). The depth is bounded by the original 69-byte input.
+eiHasMod:
+    call tGet
+    cp $81
+    ret z
+    cp '^'
+    jr z,eiOperands
+    cp '*'
+    jr c,eiAbsent
+    cp '/'+1
+    jr nc,eiAbsent
+eiOperands:
+    push bc
+    ld a,b
+    call eiHasMod
+    pop bc
+    ret z
+    ld a,c
+    jr eiHasMod
+eiAbsent:
+    or 1
+    ret
 eiWalk:
     ld a,(tRoot)
 eiStep:

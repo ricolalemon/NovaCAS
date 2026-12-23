@@ -94,7 +94,7 @@ def quadrature():
             count['symbolic endpoints']+=1
 
 def guards():
-    from machine import check_bank
+    from machine import cas_bank,check_bank
     from cancel import exercise
     for s,v in {
         'INT(1/SQRT(X*(1-X)):0:1)':'INT=PI',
@@ -123,10 +123,10 @@ def guards():
         r=run('INT('+g+')')
         assert r in (['NO ANTIDERIVATIVE'],['INT=CHECK INTERVAL'],['CHECK INTERVAL']),(g,r)
         count['unsafe substitutions rejected']+=1
-    for p,s in [(8,'INT(X^A*(1-X)^B:0:1)'),(11,'INT(X^A*(-LN(X))^B:0:1)'),
-                (16,'INT(SIN(SQRT(X)):A:B)'),(21,'SOLVE(T*EXP(T):-1/3:T)'),
-                (14,'SOLVE(X*EXP(X):A)')]:
-        check_bank('CAS'+str(p),s)
+    for p,s in [('bridge','INT(X^A*(1-X)^B:0:1)'),('mellin','INT(X^A*(-LN(X))^B:0:1)'),
+                ('radwrite','INT(SIN(SQRT(X)):A:B)'),('solveeq','SOLVE(T*EXP(T):-1/3:T)'),
+                ('wlinear','SOLVE(X*EXP(X):A)')]:
+        check_bank(cas_bank(p),s)
         count['corrupted banks']+=3
         for t in (0,1200000,3400000):
             assert exercise(s,'enter',t)[0]<3600000

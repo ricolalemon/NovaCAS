@@ -162,6 +162,15 @@ if(process.argv.includes('--verify-exercises')){
         tested.add(k);
     }
     assert.equal(tested.size,115);
+    const problems=JSON.parse(read('preview/integrals.json','utf8'));
+    assert.equal(problems.length,17);
+    for(const [i,item] of problems.entries()){
+        start('#example/'+item.id);
+        assert.equal($('formula').value,item.input,item.id+' '+$('warn').textContent);
+        const file='hardware/v96/case-'+String(i+1).padStart(2,'0')+'-0.bin';
+        assert.deepEqual(main,read(file),item.id+' differed from its TI-84 Plus screen');
+    }
+    console.log('All 17 integration examples matched the first result screen from the calculator.');
     for(const hash of ['#example/__proto__','#example/constructor','#example/DEF(F:1)','#watch/A39','#watch/B-1','#watch/D00']){
         start(hash);assert.equal($('practiceBack').attrs.href,undefined);
     }

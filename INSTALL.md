@@ -1,44 +1,43 @@
-# Installing NovaCAS 9.5.1 Beta
+# Installing NovaCAS 9.6 Beta
 
-For the monochrome TI-84 Plus. We tested the upgrade from 9.5 on TI-OS 2.53.
+Use a monochrome TI-84 Plus. The TI-84 Plus CE needs different software. [Try the browser simulator](https://ricolalemon.github.io/NovaCAS/NovaCAS.html) if you want to explore the math first.
 
-Choose a [download](https://github.com/ricolalemon/NovaCAS/releases/tag/v9.5.1-beta.1) by its filename ending.
+| Your calculator | Package | What to send |
+| --- | --- | --- |
+| No previous installation | [First install](https://github.com/ricolalemon/NovaCAS/releases/download/v9.6.0-beta.1/NovaCAS-9.6-Beta-install.zip) | 12 files to Archive and 3 to RAM |
+| NovaCAS 9.4, 9.4.1, 9.5 or 9.5.1 | [Upgrade](https://github.com/ricolalemon/NovaCAS/releases/download/v9.6.0-beta.1/NovaCAS-9.6-Beta-upgrade.zip) | 12 files to Archive and 2 to RAM. Keep your existing `NVSLOTS` in RAM. |
 
-* **From 9.5 Beta**, use `upgrade.zip` to replace NVMATH and NOVACAS in RAM. Keep all 12 archive files and NVSLOTS.
-* **For a first install**, use `install.zip`. It includes all 15 files and starts with an empty NVSLOTS.
-* **From 9.4 or 9.4.1**, use `upgrade-from-9.4.zip` to update 14 files. Keep your existing NVSLOTS in RAM to preserve F, G and H.
+**Moving from 9.5.1?** All 14 program and math files changed. The two-file update for 9.5.1 will leave an incompatible mix of modules. The upgrade ZIP omits `NVSLOTS`, where NovaCAS keeps F, G and H.
 
 ## Before you start
 
-1. Exit NOVA with MODE and wait for the home screen. Close any USB screen capture tool.
-2. Back up your calculator with a transfer utility that supports the monochrome TI-84 Plus, .8xp programs and .8xv AppVars. Check the backup before replacing files. An interrupted assembly program can cause a RAM reset.
-3. Check free space. NovaCAS uses 122,660 bytes in Archive and 13,354 bytes in RAM. Launching needs another 8,188 bytes of RAM, plus room for the variable table and temporary data. Leave RAM free for transfers too.
+1. Press MODE to exit NOVA. Wait for the TI home screen and close any screen capture tools. Check that the batteries are good and the cable is secure.
+2. Back up the calculator with a transfer utility that supports monochrome TI-84 Plus programs and AppVars. Check that you can open the backup. Keep the complete old set, including NVSLOTS, until you have tested the new version.
+3. Press 2nd, +, 2 to check RAM FREE and ARC FREE. A fresh install uses 132,770 bytes in Archive and 13,354 bytes in RAM. Launching needs another 8,188 bytes of RAM. Allow extra space for the variable table and transfers.
+4. Coming from 9.5.1, allow at least 10,110 extra bytes in Archive. Installed RAM usage stays the same. TI-OS can still need more space during the transfer, especially if the archive is fragmented. The largest new AppVar is 12,364 bytes. If space is tight, read the recovery section below before sending anything.
 
 ## Transfer the files
 
-If you already have 9.5, send just NVMATH and then NOVACAS to RAM. If transfer space is tight, back up the installed pair, remove the old NVMATH and NOVACAS, then send the new pair. Keep NVSLOTS. Wait until both new files are in place before starting. A rollback to 9.5 only needs the old pair.
+Unzip the package on your computer. Choose the destination explicitly if your transfer tool asks. Send one folder at a time and check that every file arrived.
 
-For a first install or a 9.4 series upgrade, use this order.
-
-1. Send the 12 AppVars in 01-Archive to Archive. Start with NVPLUS, NVTOOLS, NVPANEL, NVINTS, NVPOLY and NVROOTS. Then send NVCALC, NVOPS, NVEXT1, NVCAS, NVREAL and NVPRO.
-2. Send the files in 02-RAM to RAM. On a first install, send NVSLOTS first. Then send NVMATH and finally NOVACAS.
-
-The module format changed in 9.5. If a transfer stops, finish the whole set before launching, or restore the complete previous version from your backup.
+1. Send the 12 AppVars in `01-Archive` to **Archive**. The recommended order is NVCALC, NVPLUS, NVCAS, NVOPS, NVTOOLS, NVPANEL, NVPRO, NVPOLY, NVREAL, NVROOTS, NVEXT1, NVINTS.
+2. Send `02-RAM` to **RAM**. For a first install, send NVSLOTS first. For an upgrade, leave NVSLOTS alone. In both cases send NVMATH next and NOVACAS last.
+3. Verify the 12 archived names and the three RAM names. Wait until the entire set is in place before running the program. Leave NVPOWER alone if you have it.
 
 ## Launch
 
-1. From the home screen press 2nd, then 0 to open CATALOG. Select Asm( and press ENTER.
-2. Press PRGM. In EXEC, select NOVACAS and press ENTER. Add the closing parenthesis. The line should read `Asm(prgmNOVACAS)`.
-3. Press ENTER. The title reads NOVA 9. Press CLEAR, enter `X^0-1` and press ENTER. Look for `Y=0` and `WHERE X<>0`.
-4. Disconnect the cable and keep calculating. DEL removes the previous character. APPS opens the command menu or the typeset result. Press MODE once to exit to the home screen.
+1. On the TI home screen, press 2nd, then 0 to open CATALOG. Select `Asm(` and press ENTER.
+2. Press PRGM and select NOVACAS under EXEC. Press ENTER, then add the closing parenthesis. Check that the line reads `Asm(prgmNOVACAS)`.
+3. Press ENTER. The title reads NOVA 9. Press CLEAR, type an expression and press ENTER. To check the new integrator, try `INT(SIN(LN(SIN(X))))`. Press APPS, 2 for INT(, then enter the rest. Look for IM, BINC and WHERE SIN(X)>0. The manual explains the notation.
+4. Unplug the cable to work offline. DEL erases the preceding character. Use the arrows to scroll through long results. Press MODE once to exit. If the last home-screen command is still `Asm(prgmNOVACAS)`, press ENTER to reopen.
 
-## Troubleshooting
+## Troubleshooting and recovery
 
-* If you see `ERR:MEMORY`, check RAM FREE with 2nd, +, 2. The fix prevents new leaks during keyboard waits. It cannot recover RAM left behind by an earlier version. Back up your files before moving data out of RAM.
-* If a USB transfer takes you to Done, wait until the transfer finishes. If the last command was NOVACAS and the input line is empty, press ENTER to relaunch.
-* If NOVA closes on the first key, check that NVMATH and NOVACAS came from the same build.
-* CHECK NV MODULES means you should check the version and storage location of the 12 archived modules, NVMATH and NOVACAS.
-* CHECK NVSLOTS means you should check NVSLOTS in RAM. Restore your saved copy if necessary. The blank first-install file would overwrite your definitions.
-* To roll back to 9.4 or 9.4.1, exit and restore all 14 program and module files from the same backup. Keep NVSLOTS. To uninstall, save a copy of NVSLOTS and delete only the 15 NovaCAS variables.
+* **The transfer stops or a large file is refused.** Leave NOVA closed. Check the directory and both free-space figures. If you have a verified backup, you can remove the old NOVACAS and NVMATH from RAM and the 12 old NovaCAS archive modules listed above to make room. Keep NVSLOTS. Let TI-OS finish any garbage collection before continuing. Resend both folders in order. If space is still insufficient, restore the old set.
+* **ERR:MEMORY at launch.** Check RAM FREE again. Keep NOVACAS, NVMATH and NVSLOTS in RAM. Back up other variables before moving them out of RAM. The 9.5.1 fix for interrupted keyboard waits is included in 9.6.
+* **Done during a USB session.** A file or memory request can return you to the home screen. Wait for the transfer to finish and make sure the installation is complete before relaunching. Unsaved input may be lost.
+* **CHECK NV MODULES or an exit on the first key.** Check the versions and destinations of all 14 files. Do not launch a partial update.
+* **CHECK NVSLOTS.** Restore your saved NVSLOTS to RAM. The first-install copy is empty and would replace your definitions.
+* **Rollback.** Exit NOVA and restore all 14 program and module files together from one backup. Keep your saved NVSLOTS. To uninstall instead, save NVSLOTS and remove only the 15 NovaCAS files listed above.
 
-For help, include your model, OS version, expression, key sequence and result at https://github.com/ricolalemon/NovaCAS/issues
+For help, include the calculator model, OS version, expression, key sequence and screen message in a report at https://github.com/ricolalemon/NovaCAS/issues

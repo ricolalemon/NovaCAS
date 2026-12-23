@@ -1,0 +1,121 @@
+# t=-ln x maps x^(a-1)dx onto exp(-a*t)dt. For
+# |sin(d*t)|^(m+i*b), integrate over one period and sum the
+# geometric series. The mean is nontrivial for nonzero b.
+def logstrip(u,h,mark):
+    x=M[M_VAR]
+    a=add(1,weight(u,x))
+    if uses(a):
+        return NIL
+    s=divi(u,power(x,sub(a,1)))
+    t=s
+    k=0
+    while t!=1:
+        f=head(t,'*')
+        t=rest(t,'*',1)
+        if kind(f)==KSIN or kind(f)==KCOS:
+            y=phaseparts(f)
+            if y==NIL or right(right(right(y))):
+                continue
+            w=left(y)
+            if kind(w)!=KABS:
+                continue
+            v=without(s,f)
+            m=weight(v,w)
+            if v!=power(w,m):
+                # Even integer powers lose the explicit ABS in power().
+                m=weight(v,left(w))
+                if kind(m)!=NUM or right(m)&1 or v!=power(left(w),m):
+                    continue
+            b=left(right(y))
+            d=left(right(right(y)))
+            k=kind(f)
+            break
+    if not k:
+        w=baseof(s)
+        m=exponent(s)
+        b=0
+        d=0
+        k=KCOS
+        if kind(w)==KSIN and kind(m)==NUM and not (right(m)&1):
+            w=node(KABS,w,0)
+    if kind(w)!=KABS or kind(left(w))!=KSIN or uses(m) or signs(add(1,m))!=SPOS:
+        return NIL
+    y=left(w)
+    u=divi(left(y),node(KLN,x,0))
+    if uses(u) or signs(u)&SZERO:
+        return NIL
+    if not pathbasis(mark,x,w,0,0,0,y):
+        return NIL
+    u=absolute(u)
+    if not (signs(a)&SPOS):
+        if (b and (signs(b)&SZERO)) or signs(h)&SZERO:
+            return NIL
+        return node(KOSC,2,0)
+    r=divi(a,u)
+    t=mul(PI,mul(HALF,r))
+    if m==1 and not b:
+        v=divi(mul(h,u),mul(add(sq(a),sq(u)),unary(KTANH,t)))
+    elif not m and (b==r or b==neg(r)):
+        v=mul(h,divi(mul(PI,unary(k,sub(d,mul(b,unary(KLN,2))))),mul(mul(2,u),unary(KSINH,t))))
+    else:
+        v=node(KTRANS,2,node(ARG,divi(h,u),node(ARG,k-KSIN,node(ARG,d,node(ARG,r,node(ARG,m,b))))))
+    if signs(a)==SPOS:
+        return v
+    return node(KTRANS,3,node(ARG,v,node(ARG,a,not (signs(h)&SZERO) and (not b or not (signs(b)&SZERO)))))
+
+def printstrip(r):
+    h=left(r)
+    r=right(r)
+    k=left(r)
+    r=right(r)
+    d=left(r)
+    r=right(r)
+    t=left(r)
+    a=add(1,left(right(r)))
+    b=right(right(r))
+    if h!=1:
+        pretty(h,3,0)
+        putc('*')
+    if b:
+        projection(k)
+        phaseprint(sub(d,mul(b,node(KLN,2,0))))
+    say("PI*GAMMA(")
+    complexpart(a,b,1)
+    say(")/(2")
+    if a!=1:
+        putc('^')
+        pretty(a,4,0)
+    say("*SINH(")
+    pretty(mul(HALF,mul(t,PI)),0,0)
+    say(")*GAMMA(")
+    complexpart(add(a,1),add(b,t),2)
+    say(")*GAMMA(")
+    complexpart(add(a,1),sub(b,t),2)
+    say("))")
+    if b:
+        putc(')')
+    return 1
+
+def transprint(v):
+    mode=left(v)
+    r=right(v)
+    if mode==3:
+        s=right(r)
+        v=left(r)
+        if kind(v)==KTRANS:
+            transprint(v)
+        else:
+            pretty(v,0,0)
+        nl()
+        say("IF ")
+        pretty(left(s),0,0)
+        say(">0")
+        if right(s):
+            nl()
+            say("DIVERGES OTHERWISE")
+        return 1
+    if mode==2:
+        return printstrip(r)
+    if mode==1:
+        return printreflection(r)
+    return printaxis(mode,r)

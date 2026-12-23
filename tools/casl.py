@@ -13,6 +13,8 @@ SRC=Path(__file__).resolve().parents[1]/'src/cas'
 # Replaces two-byte immediates (including NIL and operator tokens).
 POOL=bytes.fromhex('ff2a2b5e20292c3a8128272e2425419b222f932d46882621808f9a64497b6a23')
 assert len(set(POOL))==len(POOL)==32
+FAST_COUNT=59
+FAR_BASE=160+FAST_COUNT
 COMMON=0xaf68
 END=0xba00
 # Stable calculator tokens. The ASCII operators + * ^ and the literal
@@ -154,7 +156,7 @@ class Function:
             assert self.arities[k]==len(e.args),(k,len(e.args))
             if k in self.fasts:self.emit(160+self.fasts[k])
             else:
-                self.emit(224+self.pg[k]);self.callees.append((len(self.code),k));self.emit(0,0)
+                self.emit(FAR_BASE+self.pg[k]);self.callees.append((len(self.code),k));self.emit(0,0)
             return
         raise ValueError(ast.dump(e))
     def ret(self,e):
@@ -264,15 +266,15 @@ class Compiler:
             row=line.partition('#')[0].split()
             if not row:continue
             page=int(row[0])
-            assert 0<=page<32 and page not in self.pages and len(row)>1
+            assert 0<=page<256-FAR_BASE and page not in self.pages and len(row)>1
             for name in row[1:]:
                 assert name in self.src and name not in self.pg,name
                 self.pg[name]=page
                 self.pages[page].append(name)
         assert set(self.pg)==set(self.src),set(self.src)-set(self.pg)
-        assert max(self.pg.values())<32
+        assert max(self.pg.values())<256-FAR_BASE
         arities={k:len(v.args.args) for k,(file,v) in self.src.items()}
-        self.fast={k:i for i,k in enumerate([k for k,n in frequency.most_common() if k in self.pg and n>=2][:59])}
+        self.fast={k:i for i,k in enumerate([k for k,n in frequency.most_common() if k in self.pg and n>=2][:FAST_COUNT])}
         self.func={k:Function(f,v,self.pg[k],self.pg,self.env,arities,self.fast) for k,(f,v) in self.src.items()}
         for f in self.func.values():f.compact()
         p=COMMON+3*len(self.fast)
@@ -301,7 +303,7 @@ class Compiler:
         (B/"caslib.inc").write_text("".join("    .db "+",".join(map(str,self.bins[0][i:i+24]))+"\n" for i in range(0,len(self.bins[0]),24)))
         (B/'casnames.inc').write_text(''.join(f'    .db {v},"{k}(",0\n' for k,v in TOKENS.items())+'    .db 0\n')
         (B/'casop.inc').write_text(''.join('    .dw vm_'+k+'\n' for k in OPS))
-        values=dict(vmLib=COMMON,vmWin=self.split,vmLimit=END,vmSlots=len(self.fast),
+        values=dict(vmFarBase=FAR_BASE,vmLib=COMMON,vmWin=self.split,vmLimit=END,vmSlots=len(self.fast),
                     vmMain=self.pos['main'],vmFirst=self.pg['main'],vmPages=max(self.pages))
         values.update({'nv_'+k:v for k,v in self.env.items()})
         (B/'casdef.inc').write_text(''.join(f'{k} = {v}\n' for k,v in values.items()))

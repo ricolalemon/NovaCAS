@@ -1,0 +1,126 @@
+# For t=ln(tan g), dx = (sin g cos g) dt/g'. A balanced
+# power m gives (2 cosh t)^(-1-m). The corresponding whole-line
+# integral is absolutely convergent for m>-1. At equality the
+# oscillation sin(b*t^n) converges on each ray only if n>1.
+# For m<-1, single half-period integrals fail to approach zero.
+KOSC=119
+
+def polyphase(f):
+    s=left(f)
+    d=0
+    b=0
+    while s:
+        a=head(s,'+')
+        s=rest(s,'+',0)
+        if not uses(a):
+            d=add(d,a)
+            continue
+        if b:
+            return NIL
+        b=independent(a)
+        r=divi(a,b)
+        n=exponent(r)
+        if val(n)<2 or val(n)>16:
+            return NIL
+        w=baseof(r)
+    if not b:
+        return NIL
+    return node(ARG,w,node(ARG,b,node(ARG,d,n)))
+
+# Return a terminal result record for a proof that is not itself
+# an arithmetic value. Never pass a divergent or conditional answer
+# into an outer expression as if it were the number zero.
+def balance(k,r,m,h,top):
+    b=left(r)
+    d=left(right(r))
+    n=right(right(r))
+    a=add(1,m)
+    z=signs(a)
+    odd=k==KSIN and not d and right(n)&1
+    if z==SPOS:
+        if odd:
+            return 0
+        if n==1:
+            return mul(h,completewave(k,d,a,b,a,neg(b)))
+        return NIL
+    if z==SZERO and n!=1:
+        if odd:
+            return node(KOSC,1,0) if top and not (signs(b)&SZERO) and not (signs(h)&SZERO) else 0
+        if signs(b)&SZERO:
+            return NIL
+        v=mul(h,phasevalue(k,b,d,n,0))
+        return node(KOSC,1,v) if top and not (signs(h)&SZERO) else v
+    if not top:
+        return NIL
+    if not (z&SPOS) and (n==1 or z==SNEG) and not (signs(b)&SZERO) and not (signs(h)&SZERO):
+        return node(KOSC,2,0)
+    if odd:
+        return node(KOSC,3 if n==1 else 4,node(ARG,mul(h,b),neg(m)))
+    return NIL
+
+def oscprint(v):
+    mode=left(v)
+    r=right(v)
+    if mode==1:
+        say("INT=")
+        pretty(r,0,0)
+        nl()
+        say("CONDITIONAL CONVERGENCE")
+        nl()
+        return 1
+    if mode==2:
+        say("INT=DIVERGES")
+        nl()
+        return 1
+    say("INT=0 IF ")
+    if not numeric(left(r)):
+        pretty(left(r),0,0)
+        say("=0")
+        if not numeric(right(r)):
+            say(" OR ")
+    if not numeric(right(r)):
+        pretty(right(r),0,0)
+        if mode==3:
+            say("<1")
+        else:
+            say("<=1")
+    nl()
+    say("DIVERGES OTHERWISE")
+    nl()
+    return 1
+
+# Dirichlet's integral after u=|b|*t^n. side=0 includes both rays.
+def phasevalue(k,b,d,n,side):
+    r=divi(1,n)
+    c=mul(r,divi(euler(r),power(absolute(b),r)))
+    z=mul(PI,mul(HALF,r))
+    if not side:
+        c=mul(2,c)
+        if right(n)&1:
+            return mul(c,mul(unary(k,d),unary(KCOS,z)))
+    if side==SNEG and right(n)&1:
+        b=neg(b)
+    return mul(c,unary(k,add(d,mul(unary(KSIGN,b),z))))
+
+def linewave(u,lo,hi,mark,top):
+    if M[M_DOMAIN]!=mark or (lo and not infsign(lo)) or (hi and not infsign(hi)):
+        return NIL
+    h=independent(u)
+    f=divi(u,h)
+    if kind(f)!=KSIN and kind(f)!=KCOS:
+        return NIL
+    y=polyphase(f)
+    if y==NIL or left(y)!=M[M_VAR]:
+        return NIL
+    r=right(y)
+    b=left(r)
+    n=right(right(r))
+    if n==2 or signs(b)&SZERO:
+        return NIL
+    if infsign(lo)==SPOS or infsign(hi)==SNEG:
+        h=neg(h)
+    side=0 if lo and hi else infsign(lo if lo else hi)
+    z=mul(h,phasevalue(kind(f),b,left(right(r)),n,side))
+    if top and not (signs(h)&SZERO):
+        return node(KOSC,1,z)
+    return z

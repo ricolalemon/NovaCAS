@@ -24,6 +24,30 @@ hdD = result+162
     ld (nextBank),a
     jp doneEngine
 hdFailed:
+    ; A range or DAG limit during Taylor expansion is recoverable.
+    ; The CAS can replay the untouched input with rescaled rational
+    ; jets. Never reinterpret a domain error as a removable point.
+    ld a,(hdMode)
+    cp 2
+    jr nz,hdReport
+    ld a,(hdOrder)
+    cp 13
+    jr nc,hdReport
+    ld de,tSpace
+    or a
+    sbc hl,de
+    add hl,de
+    jr z,hdRetry
+    ld de,errRange
+    or a
+    sbc hl,de
+    add hl,de
+    jr nz,hdReport
+hdRetry:
+    ld a,115
+    ld (nextBank),a
+    jp doneEngine
+hdReport:
     ; tNo points to a string under the overlay. Do not dereference it.
     ld de,unknown
     or a

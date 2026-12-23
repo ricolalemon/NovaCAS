@@ -1,8 +1,9 @@
-NovaCAS 9.5.1 Beta | Offline simulator
+NovaCAS 9.6 Beta | Offline simulator
 
 Extract the ZIP and open NovaCAS.html in your browser. The simulator runs locally.
 
-Try AT((-8)^X:X:2/3) and press Enter. The result should be 4.
+Select Nested log integral to see an exact answer. Open More examples to try
+other integrals, then edit the expression and press Enter to run it again.
 Choose Commands to explore the argument fields, or Key guide to follow each
 button press on a TI-84 Plus. Press Esc to stop a calculation.
 

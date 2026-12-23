@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NovaCAS 9.5.1 Beta · Symbolic math for the TI-84 Plus</title>
-<meta name="description" content="An offline computer algebra system for the monochrome TI-84 Plus. Try symbolic integration, equation solving, matrices and more in the browser simulator.">
+<title>NovaCAS 9.6 Beta · Symbolic math for the TI-84 Plus</title>
+<meta name="description" content="An offline computer algebra system for the monochrome TI-84 Plus. Explore 17 integrals solved on a real TI-84 Plus, then edit each one in the Z80 simulator.">
 <style>
 :root{--bg:#f7f7f1;--ink:#152e2a;--green:#03684f;--muted:#50645e;--line:#ced8cd;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--round:16px}
 *{box-sizing:border-box}
@@ -57,7 +57,7 @@ input[type=range]{flex:1;min-width:30px;width:100%;margin:0;accent-color:var(--g
 h2{font-size:30px;letter-spacing:-.035em;line-height:1.3}h3{font-size:20px;letter-spacing:-.02em}
 .lineup{margin-bottom:24px;flex-wrap:wrap;align-items:baseline}
 .lineup a{font-size:14px}
-#changes{margin:0 0 18px;scroll-margin-top:70px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#changes{margin:0 0 18px;scroll-margin-top:70px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .card{background:#fffefa;border:1px solid var(--line);border-radius:var(--round);padding:21px;display:flex;flex-direction:column;align-items:start;gap:10px;min-width:0}
 .card small{color:var(--green);font:600 12px var(--mono);letter-spacing:.9px}
 .card p,.guide p,.guide li,details p,.muted{color:var(--muted);font-size:15px}
@@ -151,25 +151,72 @@ sup{line-height:0}
   .one-press{padding:14px 12px;grid-template-columns:.82fr 1.25fr}
   .numbers{font-size:13px}
 }
+.hero>*,.replay,.stage,.screenops{min-width:0}
+#problems{margin-top:10px;max-width:100%;width:100%;font:600 16px system-ui;color:var(--ink);padding:9px 4px;background:transparent;border:0;border-bottom:1px solid #c9d6c6;border-radius:0}
+#problems:focus-visible{outline:3px solid #bd7213}
+#shots{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:13px;font:600 13px system-ui}
+#shots button{border:1px solid #bfcec1;border-radius:7px;padding:7px 9px}
+#shots button[aria-pressed=true]{color:white;background:#185d49;border-color:#185d49}
+#tryIntegral{margin-left:auto;padding:6px 0}
+#caption96{font:14px/1.55 system-ui;color:var(--muted);margin-top:10px;min-height:4.65em}
+#expression96{font-size:14px;line-height:1.4;min-height:2.8em;display:grid;place-items:center;word-break:break-all}
+#integrals .lead{font-size:17px;color:var(--muted);max-width:49em;margin-top:12px}
+.worked{margin:23px 0;display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center;padding:32px;border:1px solid #c6d9c7;border-radius:16px;background:#e6efe3}
+.worked h3{line-height:1.35;margin-bottom:8px}
+.worked p,.changes-grid p{font-size:15px;line-height:1.65;margin:8px 0 14px;color:var(--muted)}
+.worked a,.changes-grid a{font-size:14px;font-weight:600}
+.math{font:clamp(21px,2vw,30px)/1.65 Georgia,serif;text-align:center;letter-spacing:-.02em;color:var(--ink)}
+.math .fraction{display:inline-flex;flex-direction:column;vertical-align:middle;margin:6px 0}
+.math .fraction span:first-child{border-bottom:1px solid currentColor}
+.math .int{font-size:1.75em;vertical-align:middle}
+.math .limits{display:inline-flex;flex-direction:column;line-height:1.6;font-size:.65em;vertical-align:middle;margin:0 .3em 0 .1em}
+.changes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3%;margin:32px 0 20px}
+.changes-grid h3{line-height:1.4}
+#past .replay{max-width:510px;margin:10px auto 16px}
+#past{border-top:1px solid var(--line);margin-top:24px}
+@media(max-width:970px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:15px}.worked{padding:22px}.math{font-size:20px}}
+@media(max-width:760px){.changes-grid,.cards,.worked{grid-template-columns:minmax(0,1fr);gap:20px}.worked{padding:22px 12px}.math{font-size:clamp(17px,4.6vw,23px)}.changes-grid{margin-bottom:22px}#tryIntegral{margin-left:0}#shots{gap:8px}.hero{gap:26px}.screenops{padding:13px 15px}.version{white-space:nowrap}.card{padding:21px}}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol></svg>
 <div class="wrap">
-<header id="top"><a class="brand" href="#top" aria-label="NovaCAS home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 1Q14 14 0 17Q13 18 15 32Q17 19 30 16Q17 14 14 1Z"/><circle cx="26" cy="5" r="3.5"/></svg>NovaCAS<span class="version">9.5.1 Beta</span></a>
-<nav aria-label="Main"><a href="#examples">Examples</a><a href="#specs">Specs</a><a href="#downloads">Downloads</a><a href="#guide">Install</a><a href="#help">FAQ</a><a href="https://github.com/ricolalemon/NovaCAS">GitHub ↗</a></nav></header>
+<header id="top"><a class="brand" href="#top" aria-label="NovaCAS home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 1Q14 14 0 17Q13 18 15 32Q17 19 30 16Q17 14 14 1Z"/><circle cx="26" cy="5" r="3.5"/></svg>NovaCAS<span class="version">9.6 Beta</span></a>
+<nav aria-label="Main"><a href="#integrals">Integrals</a><a href="#examples">Examples</a><a href="#specs">Specs</a><a href="#downloads">Downloads</a><a href="#guide">Install</a><a href="#help">FAQ</a><a href="https://github.com/ricolalemon/NovaCAS">GitHub ↗</a></nav></header>
 <main><section class="hero">
 <div><div class="kicker">OFFLINE CAS &nbsp; / &nbsp; Z80</div>
 <h1>Symbolic math<br>for the <span>TI-84 Plus</span></h1>
-<p class="sub">Turn your monochrome TI-84 Plus into an offline computer algebra system. Type an expression and press <strong>ENTER</strong> once to see its simplified form, real roots, derivative and antiderivative.</p>
-<div class="actions"><a class="button" href="#downloads"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get 9.5.1 Beta</a><a class="action" href="NovaCAS.html">Try in browser ↗</a></div>
-<p class="mini"><a href="#examples">Explore examples ↓</a> &nbsp; · &nbsp; <a href="#changes">What’s new in 9.5.1</a></p></div>
-<figure class="replay" aria-label="TI-84 Plus screen recordings">
-<div class="stage"><div class="stage-top"><span><b class="dot"></b>TI-84 PLUS · 96 × 64</span><span id="idx">06 / 06</span></div>
-<div class="case"><canvas width="96" height="64" id="lcd" role="img" aria-label="Calculator display">Enable JavaScript to replay the keystrokes.</canvas></div>
-<div class="expression" id="expr">X^0-1</div></div>
-<figcaption class="screenops"><div class="replay-top"><span id="topic">The domain of x⁰</span><div class="pair"><button id="prev" aria-label="Previous example">←</button><button id="next" aria-label="Next example">→</button></div></div>
-<div class="caption" id="explain" aria-live="polite">The result is zero wherever the original expression exists.</div>
-<div class="controls"><button id="play">▶ Replay</button><input type="range" aria-label="Recorded keystroke" id="seek" value="88" max="88"><span id="key">ENTER</span></div></figcaption>
-</figure></section>
+<p class="sub">Factor a polynomial, solve an equation or integrate a function that oscillates infinitely often. NovaCAS runs on the monochrome TI-84 Plus, even with the cable unplugged.</p>
+<div class="actions"><a class="button" href="#downloads"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get 9.6 Beta</a><a class="action" href="NovaCAS.html#example/nestedLog">Try an integral ↗</a></div>
+<p class="mini"><a href="#examples">All features ↓</a> &nbsp; · &nbsp; <a href="#integrals">What’s new in 9.6</a></p></div>
+<figure class="replay" id="lab" aria-label="17 integrals on a TI-84 Plus">
+<div class="stage"><div class="stage-top"><span><b class="dot"></b>TI-84 PLUS · 96 × 64</span><span id="number96"></span></div>
+<div class="case"><canvas width="96" height="64" id="screen96" role="img" aria-label="TI-84 Plus result"></canvas></div>
+<div id="expression96" class="expression"></div></div>
+<figcaption class="screenops">
+<div class="replay-top"><span>From the calculator</span><div class="pair"><button id="back96" aria-label="Previous integral">←</button><button id="next96" aria-label="Next integral">→</button></div></div>
+<select id="problems" aria-label="Choose an integral"></select>
+<p id="caption96" aria-live="polite"></p>
+<div id="shots"><button id="input96">Input</button><button id="result96">Result</button><button id="scroll96" hidden>Scroll ↓</button><a id="tryIntegral" href="NovaCAS.html#example/nestedLog">Edit &amp; run ↗</a></div>
+</figcaption></figure></section>
+<section class="band" id="integrals">
+<div class="kicker">NEW IN 9.6</div>
+<h2>How do you integrate past infinitely many zeros?</h2>
+<p class="lead">The zeros of sin(ln x) occur at 1, e<sup>−π</sup>, e<sup>−2π</sup> and so on, all the way down toward zero. Take the logarithm of the absolute value and wrap it in another sine. Now the integrand oscillates infinitely often near every one of those points.</p>
+<div class="worked">
+<div class="math" aria-label="Integral from zero to one of sine of log of the absolute value of sine of log x, equals minus pi sine of log two over two hyperbolic sine of pi over two">
+<div><span class="int">∫</span><span class="limits"><span>1</span><span>0</span></span>sin(ln|sin(ln <i>x</i>)|) d<i>x</i></div>
+<div>= − <span class="fraction"><span>π sin(ln 2)</span><span>2 sinh(π/2)</span></span></div></div>
+<div><h3>One period gives the whole integral</h3>
+<p>Set t = −ln x. The oscillations now repeat every π, and each period contributes e<sup>−π</sup> times the previous one. NovaCAS sums that geometric series and returns the exact value.</p>
+<a href="NovaCAS.html#example/nestedLog">Run the integral ↗</a> &nbsp; <a href="NovaCAS.html#example/weightedPeriod">Add a parameter ↗</a></div>
+</div>
+<div class="changes-grid">
+<div><h3>Change just one coefficient</h3><p>Start with a double exponential. Change 1 − e<sup>−x²</sup> to 1 − 2e<sup>−x²</sup> and the antiderivative picks up an exponential integral, Ei. Compare the two screens.</p><a href="NovaCAS.html#example/doubleExp">Original ↗</a> &nbsp; <a href="NovaCAS.html#example/expIntegral">Modified ↗</a></div>
+<div><h3>When is cancellation valid?</h3><p>Two halves of an integral can look like opposites even when both diverge. With a cubic phase in ln(tan x), NovaCAS gives zero for B ≤ 1 and flags divergence for B &gt; 1.</p><a href="NovaCAS.html#example/cubicPhase">See all three convergence cases ↗</a></div>
+<div><h3>Go beyond elementary functions</h3><p>Integrate sin(ln(sin x)) on intervals where sin x is positive. The answer uses an incomplete beta function. Wrap the original INT call in DER to check the derivative.</p><a href="NovaCAS.html#example/sinLogSin">Find the antiderivative ↗</a></div>
+</div>
+<p class="lead">Two more changes help with everyday problems. The equation solver checks candidate roots against the original logarithms and absolute values. The series engine can rescale the expansion variable to keep intermediate fractions small. <a href="https://github.com/ricolalemon/NovaCAS/blob/@TAG@/MANUAL.md#new-in-96">See worked examples ↗</a></p>
+<p class="note" style="margin-top:20px">The 17 examples above use screens captured from a monochrome TI-84 Plus. <strong>Edit &amp; run</strong> opens the expression in the simulator, where the same Z80 program computes it again. <a href="https://github.com/ricolalemon/NovaCAS/blob/@TAG@/hardware/v96/README.md">See the test record ↗</a></p>
+</section>
 <section class="band" id="examples" aria-labelledby="examples-title">
 <div class="lineup"><h2 id="examples-title">What can you calculate?</h2><a href="https://github.com/ricolalemon/NovaCAS/blob/main/MANUAL.md">Keypad guide ↗</a></div>
 <p class="intro">Open any example in the simulator to change the numbers, edit the expression or follow the keystrokes on your own calculator.</p>
@@ -234,7 +281,7 @@ sup{line-height:0}
   <div>
     <dl class="numbers">
       <div><dt>Tested hardware</dt><dd>Monochrome TI-84 Plus · TI-OS 2.53</dd></div>
-      <div><dt>Archive</dt><dd>122,660 bytes across 12 modules</dd></div>
+      <div><dt>Archive</dt><dd>132,770 bytes across 12 modules</dd></div>
       <div><dt>RAM</dt><dd>13,354 bytes installed, plus 8,188 bytes at launch and space for temporary data</dd></div>
       <div><dt>Input</dt><dd>Up to 69 characters per expression</dd></div>
       <div><dt>Saved functions</dt><dd>3 functions with up to 8 arguments each</dd></div>
@@ -245,40 +292,74 @@ sup{line-height:0}
     <p class="capacity">Long expressions and large intermediate values can hit memory or coefficient limits sooner.</p>
   </div>
 </section>
+<details id="past"><summary>Replay six earlier algebra and calculus examples from 9.5</summary><figure class="replay" aria-label="TI-84 Plus screen recordings">
+<div class="stage"><div class="stage-top"><span><b class="dot"></b>TI-84 PLUS · 96 × 64</span><span id="idx">06 / 06</span></div>
+<div class="case"><canvas width="96" height="64" id="lcd" role="img" aria-label="Calculator display">Enable JavaScript to replay the keystrokes.</canvas></div>
+<div class="expression" id="expr">X^0-1</div></div>
+<figcaption class="screenops"><div class="replay-top"><span id="topic">The domain of x⁰</span><div class="pair"><button id="prev" aria-label="Previous example">←</button><button id="next" aria-label="Next example">→</button></div></div>
+<div class="caption" id="explain" aria-live="polite">The result is zero wherever the original expression exists.</div>
+<div class="controls"><button id="play">▶ Replay</button><input type="range" aria-label="Recorded keystroke" id="seek" value="88" max="88"><span id="key">ENTER</span></div></figcaption>
+</figure></details>
 <section class="band" id="downloads"><div class="lineup"><h2>Downloads</h2><a href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/SHA256SUMS">SHA-256 checksums ↓</a></div>
-<p class="note" id="changes"><strong>New in 9.5.1</strong> &nbsp; Checking memory or listing files over USB no longer leaves a copy of NovaCAS in RAM. <a href="https://github.com/ricolalemon/NovaCAS/blob/@TAG@/hardware/v951/README.md">See the hardware tests ↗</a></p>
+<p class="note" id="changes"><strong>Upgrading from 9.5.1?</strong> Replace all 12 archive modules and both program files in RAM. The upgrade leaves F, G and H in NVSLOTS. Allow 10,110 more bytes in Archive, plus working space for transfers.</p>
 <div class="cards">
 <article class="card"><small>01 &nbsp;/&nbsp; CALCULATOR</small><h3>First install</h3><p>All 15 files, including empty storage for the functions F, G and H.</p><a class="get" aria-label="Download first install ZIP" href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/@install_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@install_size@</span></article>
-<article class="card"><small>02 &nbsp;/&nbsp; CALCULATOR</small><h3>From 9.5</h3><p>Replace just NVMATH and NOVACAS in RAM. Keep your saved functions and all 12 archive modules.</p><a class="get" aria-label="Download upgrade from 9.5" href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/@upgrade_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@upgrade_size@</span></article>
-<article class="card"><small>03 &nbsp;/&nbsp; CALCULATOR</small><h3>From 9.4 or 9.4.1</h3><p>Update 14 files together. Keep NVSLOTS in RAM to preserve F, G and H.</p><a class="get" aria-label="Download upgrade from 9.4 or 9.4.1" href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/@legacy_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@legacy_size@</span></article>
-<article class="card"><small>04 &nbsp;/&nbsp; DESKTOP</small><h3>Offline simulator</h3><p>Unzip the file and open NovaCAS.html in your browser. No calculator required.</p><a class="get" aria-label="Download offline simulator ZIP" href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/@offline_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@offline_size@</span></article>
+<article class="card"><small>02 &nbsp;/&nbsp; CALCULATOR</small><h3>Upgrade to 9.6</h3><p>For 9.4, 9.4.1, 9.5 and 9.5.1. Send all 14 files. Keep your existing NVSLOTS in RAM.</p><a class="get" aria-label="Download the 14-file upgrade" href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/@upgrade_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@upgrade_size@</span></article>
+<article class="card"><small>03 &nbsp;/&nbsp; DESKTOP</small><h3>Offline simulator</h3><p>Unzip the file and open NovaCAS.html in your browser. No calculator required.</p><a class="get" aria-label="Download offline simulator ZIP" href="https://github.com/ricolalemon/NovaCAS/releases/download/@TAG@/@offline_name@"><svg class="arrow" aria-hidden="true"><use href="#down"/></svg>Get ZIP</a><span class="size">@offline_size@</span></article>
 </div>
 <details id="verify"><summary>Verify a download</summary><p>Choose a release ZIP. Your browser checks its SHA-256 locally.</p><input id="upload" aria-label="Verify ZIP file" type="file" accept=".zip"><output id="verdict" role="status"></output><dl id="hashes"></dl></details>
 </section>
 <div class="band split"><section id="guide" class="guide"><h2>Install and run</h2>
 <ol><li><strong>Back up the calculator.</strong> Exit NOVA with MODE, then back up your files. Unzip the install or upgrade package on your computer.</li>
-<li><strong>Transfer the files.</strong> If your ZIP has an <code>01-Archive</code> folder, send those files to Archive first. Send <code>02-RAM</code> to RAM in the order listed in START-HERE.txt, with NOVACAS last.</li>
+<li><strong>Transfer the files.</strong> Send all 12 files in <code>01-Archive</code> to Archive first. Send <code>02-RAM</code> to RAM in the order listed in START-HERE.txt, with NOVACAS last.</li>
 <li><strong>Run <code>Asm(prgmNOVACAS)</code>.</strong> Press 2nd then 0, select Asm( and press ENTER. Press PRGM, choose NOVACAS under EXEC, press ENTER, add the closing parenthesis and press ENTER again.</li>
-<li><strong>Try <code>X^0-1</code>.</strong> At NOVA 9, press CLEAR, enter the expression and press ENTER. Look for <code>WHERE X&lt;&gt;0</code>. Press MODE to exit.</li></ol>
-<div class="note">Already on 9.5? Send NVMATH first, then NOVACAS. Both go in RAM. Keep NVSLOTS and the archive modules in place.</div>
+<li><strong>Try <code>INT(SIN(LN(SIN(X))))</code>.</strong> Press CLEAR, then APPS and 2 to insert INT(. Enter the rest and press ENTER. Look for BINC and the condition SIN(X)&gt;0. Press MODE once to exit.</li></ol>
+<div class="note">Back up your saved functions before upgrading. Only the first-install ZIP contains a blank NVSLOTS file. If a file fails to transfer, finish the entire set before starting NOVA.</div>
 <p><a href="https://github.com/ricolalemon/NovaCAS/blob/@TAG@/INSTALL.md">Full installation and recovery guide ↗</a></p>
 </section>
 <section id="help" class="faq"><h2>Common questions</h2>
 <details open><summary>Will this run on my calculator?</summary><p>Use the monochrome TI-84 Plus. The color TI-84 Plus CE uses a different processor and cannot run this build. You can also <a href="NovaCAS.html">try the simulator</a> on a computer or phone.</p></details>
-<details><summary>How much space do I need?</summary><p>Plan for 122,660 bytes in Archive and 21,542 bytes in RAM while NovaCAS is running. Leave extra RAM for the variable table and temporary data. See the <a href="#specs">memory breakdown</a> before transferring files.</p></details>
-<details><summary>Why did I see Done during a USB transfer?</summary><p>TI-OS can take control while NovaCAS waits for a key. Version 9.5.1 releases its working copy before that wait. Once the transfer finishes, press ENTER if the last command was <code>Asm(prgmNOVACAS)</code> and the input line is empty. Unsaved input may be lost.</p></details>
-<details><summary>What changed in 9.5?</summary><p>NovaCAS now substitutes known exponents before testing real powers, checks derivatives at corners and keeps domain restrictions when simplifying zero powers. Replay the six examples above to see the actual calculator screens.</p></details>
+<details><summary>How much space do I need?</summary><p>Plan for 132,770 bytes in Archive and 21,542 bytes in RAM while NovaCAS is running. Leave extra RAM for the variable table and temporary data. See the <a href="#specs">memory breakdown</a> before transferring files.</p></details>
+<details><summary>Why did I see Done during a USB transfer?</summary><p>TI-OS can take control while NovaCAS waits for a key. NovaCAS releases its working copy before that wait. Once the transfer finishes, press ENTER if the last command was <code>Asm(prgmNOVACAS)</code> and the input line is empty. Unsaved input may be lost.</p></details>
+<details><summary>What can the new integrator prove?</summary><p>For certain rational functions multiplied by an exponential, NovaCAS solves a Risch differential equation. It can sometimes prove that an elementary antiderivative does not exist and give an exact series instead. A search that runs out of space proves nothing about the integral. <a href="https://github.com/ricolalemon/NovaCAS/blob/@TAG@/MANUAL.md#exponential-extensions-and-improper-integrals">Read about the supported cases ↗</a></p></details>
 <details><summary>What does CHECK POINT mean?</summary><p>NovaCAS could not establish what happens on both sides of the point. Check the one-sided limits before drawing a conclusion. A sharp corner and a smooth point can look similar after simplification.</p></details>
 <details><summary>How do I enter a command?</summary><p>Press APPS on the calculator. In the <a href="NovaCAS.html">simulator</a>, choose Commands for examples with editable arguments. Key guide shows the corresponding calculator buttons.</p></details>
 <details><summary>How do I report a problem?</summary><p><a href="https://github.com/ricolalemon/NovaCAS/issues/new?template=bug_report.md">Open a GitHub issue</a> with your expression, key sequence, expected result and the result you saw. Include the calculator model and OS or your browser version.</p></details>
 </section></div>
 </main>
-<footer><div>NovaCAS 9.5.1 Beta</div><div class="footlinks"><a href="https://github.com/ricolalemon/NovaCAS/releases/tag/@TAG@">Release notes</a><a href="https://github.com/ricolalemon/NovaCAS/tree/@TAG@">Source code</a><a href="LICENSE.txt">MIT license</a><a href="THIRD-PARTY-NOTICES.txt">Credits</a><a href="https://github.com/ricolalemon/NovaCAS/issues">Issues</a></div></footer>
+<footer><div>NovaCAS 9.6 Beta</div><div class="footlinks"><a href="https://github.com/ricolalemon/NovaCAS/releases/tag/@TAG@">Release notes</a><a href="https://github.com/ricolalemon/NovaCAS/tree/@TAG@">Source code</a><a href="LICENSE.txt">MIT license</a><a href="THIRD-PARTY-NOTICES.txt">Credits</a><a href="https://github.com/ricolalemon/NovaCAS/issues">Issues</a></div></footer>
 </div>
 <script>
 'use strict';
-const frames=@FRAMES@,packages95=@PACKS@;
+const frames=@FRAMES@,packages96=@PACKS@;
 const $=id=>document.getElementById(id), keys={':':'PRGM','X':'X,T,θ,n','catalog':'2nd 0','-':'−','*':'×'};
+const integrals=@INTEGRALS@;
+const order=[13,15,0,1,16,8,9,14,2,3,4,5,6,7,10,11,12].map(i=>integrals[i]);
+const selector=$('problems'), panel=$('screen96'), tabs=[$('input96'),$('result96'),$('scroll96')];
+let chosen=0;
+for(const item of order) selector.add(new Option(item.title,item.id));
+function show96(page){
+ const item=order[chosen], raw=atob(item.shots[page]);
+ render(panel.getContext('2d'),raw);
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(page===i)));
+ panel.setAttribute('aria-label',item.title+' · '+tabs[page].textContent+' · '+item.input);
+}
+function select96(i){
+ chosen=(i+order.length)%order.length;
+ const item=order[chosen];
+ selector.selectedIndex=chosen;
+ $('number96').textContent=String(chosen+1).padStart(2,'0')+' / '+order.length;
+ $('caption96').textContent=item.description;
+ $('expression96').textContent=item.input;
+ $('scroll96').hidden=item.shots.length<3;
+ $('tryIntegral').href='NovaCAS.html#example/'+item.id;
+ show96(1);
+}
+tabs.forEach((b,i)=>b.onclick=()=>show96(i));
+selector.onchange=()=>select96(selector.selectedIndex);
+$('back96').onclick=()=>select96(chosen-1);
+$('next96').onclick=()=>select96(chosen+1);
+select96(0);
 const topics=[
  ['Zero to a positive power','Substitute x = 2 first. Zero squared is zero.'],
  ['A negative base','Once x = 2, the expression becomes (−1)² = 1.'],
@@ -290,14 +371,18 @@ const topics=[
 const ends=frames.map((f,i)=>f[2]?i:-1).filter(i=>i>=0),ctx=$('lcd').getContext('2d');
 let n=5,pos=0,timer=null;
 function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='▶ Replay'}
-function draw(i){
- pos=i;
- const [k,eq,answers,s]=frames[i],bytes=atob(s),im=ctx.createImageData(96,64);
+function render(ctx,bytes){
+ const im=ctx.createImageData(96,64);
  for(let j=0;j<6144;j++){
   const dark=bytes.charCodeAt(j>>3)&(128>>(j&7));
   const a=4*j;im.data[a]=dark?21:197;im.data[a+1]=dark?47:215;im.data[a+2]=dark?54:176;im.data[a+3]=255
  }
  ctx.putImageData(im,0,0);
+}
+function draw(i){
+ pos=i;
+ const [k,eq,answers,s]=frames[i];
+ render(ctx,atob(s));
  $('lcd').setAttribute('aria-label',answers?eq+'  '+answers.join(', '):'Entering '+eq);
  $('seek').value=i;$('key').textContent=k?(keys[k]||k.toUpperCase()):'Start';
  $('seek').setAttribute('aria-valuetext','Frame '+(i+1)+', '+$('key').textContent);
@@ -317,7 +402,7 @@ $('play').onclick=()=>{
  timer=setInterval(()=>{draw(pos+1);if(pos===ends[n])stop()},550)
 };
 select(5);
-for(const file of Object.values(packages95)){
+for(const file of Object.values(packages96)){
  const name=document.createElement('dt'),value=document.createElement('dd');
  name.textContent=file.name;value.textContent=file.sha;$('hashes').append(name,value)
 }
@@ -328,12 +413,12 @@ $('upload').onchange=async e=>{
  if(!f)return;
  function error(msg){if(t===turn){output.dataset.error='1';output.textContent=msg}}
  if(!window.crypto?.subtle)return error('Compare the checksum manually in this browser.')
- if(f.size>Math.max(...Object.values(packages95).map(p=>p.size)))return error('This file is larger than any of the release ZIPs.')
+ if(f.size>Math.max(...Object.values(packages96).map(p=>p.size)))return error('This file is larger than any of the release ZIPs.')
  try{
  const digest=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
  if(t!==turn)return;
  const id=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
- const pack=Object.values(packages95).find(p=>p.sha===id);
+ const pack=Object.values(packages96).find(p=>p.sha===id);
  if(!pack)return error('No match. Download a fresh copy before installing.');
  output.textContent='Verified · '+pack.name+(pack.name===f.name?'':' (renamed)');
  }catch{error('Could not read the file. Try again or check the digest manually.')}

@@ -2,6 +2,9 @@
 # can be a monomial, a function of a nonlinear argument or a scaled
 # exponential. Solve for g first, then invert each child independently.
 def generator(u,v,depth):
+    z=eliminate(u,v,depth)
+    if z!=NIL:
+        return z
     t=u
     while t:
         term=head(t,'+')

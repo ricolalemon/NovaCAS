@@ -44,16 +44,22 @@ def principal(k,a,v,d):
 
 def hasperiod(u):
     if kind(u)==INTEGERK:
-        return 1
+        return right(u)+1
     if kind(u)<4:
         return 0
-    return hasperiod(left(u)) or hasperiod(right(u))
+    a=hasperiod(left(u))
+    b=hasperiod(right(u))
+    return a if a>b else b
 
 def periodic(k,a,v,d):
-    if hasperiod(v):
+    # Nested periodic inverses need distinct integer indices. Select
+    # by depth of this target, not the number of sibling branches tried.
+    n=hasperiod(v)
+    if n>=2:
         return NIL
-    p=mul(PI,node(INTEGERK,0,0))
-    M[M_PERIOD]=1
+    p=mul(PI,node(INTEGERK,0,n))
+    if M[M_PERIOD]<=n:
+        M[M_PERIOD]=n+1
     if k==KTAN:
         return invert(a,add(p,unary(KATAN,v)),d+1)
     t=sub(1,sq(v))
@@ -75,10 +81,7 @@ def showroots():
     n=M[M_SOLUTIONS]
     if n==4:
         printset(M[M_S1])
-        if M[M_PERIOD]:
-            say("K INTEGER")
-            nl()
-        return 1
+        return periods()
     putc(left(M[M_UNKNOWN]))
     putc('=')
     if n==NIL:
@@ -93,7 +96,14 @@ def showroots():
             putc(',')
             pretty(M[M_S2],0,0)
     nl()
-    if M[M_PERIOD] and n and n!=NIL:
+    if n and n!=NIL:
+        return periods()
+    return 1
+
+def periods():
+    if M[M_PERIOD]:
+        if M[M_PERIOD]==2:
+            say("J,")
         say("K INTEGER")
         nl()
     return 1

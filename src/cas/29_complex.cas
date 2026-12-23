@@ -1,0 +1,132 @@
+# The positive real substitution w maps these two complex powers to
+# incomplete beta and Kummer M, respectively. The raw factors survive
+# in the node for substitution, subsequent derivatives and display.
+KBR=102
+KBK=104
+KBP=106
+
+def kernel(k,w,b,d,m,c,n,q):
+    return node(k,w,node(ARG,b,node(ARG,d,node(ARG,m,node(ARG,c,node(ARG,n,q))))))
+
+def powerkernel(k,w,b,d,m,z):
+    a=add(m,1)
+    if signs(a)!=SPOS and (signs(b)&SZERO):
+        return NIL
+    if kind(z)==KEXP:
+        h=divi(left(z),w)
+        if not uses(h):
+            return kernel(KBK+k-KSIN,w,b,d,m,h,0,0)
+    if kind(w)==KLN:
+        g=left(w)
+        h=exponent(z)
+        if baseof(z)==g and not uses(h):
+            return kernel(KBK+k-KSIN,w,b,d,m,h,0,0)
+    # w' * w^(m+i b) / (1+c*w^n)^q. At a positive w the transformed
+    # beta argument is strictly between zero and one.
+    q=neg(exponent(z))
+    z=sub(baseof(z),1)
+    if uses(q) or not z:
+        return NIL
+    c=independent(z)
+    if signs(c)!=SPOS:
+        return NIL
+    y=divi(z,c)
+    n=exponent(y)
+    if baseof(y)!=w or uses(n) or signs(n)!=SPOS:
+        return NIL
+    return kernel(KBR+k-KSIN,w,b,d,m,c,n,q)
+
+# tan(g) is positive in alternating quadrants. Integer powers of
+# cos(g) need a sign correction in the third quadrant.
+def tanwave(k,w,b,d,m,s):
+    g=left(w)
+    z=unary(KCOS,g)
+    j=weight(s,z)
+    if kind(j)!=NUM:
+        return NIL
+    h=chainratio(divi(s,power(z,j)),g)
+    if h==NIL or (signs(add(m,1))!=SPOS and (signs(b)&SZERO)):
+        return NIL
+    if right(j)&1:
+        h=mul(h,unary(KSIGN,z))
+    q=add(1,mul(j,HALF))
+    if not q:
+        return mul(h,rotor(k,w,b,d,m))
+    return mul(h,kernel(KBR+k-KSIN,w,b,d,m,1,2,q))
+
+def kernelprime(k,w,r):
+    if uses(r):
+        error("FIX PARAMS")
+    b=left(r)
+    d=left(right(r))
+    r=right(right(r))
+    m=left(r)
+    c=left(right(r))
+    n=left(right(right(r)))
+    q=right(right(right(r)))
+    l=unary(KLN,w)
+    t=mul(diff(w),mul(power(w,m),unary(KSIN+(k&1),add(mul(b,l),d))))
+    if k>=KBK:
+        return mul(t,unary(KEXP,mul(c,w)))
+    return mul(t,power(add(1,mul(c,power(w,n))),neg(q)))
+
+def kernelprint(k,w,r):
+    b=left(r)
+    d=left(right(r))
+    r=right(right(r))
+    a=add(1,left(r))
+    c=left(right(r))
+    n=left(right(right(r)))
+    q=right(right(right(r)))
+    projection(k&1)
+    if k>=KBK:
+        phaseprint(d)
+        pretty(w,4,0)
+        putc('^')
+        complexpart(a,b,1)
+        say("*KUM(")
+        complexpart(a,b,1)
+        putc(':')
+        complexpart(add(a,1),b,1)
+        putc(':')
+        pretty(mul(c,w),0,0)
+        say(")/")
+        complexpart(a,b,1)
+    else:
+        if c!=1:
+            pretty(power(c,neg(divi(a,n))),3,0)
+            putc('*')
+            d=sub(d,mul(divi(b,n),unary(KLN,c)))
+        phaseprint(d)
+        say("BINC(")
+        t=mul(c,power(w,n))
+        pretty(divi(t,add(1,t)),0,0)
+        putc(':')
+        complexpart(a,b,n)
+        putc(':')
+        complexpart(sub(mul(n,q),a),neg(b),n)
+        say(")/")
+        pretty(n,3,0)
+    putc(')')
+    return 1
+
+# Half-angle factorization into a square avoids reflecting the
+# primitive at the maximum of 1 +/- sin(g) or 1 +/- cos(g).
+def shiftedwave(k,w,b,d,m,s):
+    a=sub(w,1)
+    y=body(a)
+    c=lead(a)
+    if (c!=1 and c!=NEG) or (kind(y)!=KSIN and kind(y)!=KCOS):
+        return NIL
+    g=mul(HALF,left(y))
+    f=KSIN
+    if kind(y)==KSIN:
+        g=add(mul(c,g),divi(PI,small(4)))
+    elif c==1:
+        f=KCOS
+    z=absolute(unary(f,g))
+    p=add(d,mul(b,unary(KLN,2)))
+    t=trigwave(k,z,mul(2,b),p,mul(2,m),s)
+    if t==NIL:
+        return NIL
+    return mul(power(2,m),t)

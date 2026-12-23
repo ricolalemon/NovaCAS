@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,base64,re,sys,subprocess,os
+import html,json,base64,re,sys,subprocess,os
 folder=Path(__file__).resolve().parent
 root=folder.parent
 modules=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else folder/'node_modules'
@@ -58,6 +58,14 @@ for i in range(195):
     tag='G'+str(i).zfill(3)
     lessons['watch/'+tag]=[expr,'enter','']
 assert len(lessons)==913
+integrals=json.loads((folder/'integrals.json').read_text())
+buttons=[]
+for example in integrals:
+    slug='example/'+example['id']
+    assert slug not in lessons
+    expr=example['input']
+    lessons[slug]=[expr,'enter','']
+    buttons.append(f'<button data-formula="{html.escape(expr)}">{html.escape(example["title"])}</button>')
 assert all(re.fullmatch('[A-Z0-9.():+!*/^-]{1,69}',q[0]) for q in lessons.values())
 src=src.replace('__EXERCISES__',json.dumps(lessons,separators=(',',':')))
 result=subprocess.run([str(modules/'.bin/esbuild'),'--bundle','--minify','--format=iife'],input=src,text=True,env={**os.environ,'NODE_PATH':str(modules)},capture_output=True,check=True)
@@ -65,4 +73,4 @@ license_text=(modules/'z80-emulator/LICENSE').read_text()
 assert license_text==(modules/'z80-base/LICENSE').read_text()
 js='/*! z80-emulator 2.3.0 and z80-base 2.0.1\n'+license_text+'*/\n'+result.stdout
 assert '</script' not in js
-(root/'NovaCAS.html').write_text((folder/'template.html').read_text().replace('__SCRIPT__',js))
+(root/'NovaCAS.html').write_text((folder/'template.html').read_text().replace('__INTEGRAL_BUTTONS__','\n'.join(buttons)).replace('__SCRIPT__',js))

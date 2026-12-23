@@ -1,7 +1,7 @@
 """Operational safety checks for the packaged Z80, without a physical TI."""
 import random,sys
 from collections import Counter
-from machine import run,check_bank,missing,SLOT_BASE,L,ROOT,word
+from machine import cas_bank,run,check_bank,missing,SLOT_BASE,L,ROOT,word
 from cancel import exercise
 from nova9_ui import Calc,path,settext,command,slots,ORIGINAL,ST
 from interaction import invariant
@@ -33,18 +33,31 @@ def brakes():
     assert max(values)<3600000
     print('CLEAR',len(values),'interruptions and re-runs, max cancellation latency',max(values),'Z80 T-states')
 def corruption():
-    cases=[
-        'SIMP(X)','SIMP(X)','SIMP(X+1)','SCAN(X)',
-        'SIMP(X)','DOM(1/X)','INT(X)','FACTOR(1001)',
-        'SIMP(SIN(X))','SIMP(F(X))','SIMP(X)','SOLVE(SIN(X):1)',
-        'SER(EXP(X):3)','DET(1:2:3:4)','INT(X^2:0:1)','INT(KUM(1:3:X))',
-        'INT(X*COS(X))','SIMP(X)','LIM(1/X:INF)','FACTOR(1001)',
-        'INT(X^2:0:1)','SOLVE(X:1)','EXPAND((X+1)^2)','AT(X+1:X:2)',
-        'SIMP(X)','TEXP(SIN(2*X))','SIMP(X)','SCAN(X)',
-    ]
-    assert len(cases)==1+sum(k.startswith("CAS") and k[3:-5].isdigit() and k.endswith("ENTRY") for k in L)
-    for i,s in enumerate(cases):
-        check_bank('CAS'+str(i) if i else 'NVCORE',s)
+    # Exercise every current page. Keep each probe tied to its
+    # routine even when the VM linker reorders archived pages.
+    probes = {
+        'numeric':'SIMP(X)', 'main':'SIMP(X)', 'pretty':'SIMP(X)',
+        'restrict':'DOM(1/X)', 'factor':'FACTOR(1001)', 'determinant':'DET(1:2:3:4)',
+        'infinity':'LIM(1/X:INF)', 'factorint':'FACTOR(1001)', 'replace':'AT(X+1:X:2)',
+        'polelift':'INT(((2*X^2+1)*LN(X)-1)*EXP(X^2)/LN(X)^2)',
+        'circle':'INT(LN(5+3*COS(X)):0:PI)',
+        'logstrip':'INT(X^(A-1)*ABS(SIN(LN(X))):0:1)',
+        'rischode':'INT(EXP(X^2)/(X+1))', 'slope':'DER(SIN(X))', 'diff':'SCAN(X)',
+        'unary':'SIMP(SIN(X))', 'apply':'SIMP(F(X))', 'series':'SER(EXP(X):3)',
+        'splitbound':'INT(X^2:0:1)', 'advancedprim':'INT(KUM(1:3:X))',
+        'compoundpowers':'INT(X*COS(X))', 'betapath':'INT(X^2:0:1)', 'solveeq':'SOLVE(X:1)',
+        'evalnode':'SIMP(X)', 'trigexpand':'TEXP(SIN(2*X))',
+        'waveseries':'INT(SIN(LN(SIN(LN(SIN(X))))))',
+        'balance':'INT(SIN(LN(TAN(X)))/(SIN(X)*COS(X)):0:PI/2)',
+        'shorten':'SIMP(X+1)', 'integral':'INT(X)', 'solve':'SOLVE(X:1)',
+        'mellin':'INT(X^A*(-LN(X))^B:0:1)', 'present':'SIMP(X)',
+        'expand':'EXPAND((X+1)^2)', 'simplify':'SIMP(X)', 'anti':'INT(X^X)',
+    }
+    cases = {cas_bank(name):expr for name,expr in probes.items()}
+    expected = {'NVCORE'} | {k[:-5] for k in L if k.startswith("CAS") and k[3:-5].isdigit() and k.endswith("ENTRY")}
+    assert cases.keys()==expected, cases.keys()^expected
+    for bank,expr in cases.items():
+        check_bank(bank,expr)
     for module,req in [('NVCAS','SIMP(X)'),('NVEXT1','INT(1/(X^4+1))')]:
         try:
             missing.add((ROOT/(module+'.8xv')).read_bytes()[59:68])

@@ -24,10 +24,19 @@ def integral(t,args):
     elif M[M_EQS] and evalnode(x)!=x:
         error("USE AT AFTER INT")
     f=evalnode(t)
-    if args and f:
-        v=NIL
-        if not lo or not hi or (lo==1 and infsign(hi)==SPOS) or (hi==1 and infsign(lo)==SPOS):
+    if args:
+        v=wavebound(f,lo,hi,mark,top)
+        if f and v==NIL and (not lo or not hi or (lo==1 and infsign(hi)==SPOS) or (hi==1 and infsign(lo)==SPOS)):
             v=mellin(f,lo,hi,mark)
+        if v==NIL and top and (not lo or not hi):
+            z=lo if lo else hi
+            if (body(z)==PI or z==1) and begin():
+                z=transformbound(f,lo,hi,mark)
+                if z==NIL:
+                    error("RETRY")
+                droppath(mark)
+                commit()
+                v=z
         if v==NIL and lo!=hi and not infsign(lo) and not infsign(hi) and (kind(f)=='*' or kind(f)=='^'):
             v=betapath(f,lo,hi,mark)
         if v!=NIL:
@@ -35,7 +44,7 @@ def integral(t,args):
             M[M_CASES]=outer
             M[M_VAR]=prev
             if top:
-                M[M_STYLE]=1
+                M[M_STYLE]=4 if kind(v)==KOSC else (6 if kind(v)==KTRANS else 1)
                 M[M_ANTI]=0
             return v
     if top and (infsign(lo) or infsign(hi)) and infsign(lo)!=infsign(hi) and oscillates(f):
@@ -49,9 +58,22 @@ def integral(t,args):
     M[M_REMOVABLE]=NIL
     M[M_TRY]=NIL
     M[M_SPECIAL]=f
-    v=anti(f,1)
+    v=tryprimitive(f) if not args and kind(f)=='*' else anti(f,1)
+    if v==NIL and not args and kind(f)=='*' and begin():
+        v=extension(f)
+        if v==NIL:
+            error("RETRY")
+        commit()
+    if v==NIL and not args and (top or M[M_MODE]==KDER) and hastrig(f) and begin():
+        v=waveseries(f,top)
+        commit()
     if v==NIL:
         return NIL
+    if kind(v)==KOBSTRUCT or kind(v)==KGLOBAL:
+        if not top:
+            error("NO ELEMENTARY PRIMITIVE")
+        M[M_STYLE]=3
+        return v
     M[M_TOPINT]=old
     M[M_MASK]=mask
     M[M_CASES]=outer
@@ -108,6 +130,10 @@ def anti(u,retry):
         z=direct(u,f)
         if z!=NIL:
             return z
+        if kind(f)==KSIN or kind(f)==KCOS:
+            z=logwave(u,f)
+            if z!=NIL:
+                return z
         t=rest(t,'*',1)
     if k=='^' and degree(left(u))==2:
         z=quadrature(u)

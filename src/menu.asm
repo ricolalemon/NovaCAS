@@ -67,6 +67,52 @@ mnRebuild:
     ld a,(menuOrig)
     cp 21
     jp z,mnPick
+    ; Definite integrals with a local Z, a complex projection or
+    ; convergence branches must stay together. Read the rendered
+    ; lines, which survive display changes and menu reloads.
+    cp 115
+    jr nz,mnNotVM
+    ld hl,(result)
+    ld de,$4e49                ; IN
+    or a
+    sbc hl,de
+    jr nz,mnScanRows
+    ld a,(lines)
+    or a
+    jp z,mnPick
+    ld b,a
+    ld hl,result
+mnIntRow:
+    ld a,(hl)
+    cp 'Z'                     ; Z=...
+    jp z,mnPick
+    cp 'I'
+    jr nz,mnIntChars
+    inc hl
+    ld a,(hl)
+    dec hl
+    cp 'F'                     ; IF ...
+    jp z,mnPick
+mnIntChars:
+    ld c,24
+mnIntChar:
+    ld a,(hl)
+    cp 'D'                     ; DIVERGES in a result or on its own row
+    jr nz,mnIntUnit
+    inc hl
+    ld a,(hl)
+    dec hl
+    cp 'I'
+    jp z,mnPick
+mnIntUnit:
+    cp '&'                     ; imaginary unit
+    jp z,mnPick
+    inc hl
+    dec c
+    jr nz,mnIntChar
+    djnz mnIntRow
+    jr mnScanRows
+mnNotVM:
     ; A finite series uses local names, not standalone expressions.
     cp 113
     jp z,mnPick

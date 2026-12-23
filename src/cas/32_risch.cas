@@ -1,0 +1,220 @@
+# Risch differential equation in a single exponential extension over
+# Q(x). If P exp(G)/D^s is elementary, Liouville gives a rational R
+# satisfying R' + G'R = P/D^s. At a pole of R its derivative has
+# strictly higher order, so U=R*D^s is polynomial even for repeated
+# roots of D. Do not assume D square-free or the input reduced.
+# Prefer an existing special function if one is known. If the
+# heuristic path fails, release all of its scratch expressions before
+# solving the differential equation with exact rational arithmetic.
+def tryprimitive(f):
+    t=f
+    while t!=1:
+        e=head(t,'*')
+        if kind(e)==KEXP and uses(left(e)):
+            if begin():
+                z=anti(f,1)
+                if z==NIL:
+                    error("RETRY")
+                commit()
+                return z
+            if begin():
+                z=rischtower(f,e)
+                commit()
+                return z
+            return NIL
+        t=rest(t,'*',1)
+    return anti(f,1)
+
+def ratpoly(p):
+    while p:
+        a=head(p,'+')
+        p=rest(p,'+',0)
+        if not numeric(independent(a)):
+            return 0
+    return 1
+
+# L(U)=D U' + H U with deg H >= deg D. The leading term therefore
+# fixes one coefficient per pass. A nonzero remainder of degree
+# below deg H proves that no rational solution exists.
+# W[0..24] is the residual. W[32..51] and W[64..76] hold H,D.
+# Use coefficient arithmetic to avoid allocating a new expression
+# tree for every elimination step. A non-rational coefficient, an
+# overflow or a failed leading cancellation never proves anything.
+def rvec(v,j):
+    while v:
+        t=head(v,'+')
+        n=degree(t)
+        if n>20:
+            return 0
+        b=divi(t,power(M[M_VAR],small(n)))
+        if not numeric(b):
+            return 0
+        W[j+n]=qadd(W[j+n],b)
+        v=rest(v,'+',0)
+    return 1
+
+def rischode(d,h,p):
+    m=degree(h)
+    l=degree(d)
+    if m<l or m>19 or l>12 or degree(p)>12:
+        return NIL
+    i=0
+    while i<96:
+        W[i]=0
+        i=i+1
+    if not rvec(h,32) or not rvec(d,64) or not rvec(p,80) or not W[32+m]:
+        return NIL
+    i=0
+    while i<=degree(p):
+        if W[80+i]:
+            j=0
+            while j<=l:
+                W[i+j]=qadd(W[i+j],qmul(W[80+i],W[64+j]))
+                j=j+1
+        i=i+1
+    n=degree(p)+l+1
+    u=0
+    while n:
+        n=n-1
+        if not W[n]:
+            continue
+        if n<m:
+            return node(KOBSTRUCT,W[n],0)
+        k=n-m
+        b=qdiv(W[n],W[32+m])
+        u=add(u,mul(b,power(M[M_VAR],small(k))))
+        j=0
+        while j<=m:
+            if W[32+j]:
+                W[k+j]=qadd(W[k+j],qneg(qmul(b,W[32+j])))
+            if k and j<=l and W[64+j]:
+                W[k+j-1]=qadd(W[k+j-1],qneg(qmul(qmul(b,small(k)),W[64+j])))
+            j=j+1
+        if W[n]:
+            return NIL
+    return u
+
+KOBSTRUCT=118
+def rischtower(u,e):
+    g=left(e)
+    if not degree(g) or degree(g)>8:
+        return NIL
+    r=without(u,e)
+    q=separate(r,1)
+    a=separate(r,0)
+    if degree(a)>12 or degree(q)>12:
+        return NIL
+    s=exponent(q)
+    d=expand(baseof(q))
+    p=expand(a)
+    h=expand(g)
+    if not ratpoly(p) or not ratpoly(d) or not ratpoly(h) or not degree(h):
+        return NIL
+    if not d or kind(s)!=NUM or signed(s):
+        return NIL
+    b=sub(distribute(d,diff(h)),distribute(s,diff(d)))
+    v=rischode(d,b,p)
+    if v==NIL:
+        return NIL
+    if kind(v)==KOBSTRUCT:
+        v=rationalseries(h,p,d,s)
+        if v!=NIL:
+            return v
+        return node(KOBSTRUCT,node(ARG,e,diff(h)),node(ARG,a,q))
+    if degree(d):
+        t=polydiv(v,d)
+        if t!=NIL:
+            v=t
+            q=power(baseof(q),sub(s,1))
+    return mul(divi(v,q),e)
+
+# F=exp(G)*U with U(a)=0 at any ordinary centre. The homogeneous
+# term is absorbed by the arbitrary integration constant.
+def obstruction(v):
+    if kind(v)==KGLOBAL:
+        return globalprint(v)
+    e=left(left(v))
+    r=right(v)
+    say("NO ELEMENTARY PRIMITIVE")
+    nl()
+    say("I=")
+    pretty(e,3,0)
+    say("*SUM(N=0..INF,UN*T^N)+C")
+    nl()
+    say("LOCAL T=")
+    pretty(M[M_VAR],0,0)
+    say("-A,Q(A)<>0")
+    nl()
+    say("P=")
+    pretty(left(r),0,0)
+    nl()
+    say("Q=")
+    pretty(right(r),0,0)
+    nl()
+    say("H=Q*(")
+    pretty(right(left(v)),0,0)
+    say(")")
+    nl()
+    say("U0=0,N>=0,J=N-K")
+    nl()
+    say("U(N+1)=(PN-SUM(K=0..N,HK*UJ)-SUM(K=1..N,QK*(J+1)*U(J+1)))/((N+1)*Q0)")
+    nl()
+    say("PK,QK,HK: COEF OF T^K")
+    nl()
+    return 1
+
+# For a monomial exponential and a positive binomial denominator
+# the exponential expansion integrates on every finite real interval.
+# Integrate each rational moment by the Gauss hypergeometric primitive
+# on the negative real axis, so no complex branch must be selected.
+KGLOBAL=122
+def rationalseries(g,p,d,s):
+    k=degree(d)
+    if k<2 or k&1 or coeff(d,0)!=1:
+        return NIL
+    c=coeff(d,k)
+    if not numeric(c) or signs(c)!=SPOS or d!=add(1,mul(c,power(M[M_VAR],small(k)))):
+        return NIL
+    m=degree(g)
+    b=coeff(g,m)
+    if not numeric(b) or g!=mul(b,power(M[M_VAR],small(m))):
+        return NIL
+    return node(KGLOBAL,node(ARG,p,node(ARG,small(degree(p)),node(ARG,b,small(m)))),node(ARG,s,node(ARG,small(k),sub(1,d))))
+
+def globalprint(v):
+    l=left(v)
+    r=right(v)
+    x=M[M_VAR]
+    b=left(right(right(l)))
+    m=right(right(right(l)))
+    k=left(right(r))
+    say("NO ELEMENTARY PRIMITIVE")
+    nl()
+    say("I=SUM(N=0..INF,")
+    if b!=1:
+        pretty(b,4,0)
+        say("^N*")
+    say("SUM(J=0..")
+    number(left(right(l)))
+    say(",PJ*")
+    pretty(x,4,0)
+    say("^L*HYP2F1(")
+    number(left(r))
+    say(":R:1+R:")
+    pretty(right(right(r)),0,0)
+    say(")/L)/N!)+C")
+    nl()
+    say("L=")
+    if m!=1:
+        number(m)
+        putc('*')
+    say("N+J+1,R=L/")
+    number(k)
+    nl()
+    say("PJ=COEF OF ")
+    pretty(x,0,0)
+    say("^J IN")
+    nl()
+    pretty(left(l),0,0)
+    nl()
+    return 1

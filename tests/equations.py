@@ -79,8 +79,13 @@ def check_equations():
     for s,want in cases.items():
         out=''.join(run(s))
         assert want in out,(s,want,out)
-    for s in ['EQ(ABS(X):X)','EQ(COSH(X):COSH(2X))','EQ(SINH(0*X):1)','EQ(1/ABS(X):0)','EQ(ASIN(X/0):1)',
-              'NE(COSH(X):2)','LT(ASIN(X):1)','EQ(X:1:2)','EQ(ABS(X)^2:3)','EQ(1/(X-X):1)']:
+    # The former misses now have exact answers. Check the full domain,
+    # not just the presence of an X= line.
+    assert run('EQ(ABS(X):X)')==['X=ALL IN DOMAIN','WHERE X>=0']
+    assert run('EQ(1/ABS(X):0)')==['X=NONE IN REALS','WHERE X<>0']
+    assert run('EQ(ABS(X)^2:3)')==['X=SQRT(3),-SQRT(3)']
+    for s in ['EQ(COSH(X):COSH(2X))','EQ(SINH(0*X):1)','EQ(ASIN(X/0):1)',
+              'NE(COSH(X):2)','LT(ASIN(X):1)','EQ(X:1:2)','EQ(1/(X-X):1)']:
         out=''.join(run(s))
         assert 'X=UNSOLVED' in out or 'X=' not in out,(s,out)
     for f in ('OPERATORS','TELESCOPE','XCALC'):check_bank(f,'EQ(ABS(2X+1):3)')
